@@ -1,4 +1,4 @@
-﻿# OpenCode en GitHub — instancia paralela GRATUITA (no consume tokens del coordinador)
+# OpenCode en GitHub — instancia paralela GRATUITA (no consume tokens del coordinador)
 #
 # INTERACCIÓN (2 formas):
 #   1) ISSUE: creá un issue (o usá uno existente) y comentá:
@@ -73,18 +73,18 @@ jobs:
           EOF
           set +e
           SALIDA=$(timeout 600 opencode run --auto \
-            --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+            "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
           RC=$?
           if [ $RC -ne 0 ]; then
             echo "deepseek fallo (rc=$RC), pruebo mimo..."
             SALIDA=$(timeout 600 opencode run --auto --model opencode/mimo-v2.6-flash-free \
-              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+              "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
             RC=$?
           fi
           if [ $RC -ne 0 ] && [ -n "$GOOGLE_GENERATIVE_AI_API_KEY" ]; then
             echo "mimo fallo (rc=$RC), pruebo gemini..."
             SALIDA=$(timeout 600 opencode run --auto --model google/gemini-3.8-flash \
-              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+              "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
             RC=$?
           fi
           set -e
@@ -152,18 +152,18 @@ jobs:
           EOF
           set +e
           SALIDA=$(timeout 600 opencode run --auto \
-            --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+            "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
           RC=$?
           if [ $RC -ne 0 ]; then
             echo "deepseek fallo (rc=$RC), pruebo mimo..."
             SALIDA=$(timeout 600 opencode run --auto --model opencode/mimo-v2.6-flash-free \
-              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+              "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
             RC=$?
           fi
           if [ $RC -ne 0 ] && [ -n "$GOOGLE_GENERATIVE_AI_API_KEY" ]; then
             echo "mimo fallo (rc=$RC), pruebo gemini..."
             SALIDA=$(timeout 600 opencode run --auto --model google/gemini-3.8-flash \
-              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+              "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
             RC=$?
           fi
           set -e
