@@ -1,0 +1,158 @@
+# OpenCode en GitHub — instancia paralela GRATUITA (no consume tokens del coordinador)
+#
+# INTERACCIÓN (2 formas):
+#   1) ISSUE: creá un issue (o usá uno existente) y comentá:
+#        /opencode <tu tarea>
+#      El workflow ejecuta OpenCode con Gemini gratis y responde en un comment.
+#   2) MANUAL: pestaña Actions -> "OpenCode Task" -> Run workflow -> pegás la tarea.
+#      La respuesta queda en el "Summary" del run.
+#
+# Costo: $0 (Gemini free tier via secret GEMINI_API_KEY + Actions de repo público = gratis).
+
+name: OpenCode Task
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "Tarea para OpenCode"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: opencode-task
+  cancel-in-progress: false
+
+jobs:
+  # ---------- Vía issue comment: /opencode <tarea> ----------
+  por-comment:
+    if: github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/opencode ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Extraer tarea
+        id: tarea
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.comment.body || '';
+            const tarea = body.replace(/^\s*\/opencode\s+/, '').trim();
+            if (!tarea) { core.setFailed('tarea vacia'); return; }
+            core.setOutput('tarea', tarea);
+            core.setOutput('issue', context.issue.number);
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar OpenCode
+        run: npm install -g opencode-ai@latest
+
+      - name: Ejecutar OpenCode
+        id: run
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tarea"
+          cd "$RUNNER_TEMP/tarea"
+          # Modelo GRATIS sin key: DeepSeek V4.1 Flash Free (fallback: MiMo, luego Gemini)
+          cat > opencode.json <<'EOF'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "model": "opencode/deepseek-v4.1-flash-free"
+          }
+          EOF
+          TAREA='${{ steps.tarea.outputs.tarea }}'
+          set +e
+          SALIDA=$(timeout 600 opencode run --auto \
+            --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+          RC=$?
+          if [ $RC -ne 0 ]; then
+            echo "deepseek fallo (rc=$RC), pruebo mimo..."
+            SALIDA=$(timeout 600 opencode run --auto --model opencode/mimo-v2.6-flash-free \
+              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+            RC=$?
+          fi
+          if [ $RC -ne 0 ] && [ -n "$GOOGLE_GENERATIVE_AI_API_KEY" ]; then
+            echo "mimo fallo (rc=$RC), pruebo gemini..."
+            SALIDA=$(timeout 600 opencode run --auto --model google/gemini-3.8-flash \
+              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: $TAREA" 2>&1)
+            RC=$?
+          fi
+          set -e
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+          {
+            echo "resultado<<EOFMD"
+            echo "$SALIDA"
+            echo "EOFMD"
+          } >> "$GITHUB_OUTPUT"
+          echo "rc=$RC"
+
+      - name: Responder en el issue
+        env:
+          RC: ${{ steps.run.outputs.rc }}
+          RESULTADO: ${{ steps.run.outputs.resultado }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const rc = process.env.RC || '?';
+            const salida = (process.env.RESULTADO || '(sin salida)').slice(0, 60000);
+            const cuerpo = [
+              '### OpenCode (DeepSeek/MiMo gratis) — rc=' + rc,
+              '',
+              '```',
+              salida,
+              '```',
+              '',
+              '_Instancia paralela gratuita. Respondé con `/opencode <tarea>` para continuar._'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: cuerpo
+            });
+
+  # ---------- Vía manual (Run workflow) ----------
+  manual:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar OpenCode
+        run: npm install -g opencode-ai@latest
+
+      - name: Ejecutar OpenCode
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tarea"
+          cd "$RUNNER_TEMP/tarea"
+          cat > opencode.json <<'EOF'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "model": "opencode/deepseek-v4.1-flash-free"
+          }
+          EOF
+          {
+            echo "## OpenCode Task"
+            echo ""
+            echo '**Tarea:** '"${{ inputs.tarea }}"
+            echo ""
+            echo '```'
+            timeout 600 opencode run --auto \
+              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: ${{ inputs.tarea }}" 2>&1 \
+            || timeout 600 opencode run --auto --model opencode/mimo-v2.6-flash-free \
+              --prompt "Sos un agente ejecutor en GitHub Actions. Respondé en español, concretamente. Tarea: ${{ inputs.tarea }}" 2>&1 \
+            || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
