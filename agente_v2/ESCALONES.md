@@ -3,6 +3,28 @@
 Cada escalón se verifica antes de pasar al siguiente (metodología Enjambre M-02 → M-19).
 Costo total: **USD 0**. Sin push sin aprobación; sin publicación en redes.
 
+## ¿Qué es el Agente Superior v2 y qué suma sobre el agente anterior?
+
+**Antes** el sistema era piezas sueltas: 32 workflows independientes, el ciclo
+principal (`ejecutar_agente.yml`) llevaba **617 corridas en rojo** por un token
+inválido, el laboratorio de hipótesis (`labs/`) no tenía orquestador que lo
+conectara con la ejecución real, y las herramientas de auditoría n8n vivían solo
+en local. Nada dejaba evidencia verificable por ciclo.
+
+**Ahora** hay un único ciclo supervisado cada 4 hs (`agente_v2.yml`) que en orden:
+1. **Salud LLM** — verifica 5 proveedores gratis (Groq/OpenRouter/Cohere/Gemini/Ollama)
+   con failover automático si uno cae (cuota/429/TPM).
+2. **Auditoría n8n** — analiza workflows exportados con A06/A07 (capacidad vendible
+   en Fiverr, Ruta A; no requiere n8n instalado).
+3. **Laboratorio** — lee las 90 hipótesis (88 clase A + 2 TEST_ONLY) y puede tickear
+   una delegando en `lab_engine.py` (baseline INVIOLABLE intacto).
+4. **Receipt** — evidencia JSON hasheada por ciclo (artifact en cada corrida).
+
+**Suma concreta:** (1) deploy de la Edge Function **verde y autoconsciente**
+(preflight detecta tokens inválidos en vez de fallar 500 veces ciego);
+(2) evidencia auditable por ciclo; (3) capacidad n8n lista para vender;
+(4) base probada para tickear hipótesis reales contra Supabase (E9).
+
 ## E0 — Inventario y herramientas reutilizables ✅
 - Auditoría del repo `LeoJulieta/agente-runner`: 35 workflows, `labs/` con
   `lab_engine.py` (baseline INVIOLABLE, gates constitucionales), 90 hipótesis YAML.
@@ -52,12 +74,27 @@ Costo total: **USD 0**. Sin push sin aprobación; sin publicación en redes.
 - Run #2 (`48986599512`): instalación del CLI **OK**; deploy exit 1 solo por
   token inválido (esperado). `run-agent-v2` OK + artifact `agente-v2-receipts-2`.
 
-## E7 — Token Supabase nuevo (acción del usuario) ⏳
-- Existe token LEGACY `github-actions-agente-autonomo` (`sbp_498a…2d66`), pero su
-  valor completo está enmascarado y el secret de GitHub tiene otro formato (sin `sbp_`).
-- Acción: generar token `sbp_` nuevo en Supabase Dashboard → Account → Access Tokens
-  y actualizar el secret `SUPABASE_ACCESS_TOKEN` en GitHub Settings → Secrets.
-- Con el token válido: re-disparar `agente_v2.yml` → deploy verde → E8.
+## E7 — Token Supabase nuevo + fixes CLI v3.5.0 ✅ COMPLETADO (2026-12-12)
+Cadena completa de diagnóstico por corridas (cada error real → fix atómico):
+- Existía token LEGACY `github-actions-agente-autonomo` (`sbp_498a…2d66`) pero el
+  secret de GitHub NO tenía formato `sbp_` (raíz de los 617 runs rojos).
+- **Token nuevo** `github-actions-agente-v2` creado en Supabase Dashboard
+  (Account → Access Tokens, legacy, expiración *Never*, 44 chars) con la sesión
+  del usuario en el navegador integrado.
+- **Transferencia segura**: valor leído de la pestaña de Supabase y escrito en el
+  campo del secret de GitHub sin imprimirse jamás (solo longitud/prefijo verificados);
+  el usuario confirmó con sudo en GitHub → *"Secret updated."*
+- Run #3 (`49000411236`): auth OK — log *"Target: project btvfhopootvkqnpbctsq"*;
+  bloqueo: CLI v3.5.0 exige `--yes` no-interactivo. → fix `bb6828c`.
+- Run #4 (`49001184463`): bloqueo de parseo — `--remote <ref>` separado se lee como
+  operando; usar `--remote=<ref>`. → fix `3cf92ba`.
+- Run #5 (`49002899452`): **deploy OK** — *"Deployed Functions on project
+  btvfhopootvkqnpbctsq: notify-approval"* (sin cambios = idempotente); el step de
+  secrets abortaba en 1s: cambio hosted sin `--yes`. → fix `b8eb42f`.
+- Run #6 (`49005585915`): **AMBOS JOBS VERDES** — `deploy-edge-function` ✅ 24s +
+  `run-agent-v2` ✅ 30s + artifact receipt #6, cero errores (solo warnings Node 20).
+- Commits de la cadena: `39ae6c2` → `6fd9ee6` → `2c480fa` → `10ac8ca` →
+  `bb6828c` → `3cf92ba` → `b8eb42f`.
 
 ## E8 — n8n gratis, costo cero ✅ (decisión documentada)
 Investigación 2026-12-12 (fuentes oficiales n8n):
