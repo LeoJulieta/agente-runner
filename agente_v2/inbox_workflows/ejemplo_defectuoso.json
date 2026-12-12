@@ -1,0 +1,243 @@
+{
+  "name": "Demo - Captura de leads con defectos intencionales",
+  "active": false,
+  "nodes": [
+    {
+      "id": "wf1",
+      "name": "Webhook Entrada",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads",
+        "responseMode": "onReceived"
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "wf2",
+      "name": "Set Normalizar",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [220, 0],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "email",
+              "value": "={{ $json.email.toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wf3",
+      "name": "Google Sheets Append",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [440, 0],
+      "parameters": {
+        "operation": "append",
+        "documentId": "1AbCdEfGhIjKlMnOpQrStUvWxYz",
+        "sheetName": "Leads",
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      }
+    },
+    {
+      "id": "wf4",
+      "name": "Code Limpiar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const axios = require('axios');\nconst apiKey = process.env.LEADS_API_KEY;\nconst email = '={{ $json.email }}';\nconst resp = await axios.get('https://api.example.com/leads?email=' + encodeURIComponent(email), {\n  headers: { Authorization: 'Bearer ' + apiKey }\n});\nreturn items.map(i => ({ json: { ...i.json, enriched: resp.data } }));"
+      }
+    },
+    {
+      "id": "wf5",
+      "name": "Gmail Enviar",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [880, 0],
+      "parameters": {
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "Gracias por escribirnos",
+        "message": "Hola, recibimos tu solicitud."
+      },
+      "credentials": {
+        "gmailApi": {
+          "id": "reemplazar_con_tu_credencial",
+          "name": "Cuenta Gmail (pendiente)"
+        }
+      }
+    },
+    {
+      "id": "wf6",
+      "name": "OpenAI Clasificar",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [1100, 0],
+      "parameters": {
+        "resource": "text",
+        "operation": "classification",
+        "prompt": "={{ $json.subject }}",
+        "apiKey": "sk-ant-demo0000000000000000"
+      }
+    },
+    {
+      "id": "wf7",
+      "name": "HTTP Request Notificar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1320, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.example.com/notify",
+        "authentication": "headerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wf8",
+      "name": "Slack Notificar",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [1540, 0],
+      "parameters": {
+        "operation": "post",
+        "channel": "#leads",
+        "text": "Nuevo lead: {{ $json.email }}"
+      }
+    },
+    {
+      "id": "wf9",
+      "name": "Nodo Huerfano Olvidado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [220, 260],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "nota",
+              "value": "quedo desconectado tras una edicion",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Entrada": {
+      "main": [
+        [
+          {
+            "node": "Set Normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Normalizar": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Append",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Nodo Inexistente",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Sheets Append": {
+      "main": [
+        [
+          {
+            "node": "Code Limpiar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Limpiar": {
+      "main": [
+        [
+          {
+            "node": "Gmail Enviar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Enviar": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Clasificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Clasificar": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request Notificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request Notificar": {
+      "main": [
+        [
+          {
+            "node": "Slack Notificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nodo Fantasma": {
+      "main": [
+        [
+          {
+            "node": "Slack Notificar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

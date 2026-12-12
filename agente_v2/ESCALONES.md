@@ -107,10 +107,27 @@ Investigación 2026-12-12 (fuentes oficiales n8n):
 - Descartado: tiers gratuitos en la nube (Railway/Render ya no ofrecen free permanente);
   self-host en VPS implicaría costo mensual (viola la regla de costo cero).
 
-## E9 — Tick real de hipótesis contra Supabase ⏳
-- Requiere E7 completo. Se dispara con `hip_id` en `workflow_dispatch`
-  (vacío = solo catálogo/salud, sin tocar `lab_results`).
+## E9 — Tick real de hipótesis contra Supabase 🟡 PREFLIGHT LISTO, ejecución detenida
+- Preflight documental completo en `E9_PREFLIGHT.md` (directiva ChatGPT 2026-12-12):
+  candidata H990 TEST_ONLY, escritura solo a `lab_results`, aislamiento regla 5,
+  rollback por `hypothesis_id`.
+- **Ejecución NO autorizada todavía** por directiva: requiere autorización separada
+  explícita. Sin `hip_id`, el tick solo lee catálogo/salud (cero escrituras).
 
 ## E10 — Auditoría n8n real (M-20) ⏳
 - Requiere un workflow n8n real anonimizado entregado por el usuario.
 - Sin ese insumo, el piloto queda preparado (procedimientos y formatos ya definidos en M-20).
+
+## E11 — Activación comercial Fiverr ✅ (autorizada por el usuario 2026-12-12)
+Secuencia cumplida: documentar en GitHub → informar a ChatGPT → activar.
+- **Oferta**: `OFERTA_FIVERR.md` con la escalera de ChatGPT (USD 10 diagnóstico /
+  35 triage / 75 ampliado con re-verificación), entregables, límites y aceptación
+  por nivel. Solo diagnóstico: sin reparaciones productivas ni ejecución.
+- **Demo viva**: workflow sintético defectuoso (9 nodos, 2 conexiones rotas) en
+  `inbox_workflows/` → el tick programado cada 4 hs lo audita solo (A06+A07).
+  Evidencia fresca: **19 hallazgos** (2 CRÍTICOS + 11 ALERTAS + 6 expresiones/Code).
+- **Fix de integración**: orquestador llamaba `analizar()`; la API real de los
+  baselines es `analyze()` en A06 y A07 (corregido y verificado por CLI local).
+- **Publicación en Fiverr**: paso manual del usuario (cuenta/captcha) con el copy
+  listo. El agente queda activado del lado infraestructura: pedidos reales solo
+  requieren depositar el JSON anonimizado en `inbox_workflows/`.
