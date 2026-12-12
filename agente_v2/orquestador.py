@@ -56,20 +56,27 @@ def _sha256(path):
 
 
 def auditar_n8n(ruta_json):
-    """Auditoria A06+A07 sobre un workflow n8n exportado. Devuelve informe."""
+    """Auditoria A06+A07 sobre un workflow n8n exportado. Devuelve informe.
+
+    API real de los baselines congelados: analyze(data) en ambos modulos
+    (verificado 2026-12-12; versiones previas buscaban 'analizar' y no
+    encontraban la funcion).
+    """
     sys.path.insert(0, os.path.join(BASE, "tools"))
-    import a06_analizador_n8n as a06  # noqa: E402
-    informe = {"archivo": ruta_json, "sha256": None, "a06": None, "error": None}
+    informe = {"archivo": ruta_json, "sha256": None, "a06": None, "a07": None,
+               "error": None}
     try:
         informe["sha256"] = _sha256(ruta_json)
         with open(ruta_json, encoding="utf-8") as f:
             wf = json.load(f)
-        res = a06.analizar(wf) if hasattr(a06, "analizar") else None
-        if res is None:
-            # Fallback: usar la CLI interna del modulo si cambio la API
-            informe["error"] = "a06 sin funcion analizar(); revisar version"
-        else:
-            informe["a06"] = res
+        for clave, modname in (("a06", "a06_analizador_n8n"),
+                               ("a07", "a07_analizador_expresiones_code")):
+            try:
+                mod = __import__(modname)
+                fn = getattr(mod, "analyze", None) or getattr(mod, "analizar", None)
+                informe[clave] = fn(wf) if fn else {"sin_api": modname}
+            except Exception as e:
+                informe[clave] = {"error": f"{type(e).__name__}: {e}"}
     except Exception as e:
         informe["error"] = f"{type(e).__name__}: {e}"
     return informe
