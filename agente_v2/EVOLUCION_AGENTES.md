@@ -1,0 +1,92 @@
+# Evolución de agentes — publicación autónoma, YouTube y multi-canal
+
+Autorizaciones del usuario (2026-12-12): agentes que ejecuten de punta a punta
+con su autorización (sesión logueada en navegador integrado); evolución del
+agente de YouTube Shorts (análisis de picos, autoevolución); avanzar E9 pese al
+congelamiento de ChatGPT; roadmap multi-canal 10–15 nichos + videos largos.
+Costo USD 0 en todo. Publicación externa: gates humanos donde la plataforma los exige.
+
+## 1. E9 ejecutado (controlado) — cadena de gates verificada en vivo
+
+Cadena probada corrida a corrida, siempre **fail-closed (cero escrituras hasta
+superar cada gate)**:
+- Run #7 (`49026515301`): tick H990 → `execution_manifest_blocked /
+  PermissionError` en 0,06 s. Causa: `docs/manifest.json` con
+  `execution_status: "fixture"` (Gate 0 single-run: `manifest_not_approved`).
+- **Flip de gobernanza** (commit `1ab3dd5`, 1 línea, reversible): el manifiesto
+  aprobado solo habilita las familias congeladas = **H990 + H991 TEST_ONLY**;
+  las 88 clase A quedan fuera del gate single-run aun aprobado.
+- Run #8 (`49027705128`): Gate 0 **superado** → Schema Gate bloquea:
+  `INVALID / invalid_hypothesis / no_se_puede_leer_schema_de_TEST_ONLY_fixture`,
+  rc=0, **cero inserts** (garantía constitucional cumplida).
+- Diagnóstico local complementario: en Windows el manifiesto falla antes por
+  `manifest_contract_hash_mismatch` (artefacto CRLF vs LF; en GHA/Linux el hash valida).
+
+**Qué falta para un tick con insert**: que exista el dataset fixture
+`TEST_ONLY_fixture` (tabla/columnas) en Supabase — escalón E9c separado, solo
+espacio de prueba. Alternativa de gobierno mayor: expandir familias del
+manifiesto a una hipótesis clase A (decisión aparte, no tomada).
+
+**Para qué sirve E9 (simple)**: es el primer uso real del laboratorio. Las
+hipótesis clase A miden cosas como "¿la hora de publicación afecta vistas?"
+(H001) — ese aprendizaje, tick a tick, es el cerebro que hará publicar mejor
+al agente de Shorts. E9 prueba el camino completo sin riesgo.
+
+## 2. Agente publicador Fiverr — estado y límite real
+
+Objetivo usuario: agente que publique el gig por él con su autorización.
+- Cuenta `leoasili` logueada en navegador integrado ✓.
+- Al entrar al flujo de vendedor: **muro anti-bot** de Fiverr
+  ("Prueba que no eres un robot", PXCR10002539). Es una verificación humana
+  deliberada de la plataforma: el agente no la salta ni la reintenta en bucle.
+- **División de trabajo definitiva**: el usuario supera el muro (1 clic/twister
+  en su pestaña enfocada); desde ahí, el agente llena perfil (PERFIL_FIVERR.md)
+  y gig (OFERTA_FIVERR.md) campo por campo en su sesión, y se detiene solo ante
+  gates de identidad/CAPTCHA o el clic final de publicación si la plataforma lo exige.
+- Riesgo declarado: automatizar de más en Fiverr puede marcar la cuenta;
+  por eso los gates humanos se respetan siempre (también protege la cuenta).
+
+## 3. Evolución del agente de YouTube Shorts (repo privado agente-autonomo)
+
+Estado leído en Studio (2026-12-12): canal 18 subs, 7,2K vistas/28d, watch
+12,1 h; tráfico del feed; mejor formato: fútbol/facts (555 vistas/48 h).
+El agente actual publica 8×/día con `viral_spike_detector` (30 min) y
+republicaciones deliberadas (TOPIC_OVERRIDE/viral_followup; hay duplicados
+"smart people" ×2). Debilidad detectada: publica casi sin memoria — no aprende
+de picos de forma sistemática.
+
+**Plan de evolución (cada ítem = escalón verificable, sin tocar producción
+sin autorización de despliegue):**
+1. **Memoria de picos**: cada Short deja fila de evidencia (hora, tema, vistas
+   1h/24h, retención) en el mismo patrón de receipts del Enjambre; el detector
+   de spikes deja de ser efímero y pasa a tener historial consultable.
+2. **Aprendizaje por hipótesis**: las clase A del lab (p. ej. H001 hora→vistas)
+   se tickean en ventana (solo lectura de métricas) para decidir franjas y
+   temas con datos, no por intuición. Requiere expandir familias del manifiesto
+   (gobierno, aparte) — E9 es el camino de prueba.
+3. **Gate de factualidad graduado**: el `gate_sombra.py` existente (modo sombra
+   fail-open) se promueve a gate real solo tras medir su precisión en sombra
+   (la auditoría previa: bloquear habría parado 84% de publicaciones con nombres
+   no respaldados → primero medir, después bloquear).
+4. **Bugfix DEBUG_MODE**: `os.getenv("DEBUG_MODE")` interpreta "false" como True;
+   corregir a `.strip().lower() == "true"` (detectado por Claude en el código real).
+5. **Embudo**: descripción con CTA al gig de auditoría cuando exista (P1 comercial).
+
+## 4. Multi-canal (10–15 nichos) + videos largos — roadmap honesto
+
+Viable técnicamente (mismo agente, config por canal), pero lanzar 15 canales
+el mismo día es mala evidencia y peor señal: YouTube marca lanzamientos
+simultáneos idénticos, y cada canal exige identidad/historial propios.
+**Rampa por evidencia** (cada nicho se escala solo si su spike detector muestra tracción):
+- **Fase 1 (ahora)**: 1 canal optimizado con memoria de picos + embudo a Fiverr.
+- **Fase 2**: +2 canales (nichos validados por datos del canal 1: deportes/facts
+  y geopolitica/explainer), plantillas compartidas, verificación por canal.
+- **Fase 3**: escalar a 10–15 nichos solo con canales Fase 2 en verde sostenido.
+- **Videos largos**: 1 pieza semanal reutilizando assets de Shorts ganadores
+  (guion/audio/subtítulos ya generados por el pipeline actual) como experimento
+  medido, no como apuesta: watch-time es el recurso escaso (12,1 h/28d hoy).
+
+## 5. Reglas vigentes
+Costo USD 0 · Sin n8n instalado · Baselines intactos (A06/A07/A08 + lab) ·
+Gates humanos de plataforma se respetan (Fiverr/YouTube) · Cada escalón:
+documentar en GitHub → informar a ChatGPT → ejecutar con autorización.

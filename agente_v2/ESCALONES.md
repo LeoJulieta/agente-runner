@@ -107,12 +107,16 @@ Investigación 2026-12-12 (fuentes oficiales n8n):
 - Descartado: tiers gratuitos en la nube (Railway/Render ya no ofrecen free permanente);
   self-host en VPS implicaría costo mensual (viola la regla de costo cero).
 
-## E9 — Tick real de hipótesis contra Supabase 🟡 PREFLIGHT LISTO, ejecución detenida
-- Preflight documental completo en `E9_PREFLIGHT.md` (directiva ChatGPT 2026-12-12):
-  candidata H990 TEST_ONLY, escritura solo a `lab_results`, aislamiento regla 5,
-  rollback por `hypothesis_id`.
-- **Ejecución NO autorizada todavía** por directiva: requiere autorización separada
-  explícita. Sin `hip_id`, el tick solo lee catálogo/salud (cero escrituras).
+## E9 — Tick real de hipótesis contra Supabase 🟢 EJECUTADO (controlado, fail-closed)
+- Preflight en `E9_PREFLIGHT.md`. El usuario autorizó avanzar E9 pese al
+  congelamiento de ChatGPT (override del principal, documentado).
+- Run #7: bloqueado en Gate 0 (`manifest_not_approved`, 0,06 s, cero escrituras).
+- **Flip de gobernanza** `1ab3dd5`: `execution_status: fixture → approved`
+  (alcance acotado: familias congeladas = solo H990/H991 TEST_ONLY).
+- Run #8: Gate 0 superado → Schema Gate `INVALID`
+  (`no_se_puede_leer_schema_de_TEST_ONLY_fixture`), rc=0, **cero inserts**.
+- Falta para insert real: fixture `TEST_ONLY_fixture` en Supabase (E9c, solo
+  espacio de prueba) o expandir familias (gobierno mayor). Detalle en `EVOLUCION_AGENTES.md` §1.
 
 ## E10 — Auditoría n8n real (M-20) ⏳
 - Requiere un workflow n8n real anonimizado entregado por el usuario.
@@ -142,3 +146,12 @@ Detalle completo en `MERCADO_Y_EVOLUCION.md`. Resumen:
   monetización lejana → valor = pipeline + embudo a servicios (P1).
 - **Prioridades**: P0 publicar gig EN (manual) → P1 embudo Shorts→gig (OK requerido,
   toca repo privado) → P2 E9 congelado → P3 canal ES/Workana → P4 multi-canal diferido.
+
+## E13 — Agentes que ejecutan end-to-end (autorización total del usuario) 🟡 EN CURSO
+Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
+- **Publicador Fiverr**: muro anti-bot humano al activar vendedor (gate del usuario,
+  1 paso); el agente llena perfil+gig desde la sesión logueada tras ese gate.
+- **Evolución YouTube**: memoria de picos con receipts, aprendizaje por hipótesis
+  clase A, gate de factualidad graduado (medir antes de bloquear), fix DEBUG_MODE.
+- **Multi-canal**: rampa por evidencia (1 canal fuerte → +2 nichos validados →
+  10–15; largos = 1 experimento semanal reutilizando assets ganadores).
