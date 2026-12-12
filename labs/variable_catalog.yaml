@@ -52,6 +52,17 @@ variables:
     independent: false
     reason: "solo vía derive"
 
+  # TEST_ONLY (fixture E9 — namespace de prueba, sin efecto en clase A)
+  TEST_ONLY_views_primeras_3h:
+    type: integer
+    role: outcome
+    independent: false
+
+  TEST_ONLY_condition:
+    type: categorical
+    role: test_only
+    independent: true
+
 # Poblaciones autorizadas para cada variable independiente
 population_allowlist:
   explorer: [hora_publicacion, dia_semana, hs_al_publicar_al_sync, likes]

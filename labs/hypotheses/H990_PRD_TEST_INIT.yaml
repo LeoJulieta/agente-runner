@@ -16,3 +16,8 @@ cost_limit: 0
 authorized: false
 test_only: true
 notes: "Fixture only for PR D v2 Gate 0 validation. Not a scientific hypothesis; do not execute."
+# E9d (autorizado por el usuario 2026-12-12): var_roles requeridos por el
+# Contract Gate del motor. Namespace TEST_ONLY: sin efecto en clase A.
+var_roles:
+  TEST_ONLY_condition: test_only
+  TEST_ONLY_views_primeras_3h: outcome
