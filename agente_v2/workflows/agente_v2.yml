@@ -1,0 +1,122 @@
+name: Agente Superior v2 - ciclo autonomo
+
+# Reemplaza a ejecutar_agente.yml con 3 fixes verificados (auditoria 2026-12-01):
+#  1. continue-on-error en deploy-edge-function: el job run-agent SIEMPRE corre
+#     (antes 1 token invalido tumbaba el workflow entero, 617 runs en rojo).
+#  2. Supabase CLI v2.107.0 -> v3.5.0 (estable vigente, asset verificado).
+#  3. Step preflight: valida formato sbp_ del token ANTES de intentar deploy
+#     y avisa en el log si falta (error accionable, no 500 runs ciegos).
+#
+# Ademas integra agente_v2/: tools A06/A07 del Enjambre + labs_bridge +
+# llm_router multi-proveedor (Groq -> OpenRouter -> Cohere -> Gemini).
+#
+# Costo USD 0: corre en el repo PUBLICO agente-runner (minutos ilimitados),
+# checkout del codigo privado vía PRIVATE_REPO_PAT como los workflows actuales.
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      hip_id:
+        description: 'ID de hipotesis a tickear (vacio = solo catalogo/salud)'
+        required: false
+        default: ''
+
+jobs:
+  deploy-edge-function:
+    runs-on: ubuntu-latest
+    # FIX 1: un fallo de deploy ya no tumba el ciclo completo
+    continue-on-error: true
+    steps:
+      - name: Checkout repo privado (agente-autonomo)
+        uses: actions/checkout@v4
+        with:
+          repository: LeoJulieta/agente-autonomo
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+
+      # FIX 3: preflight del formato del token (sbp_...) antes de deployar
+      - name: Preflight - formato de SUPABASE_ACCESS_TOKEN
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::warning::SUPABASE_ACCESS_TOKEN vacio - regenerar en"
+            echo "Dashboard > Account > Access Tokens (formato sbp_...)"
+            exit 0
+          fi
+          case "$SUPABASE_ACCESS_TOKEN" in
+            sbp_*) echo "Formato sbp_ OK" ;;
+            *) echo "::warning::Token sin prefijo sbp_ - probablemente invalido" ;;
+          esac
+
+      # FIX 2: CLI vigente v3.5.0 (la v2.107.0 tenia 5 meses)
+      - name: Instalar Supabase CLI v3.5.0
+        run: |
+          mkdir -p "$HOME/.local/share/supabase"
+          curl -sL https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_amd64.tar.gz \
+            | tar -xzf - -C "$HOME/.local/share/supabase"
+          echo "$HOME/.local/share/supabase" >> $GITHUB_PATH
+          supabase --version
+
+      - name: Deploy notify-approval Edge Function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase functions deploy notify-approval \
+            --project-ref btvfhopootvkqnpbctsq \
+            --no-verify-jwt
+
+      - name: Configurar secrets de la Edge Function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase secrets set \
+            GMAIL_USER=julietamusictube@gmail.com \
+            GMAIL_APP_PASS=${{ secrets.GMAIL_APP_PASS }} \
+            --project-ref btvfhopootvkqnpbctsq
+
+  run-agent-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repo privado (agente-autonomo)
+        uses: actions/checkout@v4
+        with:
+          repository: LeoJulieta/agente-autonomo
+          token: ${{ secrets.PRIVATE_REPO_PAT }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          pip install pyyaml
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f agente_v2/requirements.txt ]; then pip install -r agente_v2/requirements.txt; fi
+
+      - name: Tick del agente v2 (salud + lab + auditoria n8n)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEYS }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          if [ -f agente_v2/orquestador.py ]; then
+            python agente_v2/orquestador.py --tick --root .
+          else
+            echo "agente_v2/ no presente en el repo privado - fallback al agente clasico"
+            python agente_principal.py
+          fi
+
+      - name: Subir receipts como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agente-v2-receipts-${{ github.run_number }}
+          path: agente_v2/out/receipts/
+          retention-days: 30
+          if-no-files-found: ignore
