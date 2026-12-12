@@ -66,12 +66,14 @@ jobs:
       # --yes en modo no-interactivo ("Confirmation required... stdout is not
       # a terminal"). La auth con el token sbp_ nuevo ya funciona (run #3
       # llego a "Target: project btvfhopootvkqnpbctsq").
+      # FIX 5 (run #4): --remote requiere forma con igual (--remote=<ref>);
+      # la forma separada se parsea como operando y aborta en 1s.
       - name: Deploy notify-approval Edge Function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           supabase functions deploy notify-approval \
-            --remote btvfhopootvkqnpbctsq \
+            --remote=btvfhopootvkqnpbctsq \
             --no-verify-jwt \
             --yes
 
@@ -82,7 +84,7 @@ jobs:
           supabase secrets set \
             GMAIL_USER=julietamusictube@gmail.com \
             GMAIL_APP_PASS=${{ secrets.GMAIL_APP_PASS }} \
-            --remote btvfhopootvkqnpbctsq
+            --remote=btvfhopootvkqnpbctsq
 
   run-agent-v2:
     runs-on: ubuntu-latest
