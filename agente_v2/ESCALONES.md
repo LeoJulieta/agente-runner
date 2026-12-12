@@ -115,8 +115,16 @@ Investigación 2026-12-12 (fuentes oficiales n8n):
   (alcance acotado: familias congeladas = solo H990/H991 TEST_ONLY).
 - Run #8: Gate 0 superado → Schema Gate `INVALID`
   (`no_se_puede_leer_schema_de_TEST_ONLY_fixture`), rc=0, **cero inserts**.
-- Falta para insert real: fixture `TEST_ONLY_fixture` en Supabase (E9c, solo
-  espacio de prueba) o expandir familias (gobierno mayor). Detalle en `EVOLUCION_AGENTES.md` §1.
+- **E9c** (fixture creada vía SQL Editor, verificada 5 filas 120–210) → Run #9:
+  Schema Gate OK → Contract Gate `INVALID` (dependiente no en catálogo).
+- **E9d** (`8736c5c`): entradas TEST_ONLY en `variable_catalog.yaml` + `var_roles`
+  en H990 → Contract Gate PASS local. Run #10: medición →
+  `engine_execution_failed` (métrica `TEST_ONLY_logistic_initiation` no
+  implementada en el despacho L483; solo familia correlación).
+- Cadena viva de gates fail-closed: #7 Gate0 → #8 Schema → #9 Contract →
+  #10 Measure. Cero escrituras no deseadas en toda la cadena.
+- Próxima decisión E9e (con currencia ChatGPT): implementar métrica TEST_ONLY
+  en el motor vs cambiar métrica del fixture vs aceptar frontera actual.
 
 ## E10 — Auditoría n8n real (M-20) ⏳
 - Requiere un workflow n8n real anonimizado entregado por el usuario.

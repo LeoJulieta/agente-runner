@@ -22,10 +22,23 @@ superar cada gate)**:
 - Diagnóstico local complementario: en Windows el manifiesto falla antes por
   `manifest_contract_hash_mismatch` (artefacto CRLF vs LF; en GHA/Linux el hash valida).
 
-**Qué falta para un tick con insert**: que exista el dataset fixture
-`TEST_ONLY_fixture` (tabla/columnas) en Supabase — escalón E9c separado, solo
-espacio de prueba. Alternativa de gobierno mayor: expandir familias del
-manifiesto a una hipótesis clase A (decisión aparte, no tomada).
+**Cadena continuada (misma sesión, autorización del usuario):**
+- **E9c fixture creada**: tabla `public."TEST_ONLY_fixture"` (id, created_at,
+  TEST_ONLY_condition, TEST_ONLY_views_primeras_3h) vía SQL Editor, 5 filas
+  sintéticas verificadas (120–210). Run #9: Schema Gate **OK** → Contract Gate
+  `INVALID dependiente_..._no_en_catalogo`.
+- **E9d catálogo** (`8736c5c`, aditivo): entradas TEST_ONLY en
+  `variable_catalog.yaml` + `var_roles` en H990. Contract Gate local **PASS**.
+- Run #10: medición → `engine_execution_failed` rc=1. Causa raíz: el despacho
+  de métricas (`lab_engine.py` L483) solo implementa familia correlación;
+  `TEST_ONLY_logistic_initiation` no existe → excepción envuelta, cero inserts.
+
+**Qué falta para un tick con insert** (decisión E9e): implementar la métrica
+TEST_ONLY en el motor, cambiar la métrica del fixture a una soportada, o aceptar
+la frontera actual (pipeline probado hasta medición). Cualquiera exige tocar
+código de producción del lab o su fixture: se documenta y se concurre con
+ChatGPT antes de ejecutar. Alternativa de gobierno mayor: expandir familias
+del manifiesto a una hipótesis clase A (decisión aparte, no tomada).
 
 **Para qué sirve E9 (simple)**: es el primer uso real del laboratorio. Las
 hipótesis clase A miden cosas como "¿la hora de publicación afecta vistas?"
