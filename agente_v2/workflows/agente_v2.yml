@@ -77,6 +77,9 @@ jobs:
             --no-verify-jwt \
             --yes
 
+      # FIX 6 (run #5): secrets set es un cambio hosted -> CLI v3.5.0 exige
+      # --yes (o SUPABASE_YES en el shell) en modo no-interactivo. El deploy
+      # de la funcion ya funciona (run #5: "Deployed Functions... notify-approval").
       - name: Configurar secrets de la Edge Function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
@@ -84,7 +87,8 @@ jobs:
           supabase secrets set \
             GMAIL_USER=julietamusictube@gmail.com \
             GMAIL_APP_PASS=${{ secrets.GMAIL_APP_PASS }} \
-            --remote=btvfhopootvkqnpbctsq
+            --remote=btvfhopootvkqnpbctsq \
+            --yes
 
   run-agent-v2:
     runs-on: ubuntu-latest
