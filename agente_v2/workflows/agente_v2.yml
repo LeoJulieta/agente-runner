@@ -8,10 +8,11 @@ name: Agente Superior v2 - ciclo autonomo
 #     y avisa en el log si falta (error accionable, no 500 runs ciegos).
 #
 # Ademas integra agente_v2/: tools A06/A07 del Enjambre + labs_bridge +
-# llm_router multi-proveedor (Groq -> OpenRouter -> Cohere -> Gemini).
+# llm_router multi-proveedor (Groq -> OpenRouter -> Cohere -> Gemini -> Ollama).
 #
-# Costo USD 0: corre en el repo PUBLICO agente-runner (minutos ilimitados),
-# checkout del codigo privado vía PRIVATE_REPO_PAT como los workflows actuales.
+# Costo USD 0: corre en el repo PUBLICO agente-runner (minutos ilimitados).
+# El codigo v2 + labs/ viven en ESTE repo publico; el repo privado
+# (agente-autonomo) se checkout-ea en subdir para el agente clasico/agente_principal.
 
 on:
   schedule:
@@ -19,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       hip_id:
-        description: 'ID de hipotesis a tickear (vacio = solo catalogo/salud)'
+        description: 'ID de hipotesis a tickear (vacio = solo catalogo/salud, sin ejecutar lab)'
         required: false
         default: ''
 
@@ -80,11 +81,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repo privado (agente-autonomo)
+      # Repo publico (este): agente_v2/ + labs/ (hipotesis + lab_engine)
+      - name: Checkout repo publico (agente-runner)
+        uses: actions/checkout@v4
+
+      # Repo privado en subdir: agente clasico (agente_principal.py, etc.)
+      - name: Checkout repo privado en subdir
         uses: actions/checkout@v4
         with:
           repository: LeoJulieta/agente-autonomo
           token: ${{ secrets.PRIVATE_REPO_PAT }}
+          path: privado
 
       - uses: actions/setup-python@v5
         with:
@@ -94,7 +101,7 @@ jobs:
         run: |
           pip install pyyaml
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          if [ -f agente_v2/requirements.txt ]; then pip install -r agente_v2/requirements.txt; fi
+          if [ -f privado/requirements.txt ]; then pip install -r privado/requirements.txt; fi
 
       - name: Tick del agente v2 (salud + lab + auditoria n8n)
         env:
@@ -105,11 +112,11 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          if [ -f agente_v2/orquestador.py ]; then
-            python agente_v2/orquestador.py --tick --root .
+          HIP="${{ inputs.hip_id }}"
+          if [ -n "$HIP" ]; then
+            python agente_v2/orquestador.py --labs "$HIP" --root .
           else
-            echo "agente_v2/ no presente en el repo privado - fallback al agente clasico"
-            python agente_principal.py
+            python agente_v2/orquestador.py --tick --root .
           fi
 
       - name: Subir receipts como artifact
