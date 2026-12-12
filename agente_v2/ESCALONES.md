@@ -131,3 +131,14 @@ Secuencia cumplida: documentar en GitHub → informar a ChatGPT → activar.
 - **Publicación en Fiverr**: paso manual del usuario (cuenta/captcha) con el copy
   listo. El agente queda activado del lado infraestructura: pedidos reales solo
   requieren depositar el JSON anonimizado en `inbox_workflows/`.
+
+## E12 — Investigación de mercado + evolución (2026-12-12) ✅
+Detalle completo en `MERCADO_Y_EVOLUCION.md`. Resumen:
+- **Fiverr EN viable**: gigs de auditoría n8n a USD 30/60/95 con reseñas reales
+  (uno con 476). Nuestro Basic USD 10 está bajo el piso de mercado → sugerido 20–25.
+- **Fiverr ES**: nicho auditoría vacío (todo construcción) → primer mover posible.
+- **Upwork**: demanda n8n alta (16,1% de postings IA) pero formato build/con acceso.
+- **YouTube Studio leído**: 18 subs, 7,2K vistas/28d, watch 12,1 h; tráfico del feed;
+  monetización lejana → valor = pipeline + embudo a servicios (P1).
+- **Prioridades**: P0 publicar gig EN (manual) → P1 embudo Shorts→gig (OK requerido,
+  toca repo privado) → P2 E9 congelado → P3 canal ES/Workana → P4 multi-canal diferido.
