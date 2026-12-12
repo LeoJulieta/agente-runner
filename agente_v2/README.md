@@ -79,8 +79,12 @@ Sin clave, el backend se salta sin romper el ciclo.
 - [x] **E2** `labs_bridge.py` catalogo + gates (modo seguro sin engine)
 - [x] **E3** `orquestador.py` tick completo + receipts hasheados
 - [x] **E4** Workflow `agente_v2.yml` con fixes de deploy verificados
-- [ ] **E5** Despliegue en `LeoJulieta/agente-runner` (push con aprobacion)
-- [ ] **E6** Tick real de una hipotesis contra Supabase (lab_results)
+- [x] **E5** Despliegue en `LeoJulieta/agente-runner` (commits 39ae6c2 + 6fd9ee6, 2026-12-12)
+- [x] **E6a** Primera corrida en GitHub Actions (run #1, 43s): run-agent-v2 OK +
+      artifact receipt 728B; deploy aislado por continue-on-error y preflight
+      detecto el token sin `sbp_` (causa raiz de los 617 runs rojos)
+- [ ] **E6b** Tick real de una hipotesis contra Supabase (lab_results) — requiere
+      token `sbp_` valido regenerado por el usuario en Supabase Dashboard
 - [ ] **E7** Auditoria n8n real (workflow anonimizado del usuario, M-20)
 
 ## Reglas respetadas

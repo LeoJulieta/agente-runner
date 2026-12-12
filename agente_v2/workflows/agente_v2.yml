@@ -52,13 +52,15 @@ jobs:
           esac
 
       # FIX 2: CLI vigente v3.5.0 (la v2.107.0 tenia 5 meses)
+      # NOTA: $GITHUB_PATH aplica a steps SIGUIENTES, no al actual -> la
+      # verificacion de version usa ruta completa (bug exit 127 run #1).
       - name: Instalar Supabase CLI v3.5.0
         run: |
           mkdir -p "$HOME/.local/share/supabase"
           curl -sL https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_amd64.tar.gz \
             | tar -xzf - -C "$HOME/.local/share/supabase"
           echo "$HOME/.local/share/supabase" >> $GITHUB_PATH
-          supabase --version
+          "$HOME/.local/share/supabase/supabase" --version
 
       - name: Deploy notify-approval Edge Function
         env:
