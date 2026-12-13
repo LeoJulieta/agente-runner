@@ -331,3 +331,15 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   expandir; A14 sin despliegue simultáneo). Gallery: 1 intento in-situ aprobado;
   probado en paralelo = sin ref (snapshot excluye file inputs) → manual, sin
   reintentos ni eventos sintéticos. Publish sigue siendo clic del usuario.
+
+## E28 — Gallery manual OK → Publish: gig completo, espera verificaciones del usuario ✅
+- Usuario arrastró gig_cover.jpg: verificado por captura (slot 1 = "Primary",
+  titular n8n WORKFLOW AUDIT visible) + input con archivo. Save&Continue por
+  secuencia → wizard=5&tab=publish ("Your service was created").
+- Pasos 1-5 en verde (Overview/Pricing/Description&FAQ/Requirements/Gallery);
+  paso 6 Publish sin botón: Fiverr exige completar verificación y perfil
+  (teléfono SMS + datos personales/negocio + ID/selfie según Help oficial
+  rebuscado 2026-12-13). CTAs visibles: Back / Go to dashboard.
+- Esos trámites son del usuario (código SMS, documento, selfie; desktop).
+  Agente NO publica ni verifica identidad. Al completarlos: reaparece Publish;
+  clic final = usuario. Ganancia real sigue USD 0 hasta primera venta.
