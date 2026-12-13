@@ -27,7 +27,7 @@ credenciales ni resultados inventados.
 **Skills and expertise:** n8n · Workflow automation · JSON analysis ·
 Static code analysis · Automation debugging · Make.com basics · API integration
 
-**Experience headline:** `Built open-source n8n audit toolchain (public repos, verified runs)`
+**Experience headline:** `auditing n8n workflows`
 
 **Work experience (entrada honesta, trabajo por proyecto):**
 - `Automation reliability projects — Independent (2026)`

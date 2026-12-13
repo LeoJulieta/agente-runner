@@ -35,6 +35,9 @@ en producción. Costo de producción USD 0 (herramientas propias verificadas).
 - **Entregable**: todo STANDARD + **re-auditoría de verificación**: el cliente
   aplica correcciones y se repite el análisis entregando antes/después con
   métricas (precisión/recall del benchmark A08 como referencia de método).
+  La re-verificación se realiza sobre el nuevo JSON exportado y entregado por
+  el comprador: no implica acceder a su cuenta, ejecutar workflows ni verificar
+  entornos productivos.
 - **Incluye**: informe comparativo, casos de regresión sugeridos, sesión de
   preguntas por mensaje (asincrónica).
 - **Tiempo**: 5 días. **Revisiones**: 3.
@@ -50,6 +53,8 @@ en producción. Costo de producción USD 0 (herramientas propias verificadas).
 
 ## Límites generales (declarados en el gig)
 - Análisis **estático** del JSON: no se ejecuta el workflow ni se accede a cuentas.
+- **Revisiones**: cubren aclaraciones o correcciones del informe dentro del
+  alcance contratado; no son auditorías ilimitadas de nuevos workflows o nuevas versiones.
 - Sin credenciales, sin acceso a producción, **sin reparaciones productivas**:
   se entrega diagnóstico + guía de arreglo para que el cliente (o su dev) repare.
 - n8n no se instala en el proceso: el análisis no lo requiere.

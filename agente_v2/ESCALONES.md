@@ -190,3 +190,16 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Portada generada: `gig_cover.jpg` 1280×769 (rotulada DEMO/sintética, honesta).
 - Publicación: tras completar pasos, revisión de borrador por ChatGPT y clic
   final del usuario (directiva vigente). Ganancia USD 0 hasta venta cobrada.
+
+## E17 — Herramienta reutilizable A09 + ajustes de ChatGPT aplicados ✅
+- **A09 `tools/a09_validador_gig.py`** (nueva herramienta atómica reutilizable):
+  valida límites (título ≤80, titular ≤32 -ing minúscula, descripción ≤1200),
+  precios 10/35/75 y los 3 ajustes de revisión de ChatGPT. Corrida inicial
+  detectó desvíos reales (titular viejo en doc, definiciones ausentes) →
+  copy corregido → **9/9 PASS**. Reutilizable en cada gig/canal futuro.
+- Ajustes incorporados al copy: Premium delimitado a JSON nuevo del comprador
+  sin acceso/ejecución; revisiones = aclaraciones del informe dentro del
+  alcance (no auditorías ilimitadas); receipt sin vender certificación.
+- Wizard: categoría/sub/tags pendientes de clics manuales del usuario
+  (selector virtualizado no cede a automatización; ruta exacta entregada).
+  Pricing→Gallery los completa el agente tras desbloquear paso 1.
