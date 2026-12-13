@@ -227,3 +227,30 @@ Backlot declara en su carpeta `research/higgsfield/`).
   (descarga de modelos LTX = primer costo de tiempo, único costo cero en $).
   Nota clean-room: se reimplementan funcionalidades con modelos open-weights;
   no se copia código ni assets propietarios de Higgsfield.
+
+## 8. Video de referencia analizado + honestidad A10 + validación A10.1
+
+**Short de referencia** (`U-U-x6eKbQQ`, @11aicode, analizado por frames locales):
+tutorial listicle de 4 pasos ("Reel Editing FREE with Google Antigravity"),
+estética neón oscura, tarjetas STEP n° con tipografía cinética, mascota avatar,
+inserts de pantalla del agente instalando hyperframes/ffmpeg/whisper/edge-tts.
+61 s, 1080×1920, ~2,3K likes y 269 comentarios (engagement tutorial alto).
+- **¿Se puede crear? Sí**: el stack del video es literalmente el nuestro
+  (ffmpeg + whisper + edge-tts ya están en el pipeline; mascota/tarjetas vía
+  Pollinations/PIL; inserts de pantalla vía grabación del navegador/escritorio).
+- **¿Conviene?** Como formato **complementario** tutorial/meta (embudo natural
+  hacia el gig de auditoría: audiencia de automatización), no como reemplazo
+  del pipeline de datos curiosos. Plantilla = tarjetas de pasos con A10 motion.
+
+**Honestidad sobre A10** (observación del usuario, correcta): el clip de prueba
+con gradiente NO supera al output actual del agente (Pexels real + composición
+por frames). El valor de A10 es otro: hooks/tarjetas con movimiento cinematográfico
+y acabado (fade/viñeta) sobre material real; y A11 (Backlot) para clips hero
+generados. El test de gradiente solo probó el mecanismo.
+
+**Validación A10.1** (directiva ChatGPT; privado `736e6ca`):
+- Mismo input, antes vs después: duración idéntica 10,0 s (617.878 vs 681.614 bytes).
+- PSNR frame t=5 s: 13,51 dB → la viñeta PI/5 se nota fuerte (dato para ajustar ángulo si se quiere más sutil).
+- Fallback: la rama está verificada por lectura; el truco PATH="" no ejerció la
+  falla en Windows (rc=0) — limitación declarada en `validacion_a10_1.json`.
+- Hashes muestra: viejo `55008025…A1FB279A6`, nuevo `D02387EF…273ADD86`.

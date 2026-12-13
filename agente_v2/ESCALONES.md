@@ -228,6 +228,17 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Lanzamiento en sesión Colab/Kaggle = escalón siguiente (descarga modelos).
   Integración prevista: fuente premium en fallbacks de video_generator.py.
 
+## E21 — Validación A10.1 + análisis del Short de referencia ✅
+- ChatGPT concurrió con A10 (no revertir) y pidió validación antes de ampliar.
+- `validar_a10.py` en repo privado (commits `b6c6477`→`736e6ca`): antes/después
+  con mismo input — duración idéntica 10,0 s; PSNR 13,51 dB (viñeta fuerte,
+  revisable); fallback verificado por lectura (PATH Windows no ejercitable).
+- Short @11aicode analizado por frames: listicle tutorial neón (ffmpeg/whisper/
+  edge-tts en pantalla = nuestro stack). Veredicto: crear = SÍ (99% stack actual);
+  conviene como formato complementario tutorial con embudo a Fiverr.
+- Honestidad A10: el gradiente de prueba no supera al Pexels real del agente;
+  su rol = hooks/tarjetas con movimiento + acabado, y A11 para héroes generados.
+
 ## E19 — A10 integrada al agente de Shorts (repo privado) + A09 conservada ✅
 - Repo privado clonado (credenciales locales OK): `video_generator.py` renderiza
   con Pexels/Pollinations/Gemini + Edge TTS + ffmpeg; ya existía `evolution_engine.py`
