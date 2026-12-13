@@ -317,3 +317,17 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   manual del usuario = arrastrar gig_cover.jpg al primer cuadro Images (up to 3)
   o Browse→elegir el archivo. Tras eso: agente Save&Continue a la vista previa
   de Publish; la publicación = clic final del usuario.
+
+## E27 — Protocolo de cierre + repos extra + veredicto ChatGPT ✅
+- REGLA NUEVA (usuario): antes de cerrar cualquier tarea, incluso incompleta →
+  rebuscar en internet y consultar a ChatGPT (validar/completar/mejorar). Aplicada
+  en este mismo escalón.
+- Repos LeoJulieta completos (gh, 10): + privados infraestructura-ia-inventario
+  (inventario auditable Swarm, 25+ auditorías, convenciones de evidencia),
+  opencode-sandbox (SwarmBridge, auditorías S49-S55), trading-bot (vacío).
+  agente-autonomo: 1292 rutas (pain_point_miner, quality_curator, competencia,
+  monetizacion, landing_generator...). Detalle en ENSAMBRE_Y_CANAL_AUTONOMO.md.
+- ChatGPT: A13 ANTES de escalar canales (scout verificable → piloto → recién
+  expandir; A14 sin despliegue simultáneo). Gallery: 1 intento in-situ aprobado;
+  probado en paralelo = sin ref (snapshot excluye file inputs) → manual, sin
+  reintentos ni eventos sintéticos. Publish sigue siendo clic del usuario.

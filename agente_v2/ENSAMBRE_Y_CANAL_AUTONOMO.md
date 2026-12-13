@@ -71,3 +71,37 @@ Privado: `agente-autonomo` (clonado y auditado en esta sesión).
 Conclusión simple: los videos describen exactamente la arquitectura que ya
 construimos y tenemos corriendo en GitHub; lo que falta son piezas concretas
 (A13/A14/miniaturas-gate), no el concepto. Costo USD 0 en todo.
+
+## Addendum E27 — Repos extra + validación ChatGPT (protocolo de cierre, pedido del usuario)
+
+**Protocolo nuevo permanente:** antes de cerrar cualquier tarea (aunque quede
+incompleta) → rebuscar en internet → consultar a ChatGPT → recién entonces cerrar.
+
+Inventario completo verificado con sesión `gh` (10 repos): 6 públicos +
+privados `agente-autonomo`, `infraestructura-ia-inventario`, `opencode-sandbox`,
+`trading-bot`.
+
+- **`infraestructura-ia-inventario`** (52 rutas): registro auditable central del
+  Swarm — `INVENTARIO_MAESTRO.md`, `ESTADO_ACTUAL`, convenciones VERIFICADO_ACTUAL/
+  HISTORICO/DOCUMENTADO/INFERIDO/PENDIENTE/BLOQUEADO, 25+ auditorías fechadas,
+  `HOJA_DE_RUTA_MAESTRA_SWARM_GITHUB_PC_OPENCODE` (SwarmBridge planner/executor/
+  verifier, misiones, recibos). Es la capa chequeo-resultados de punta a punta.
+- **`opencode-sandbox`** (10 rutas): prototipo swarm + auditorías independientes
+  (queue cancellation, revisión independiente S49-S55). 11/11 tests simulados
+  históricos; no prueba integración live (lección ya registrada ahí).
+- **`agente-autonomo`** (1.292 rutas): además de Shorts/evolution: `pain_point_miner`,
+  `quality_curator_agent`, `competencia_shorts`, `paso1_competencia`,
+  `investigar_por_que_funciono`, `comparar_fuentes_evergreen`, `google_trends`,
+  `monetizacion`, `newsletter_integration_agent`, `landing_generator`,
+  `approval_manager` — investigación→contenido→monetización con aprobación humana.
+- **`fractal-film`** (repo público, 52 rutas): snapshot viejo del proyecto
+  (Remotion + scripts); el grueso vive en el workspace local.
+- `trading-bot` privado: 1 ruta (vacío práctico).
+
+**Veredicto ChatGPT 2026-12-13 (consulta Muse→ChatGPT):** A13 aprobada ANTES
+de escalar canales (nicho-scout con fuentes verificables y scoring reproducible →
+validar → piloto de nicho → recién ahí expandir; A14 documentado sin despliegue
+simultáneo). Gallery: un solo intento in-situ sin mover el DOM ni eventos
+sintéticos; si aparece PX/captcha, parar. Ese intento se probó en paralelo:
+`aria-label` in-situ NO generó ref en snapshot (Fiverr excluye file inputs) →
+sin upload → corresponde arrastre manual del usuario, sin reintentos.
