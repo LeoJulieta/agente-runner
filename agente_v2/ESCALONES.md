@@ -171,3 +171,11 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   por automatización quedó bloqueada (input file sin ref en snapshot; drop sin
   ingesta) → micro-paso manual de 20 s. Continue no avanza (hipótesis: foto requerida).
 - Siguiente: foto → Continue → wizard del gig con copy listo (PERFIL_FIVERR.md).
+
+## E15 — Vendedor Fiverr ACTIVADO + gig tras gate humano 🎉
+- Error "en experiencia" = titular: límite 32 chars **y** debe empezar con verbo
+  en -ing minúscula. Corregido a "auditing n8n workflows" → Continue desbloqueó.
+- Diálogo "You're Fiverr's newest freelancer!" — cuenta vendedora activa.
+  Upsell Seller Plus US$15 ignorado (costo $0). Foto aplicada por el usuario.
+- Gig: enlace directo disparó anti-bot (PXCR10002539) → el usuario completa el
+  desafío en su pestaña; el agente llena el wizard con copy listo a continuación.

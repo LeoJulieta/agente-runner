@@ -82,6 +82,17 @@ Objetivo usuario: agente que publique el gig por él con su autorización.
   restaurado a su lugar. La subida automática sigue sin vía (input excluido
   del snapshot; drop no ingiere): arrastre manual del usuario con el archivo
   ya preparado (`avatar_final.jpg` 400px desde su foto descargada).
+- **Titular corregido por reglas reales de Fiverr**: límite 32 caracteres Y
+  debe empezar con verbo en -ing en minúscula (pista "Start with an action word
+  ending in -ing"). Quedó: "auditing n8n workflows" (22). Ese era el error en
+  rojo "a la altura de experiencia" + tooltip "You need to add your experience
+  headline to continue" que bloqueaba Continue.
+- **VENDEDOR ACTIVADO** ("It's official... You're Fiverr's newest freelancer!",
+  diálogo post-Continue; upsell pago US$15 ignorado por regla costo $0).
+  Foto aplicada por el usuario. Dashboard de vendedor alcanzado.
+  Wizard del gig: el enlace directo `/manage_gigs/new` disparó de nuevo el
+  desafío anti-bot (PXCR10002539) → gate humano del usuario en su pestaña;
+  tras pasarlo, el agente llena el wizard completo con el copy listo.
 
 ## 3. Evolución del agente de YouTube Shorts (repo privado agente-autonomo)
 
