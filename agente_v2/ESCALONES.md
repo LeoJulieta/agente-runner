@@ -179,3 +179,14 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Upsell Seller Plus US$15 ignorado (costo $0). Foto aplicada por el usuario.
 - Gig: enlace directo disparó anti-bot (PXCR10002539) → el usuario completa el
   desafío en su pestaña; el agente llena el wizard con copy listo a continuación.
+
+## E16 — Borrador del gig iniciado (título guardado; wizard sigue manual guiado) 🟡
+- Wizard abierto vía dashboard ("Crea un Servicio", orgánico). Título cargado:
+  "audit your n8n workflow for errors and risky nodes" (tras prefijo "I will", ≤80).
+  **Save ejecutado**: borrador persistido en la cuenta.
+- Selector de categoría/subcategoría: no cede a automatización (clics sintéticos,
+  tipeo y clic confiable con ref fugaz fallaron; lista virtualizada + PX activo).
+  Ruta manual exacta en PERFIL_FIVERR.md con copy listo por paso.
+- Portada generada: `gig_cover.jpg` 1280×769 (rotulada DEMO/sintética, honesta).
+- Publicación: tras completar pasos, revisión de borrador por ChatGPT y clic
+  final del usuario (directiva vigente). Ganancia USD 0 hasta venta cobrada.
