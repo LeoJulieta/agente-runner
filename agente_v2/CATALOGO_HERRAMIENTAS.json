@@ -96,6 +96,14 @@
   "created": "2026-12-13"
  },
  {
+  "name": "a19_dashboard",
+  "path": "agente_v2/tools/a19_dashboard.py",
+  "purpose": "Dashboard unico de TODO (HTML offline): KPIs, fabrica/integridad, scout, piezas, pendientes, propuestas, escalones",
+  "sha256": "523c8b473a13b468c3e1788e9bddab987810ad757c60195a922aa78f7b3f1bc7",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
   "name": "generar_nb_a11",
   "path": "agente_v2/tools/generar_nb_a11.py",
   "purpose": "(sembrado desde archivo existente)",

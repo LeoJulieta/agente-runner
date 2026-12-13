@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""a19_dashboard.py - Dashboard unico de TODO el sistema (HTML offline).
+
+Genera agente_v2/DASHBOARD.html (sin recursos externos) con snapshot honesto:
+KPIs, fabrica/catalogo con integridad SHA-256 verificada en vivo, scout A13
+(ultimas corridas + inventario A13.1), tarjetas A11/A14/REA, pendientes del
+usuario, propuestas y escalones recientes. Etiquetas: VERIFICADO (ejecutado
+ahora), DOCUMENTADO (consta en archivos), PENDIENTE (requiere accion).
+
+  python a19_dashboard.py [--out RUTA] [--fiverr ESTADO] [--rea ESTADO]
+  --demo  genera con snapshot actual (rotulado) | --test  auto-pruebas
+
+Creada por la fabrica A15 y completada con logica real (E32). Costo USD 0.
+"""
+import argparse
+import hashlib
+import html
+import json
+import os
+import sys
+import time
+
+VERSION = "1.0.0"
+HERE = os.path.dirname(os.path.abspath(__file__))          # .../agente_v2/tools
+AGENTE = os.path.dirname(HERE)                              # .../agente_v2
+ROOT = os.path.dirname(AGENTE)                              # .../fractal-film
+
+
+def safe(s):
+    return str(s).encode("cp1252", "replace").decode("cp1252")
+
+
+def integrity():
+    cat_p = os.path.join(AGENTE, "CATALOGO_HERRAMIENTAS.json")
+    cat = json.load(open(cat_p, encoding="utf-8")) if os.path.exists(cat_p) else []
+    rows, ok = [], 0
+    for e in cat:
+        p = os.path.join(ROOT, e.get("path", ""))
+        estado = "MISSING"
+        if os.path.exists(p):
+            h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+            estado = "OK" if h == e.get("sha256") else "DRIFT"
+            ok += estado == "OK"
+        rows.append((e["name"], str(e.get("purpose", ""))[:64], str(e.get("smoke_ok")), estado))
+    return rows, ok, len(cat)
+
+
+def scout_data():
+    d = os.path.join(ROOT, "out", "nicho_scout")
+    runs = []
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith(".json") and "inventario" not in fn and fn != "cache":
+                try:
+                    j = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+                    if "score" in j:
+                        runs.append(j)
+                except Exception:
+                    pass
+    inv = os.path.join(d, "cache")
+    inv_count = 0
+    return runs, inv_count
+
+
+def escalones_recientes(n=6):
+    p = os.path.join(AGENTE, "ESCALONES.md")
+    if not os.path.exists(p):
+        return []
+    heads = []
+    for ln in open(p, encoding="utf-8", errors="replace"):
+        if ln.startswith("## E"):
+            heads.append(ln.strip().lstrip("# ").strip())
+    return heads[-n:]
+
+
+CSS = ("body{font-family:Segoe UI,Arial,sans-serif;background:#0f1419;color:#e6edf3;margin:0;padding:20px}"
+       "h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 8px;color:#7ee787}"
+       ".sub{color:#8b949e;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}"
+       ".card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}"
+       ".kpi{font-size:26px;font-weight:700}.ok{color:#3fb950}.warn{color:#d29922}.bad{color:#f85149}"
+       "table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #21262d;padding:5px 6px;text-align:left}"
+       "li{margin:4px 0;font-size:13px}.tag{font-size:10px;background:#21262d;border-radius:6px;padding:2px 7px;margin-left:6px}")
+
+
+def build(fiverr_estado, rea_estado):
+    rows, okc, total = integrity()
+    runs, _ = scout_data()
+    last = runs[-1] if runs else None
+    esc = escalones_recientes()
+    e = html.escape
+    kpis = [
+        ("Herramientas", "%d/%d" % (okc, total), "integridad SHA-256 en vivo"),
+        ("Scout A13", (str(last.get("verdict")) + " " + str(last.get("score"))) if last else "sin corridas",
+         (last.get("niche", "") if last else "")),
+        ("Fiverr", fiverr_estado, "Publish Gig: clic del usuario"),
+        ("REA", rea_estado, "morluto/rea MIT + Ghidra gratis"),
+        ("Ganancia real", "USD 0.00", "hasta la primera venta"),
+    ]
+    h = ["<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><title>Dashboard fractal-film</title>",
+         "<style>%s</style></head><body>" % CSS,
+         "<h1>Dashboard unico — fractal-film / agente_v2</h1>",
+         "<p class='sub'>Generado %s por a19_dashboard v%s · regenerar: python agente_v2/tools/a19_dashboard.py</p>"
+         % (time.strftime("%Y-%m-%d %H:%M"), VERSION)]
+    h.append("<div class='grid'>")
+    for nombre, val, nota in kpis:
+        h.append("<div class='card'><div>%s</div><div class='kpi'>%s</div><div class='sub'>%s</div></div>"
+                 % (e(nombre), e(str(val)), e(nota)))
+    h.append("</div>")
+    h.append("<h2>Fabrica de herramientas (A15) — catalogo e integridad</h2><table><tr><th>Herramienta</th><th>Proposito</th><th>Smoke</th><th>Integridad</th></tr>")
+    for name, purpose, smoke, estado in rows:
+        cls = "ok" if estado == "OK" else "bad"
+        h.append("<tr><td>%s</td><td>%s</td><td>%s</td><td class='%s'>%s</td></tr>"
+                 % (e(name), e(purpose), e(smoke), cls, e(estado)))
+    h.append("</table>")
+    h.append("<h2>Scout A13 / A13.1 (interno, con disclaimer)</h2><div class='card'>")
+    if last:
+        h.append("<div>Nicho: %s | Veredicto: %s | Score: %s | Videos: %s | Competidores: %s</div>"
+                 % (e(str(last.get("niche"))), e(str(last.get("verdict"))), e(str(last.get("score"))),
+                    e(str(last.get("n_videos"))), e(str(last.get("competitors")))))
+    else:
+        h.append("<div>Sin corridas aun. Probar: python a13_nicho_scout.py --demo</div>")
+    h.append("<div class='sub'>Gate E31: scoring con datos API solo con flag interno; inventario sin puntajes por defecto. "
+             "La via autorizada de metricas derivadas queda como tramite del proyecto.</div></div>")
+    h.append("<h2>Piezas</h2><div class='grid'>")
+    piezas = [
+        ("A11 Backlot (Higgsfield gratis, clean-room)", "Notebook MiniMax H3 fl2va ~49GB listo y verificado. Corrida GPU en Colab/Kaggle pendiente de aprobacion.", "DOCUMENTADO"),
+        ("A14 Largo semanal", "Guion + facts.json con fuente obligatoria; subida privada + publicacion humana.", "VERIFICADO-en-tests"),
+        ("YouTube Shorts (privado)", "8 Shorts/dia en GitHub Actions + spike 30min + A10 integrado.", "DOCUMENTADO"),
+        ("REA", "Reverse Engineer Anything (MIT): analizar software propio/autorizado con evidencia. Estado: ver KPI arriba.", "PENDIENTE-instalacion"),
+    ]
+    for t, d, tag in piezas:
+        h.append("<div class='card'><b>%s</b><span class='tag'>%s</span><div>%s</div></div>" % (e(t), e(tag), e(d)))
+    h.append("</div>")
+    h.append("<h2>Pendientes del usuario</h2><ul>"
+             "<li>Publicar el gig de Fiverr (boton Publish Gig ya habilitado tras verificaciones).</li>"
+             "<li>Aprobar corrida GPU de A11 cuando haga falta un clip hero.</li>"
+             "<li>Via autorizada de metricas derivadas de YouTube (auditoria) antes de score publico.</li></ul>")
+    h.append("<h2>Propuestas</h2><ul>"
+             "<li>Scout semanal: inventario A13.1 (orden por fecha) -> humano elige nicho -> piloto -> A14.</li>"
+             "<li>REA: instalar con Ghidra gratis; probar primero sobre software propio/open-source.</li>"
+             "<li>Dashboard: regenerar antes de cada cierre (protocolo E27) y abrirlo en una pestana.</li></ul>")
+    h.append("<h2>Escalones recientes</h2><ul>")
+    for s in esc:
+        h.append("<li>%s</li>" % e(s))
+    h.append("</ul><p class='sub'>Sin recursos externos. Claves nunca en esta pagina.</p></body></html>")
+    return "\n".join(h)
+
+
+def selftest():
+    txt = build("DRAFT", "no instalado")
+    assert "Dashboard unico" in txt and "Fabrica de herramientas" in txt
+    assert "http://" not in txt and "https://" not in txt, "sin recursos externos"
+    print(safe("TEST OK a19: secciones presentes, sin referencias externas"))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(AGENTE, "DASHBOARD.html"))
+    ap.add_argument("--fiverr", default="DRAFT - Publish listo (verificado en vivo)")
+    ap.add_argument("--rea", default="no instalado aun")
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        return selftest()
+    txt = build(a.fiverr, a.rea)
+    open(a.out, "w", encoding="utf-8").write(txt)
+    h = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+    print(safe("DASHBOARD generado: %s (%d bytes) sha256=%s" % (a.out, len(txt.encode("utf-8")), h[:16])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

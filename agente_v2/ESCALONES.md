@@ -412,3 +412,25 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   derivadas (Analytics aceptado/auditado) queda como tramite del proyecto
   antes de cualquier score publico/produccion. Siguiente: A13.1 order=date
   como inventario + REA solo con aprobacion y software propio/autorizado.
+
+## E32 — Dashboard de TODO (A19) + REA instalado y probado + Fiverr Publish habilitado ✅
+- A19 dashboard creada POR A15 (dogfood) y completada: HTML offline sin recursos
+  externos, regenerado tras fijar hashes -> 14/14 integridad OK, KPI Fiverr
+  "Publish Gig HABILITADO (verificado en vivo, clic del usuario)", REA instalado,
+  Scout monitor 46.3. Abrir: agente_v2/DASHBOARD.html. Regenerar antes de cada
+  cierre (protocolo E27): python agente_v2/tools/a19_dashboard.py
+- REA (aprobado por usuario): `npx rea-agents setup --client opencode --yes`
+  desde carpeta externa; status ready, backup opencode.jsonc.rea.backup, skill
+  reverse-engineer-anything instalada, MCP vivo (285 tools). Smoke propio:
+  inspect_artifact + analyze_javascript_application sobre main.js propio en
+  temp -> coverage complete-within-view con Evidence IDs. Sin Ghidra/JDK todavia
+  (binarios nativos pendientes; JS/web/Electron/.NET no lo requieren).
+  Uso legal: solo software propio/autorizado; nunca saltar licencias/DRM.
+  Camino Higgsfield gratis = Backlot A11 clean-room (legal), REA = entender
+  NUESTRO software/webs propias y open-source con evidencia.
+- Fiverr: usuario aprobo identidad y paso prueba humana; boton "Publish Gig"
+  HABILITADO verificado en vivo (no clickeado por el agente). Gig sigue DRAFT
+  hasta el clic final del usuario.
+- Propuesta API/A13 (beneficio enorme gratis): rutina semanal inventario
+  A13.1 order=date -> humano elige nicho piloto -> A14 largo -> metricas;
+  scoring publico solo tras via autorizada de metricas derivadas. Catalogo 14.
