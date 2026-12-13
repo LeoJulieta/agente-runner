@@ -67,3 +67,20 @@ Regla aplicada: investigar en internet primero → documentar en GitHub → reci
 Estado previo guardado en servidor: título, categoría Programming & Tech/Other,
 5 tags, nombres/descripciones/precios de paquetes. Pendiente: Delivery+Revisions,
 luego Description/FAQ, Requirements, Gallery. Publish = clic final del usuario.
+
+## Resultado del reintento 2026-12-13 (mismo día, tras documentar en GitHub)
+
+- Se aplicó reload con `ignoreCache` (equivalente a hard-refresh oficial).
+- Fiverr respondió la página anti-bot **"It needs a human touch" / "Prueba que no eres
+  un robot" (ERRCODE PXCR10002539)**: el captcha humano lo debe completar el usuario
+  en su pestaña (ya quedó enfocada). No se insiste en bucle ni se evade el control.
+- Lecciones nuevas agregadas a `tools/browser_tricks.js` v1.1.0:
+  - `pickScoped(contenedor, texto)`: elige la opción SOLO dentro del contenedor abierto
+    y aborta si hay más de una lista con esa opción abierta en el DOM.
+  - `firstUnsetDelivery()`: primer contenedor aún en "Delivery Time" (sin depender de
+    índices, que se corren al abrir listas).
+  - Preferir `navigate` normal antes que `reload ignoreCache` en Fiverr (el hard-reload
+    disparó PX en esta sesión; si la página ya carga, no forzar caché).
+- Próximo paso (tras que el usuario pase el captcha): navigate a la tab Pricing de
+  organic (sin reload forzado), una lista por vez con pickScoped, verificar cada
+  trigger, luego Revisions con el mismo método (probe de texto real primero).

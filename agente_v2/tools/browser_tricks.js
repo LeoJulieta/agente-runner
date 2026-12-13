@@ -1,11 +1,14 @@
 // browser_tricks.js — Biblioteca de resiliencia para widgets hostiles (Fiverr/ChatGPT)
-// v1.0.0 2026-12-13. Cargar UNA vez por sesion/pagina via evaluate(contenido).
+// v1.1.0 2026-12-13. Cargar UNA vez por sesion/pagina via evaluate(contenido).
+// v1.1.0: pickScoped (Fiverr delivery): elegir opcion SOLO dentro del contenedor
+// abierto; nunca cand[0] global (listas abiertas quedan en el DOM y se pisan).
+// OJO: reload ignoreCache en Fiverr disparo PXCR10002539 -> preferir navigate normal.
 // Lecciones codificadas tras ~15 fallos reales (dic-2026): listas virtualizadas,
 // inputs[type=file] fuera del arbol a11y, composer Lexical, botones Envia clonados.
 // Todas las funciones devuelven objeto de diagnostico (serializar con JSON.stringify).
 
 window.__tricks = window.__tricks || {};
-window.__tricks.version = "1.0.0";
+window.__tricks.version = "1.1.0";
 
 function __seq(el) {
   const r = el.getBoundingClientRect();
@@ -92,6 +95,33 @@ window.__tricks.clickVisible = function (ariaLabel) {
   b.scrollIntoView({ block: "center" });
   b.click();
   return { ok: true, ariaLabel: ariaLabel };
+};
+
+// 7) Fiverr Pricing: elegir opcion SOLO dentro de un contenedor abierto.
+//    container = elemento .pkg-duration-input (o el que contenga la lista).
+//    text = texto exacto del boton, ej "2 days Delivery" / "1 Revision".
+//    Si hay >1 contenedor con esa opcion abierta, aborta (evita pisar paquetes).
+window.__tricks.pickScoped = function (containerEl, text) {
+  if (!containerEl) return { ok: false, why: "sin contenedor" };
+  const btns = [...containerEl.querySelectorAll("button, li, [role=option]")]
+    .filter(e => (e.textContent || "").trim().replace(/\s+/g, " ") === text);
+  if (!btns.length) return { ok: false, why: "opcion no esta dentro de este contenedor", text: text };
+  const openContainers = [...document.querySelectorAll(".pkg-duration-input")]
+    .filter(c => [...c.querySelectorAll("button")].some(b => (b.textContent || "").trim().replace(/\s+/g, " ") === text)).length;
+  if (openContainers > 1) return { ok: false, why: "multiples listas abiertas (" + openContainers + ") - recargar y abrir una sola", text: text };
+  btns.sort((a, b) => a.childElementCount - b.childElementCount);
+  const el = btns[0];
+  el.scrollIntoView({ block: "center" });
+  __seq(el);
+  return { ok: true, texto: text, scoped: true };
+};
+
+// 8) Primer contenedor Pricing aun vacio ("Delivery Time" exacto, sin lista abierta).
+window.__tricks.firstUnsetDelivery = function () {
+  const unset = [...document.querySelectorAll(".pkg-duration-input")]
+    .filter(e => (e.textContent || "").trim() === "Delivery Time");
+  return unset.length ? returnEl(unset[0]) : null;
+  function returnEl(el) { el.scrollIntoView({ block: "center" }); return el; }
 };
 
 // 6) Diagnostico de selects custom en pagina (para inventariar antes de actuar).
