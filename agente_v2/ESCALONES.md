@@ -275,3 +275,12 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Description & FAQ → Requirements → Gallery. Publicación: clic final usuario.
 - Nota de orden: por anclas de edición, E20/E21 quedaron antes de E19 en el
   archivo; el contenido está completo y el historial git es la cronología.
+
+## E24 — Herramientas de resiliencia browser (pedido previo a seguir) ✅
+- `tools/browser_tricks.js`: biblioteca JS anti-widgets (selects virtuales,
+  inputs ocultos con restore, estado ChatGPT contexto/botones, clickVisible).
+- `tools/a12_file_injector.py`: chunks base64 + assign con verificación
+  SHA-256 previa (probado con gig_cover.jpg: 17 chunks, node --check 18/18 OK).
+- Fiverr: pricing re-llenado y GUARDADO verificado (10/35/75 en DOM);
+  selects Delivery/Revisions quedan para clics del usuario (valores exactos
+  entregados). Tras eso: Description→Requirements→Gallery (inyector listo).

@@ -1,0 +1,104 @@
+// browser_tricks.js — Biblioteca de resiliencia para widgets hostiles (Fiverr/ChatGPT)
+// v1.0.0 2026-12-13. Cargar UNA vez por sesion/pagina via evaluate(contenido).
+// Lecciones codificadas tras ~15 fallos reales (dic-2026): listas virtualizadas,
+// inputs[type=file] fuera del arbol a11y, composer Lexical, botones Envia clonados.
+// Todas las funciones devuelven objeto de diagnostico (serializar con JSON.stringify).
+
+window.__tricks = window.__tricks || {};
+window.__tricks.version = "1.0.0";
+
+function __seq(el) {
+  const r = el.getBoundingClientRect();
+  const o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0 };
+  for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+    const E = t.startsWith("pointer") ? PointerEvent : MouseEvent;
+    el.dispatchEvent(new E(t, o));
+  }
+}
+window.__tricks._seq = __seq;
+
+// 1) Abrir select custom: scroll + secuencia sobre el contenedor y su span interno.
+//    OJO: Fiverr PX ignora eventos sinteticos en selects grandes (categoria);
+//    si no abre, informar al usuario (clic humano) en vez de insistir en bucle.
+window.__tricks.openSelect = function (containerEl) {
+  if (!containerEl) return { ok: false, why: "sin elemento" };
+  containerEl.scrollIntoView({ block: "center" });
+  __seq(containerEl);
+  const inner = containerEl.querySelector("span, div");
+  if (inner) __seq(inner);
+  const opened = [...document.querySelectorAll("[role=listbox], [role=menu]")].some(e => e.offsetParent !== null);
+  return { ok: opened, metodo: "seq contenedor+inner" };
+};
+
+// 2) Seleccionar opcion por texto exacto dentro de lista abierta:
+//    busca el elemento MAS PROFUNDO con ese texto, scrollea y dispara secuencia.
+window.__tricks.selectByText = function (text) {
+  const cand = [...document.querySelectorAll("li, div, span, button")]
+    .filter(e => (e.textContent || "").trim() === text && e.offsetParent !== null);
+  if (!cand.length) return { ok: false, why: "no encontrado: " + text };
+  cand.sort((a, b) => a.childElementCount - b.childElementCount);
+  const el = cand[0];
+  el.scrollIntoView({ block: "center" });
+  __seq(el);
+  return { ok: true, tag: el.tagName, texto: text };
+};
+
+// 3) Exponer input[type=file] oculto para que tome ref en snapshots.
+//    GUARDA el lugar original para restaurar (no dejar el DOM roto: §restore).
+window.__tricks.exposeFileInput = function (selector) {
+  const inp = document.querySelector(selector);
+  if (!inp) return { ok: false, why: "input no encontrado: " + selector };
+  window.__tricks._savedInput = {
+    inp: inp, parent: inp.parentElement, next: inp.nextSibling,
+    style: inp.getAttribute("style") || "", aria: inp.getAttribute("aria-label") || "",
+  };
+  document.body.appendChild(inp);
+  inp.setAttribute("aria-label", "Profile photo file");
+  inp.style.cssText = "display:block;width:200px;height:28px;opacity:1;position:fixed;top:200px;left:200px;z-index:99999;";
+  return { ok: true, id: inp.id, name: inp.name };
+};
+
+// 3b) Restaurar el input a su lugar original (obligatorio tras diagnosticar).
+window.__tricks.restoreFileInput = function () {
+  const s = window.__tricks._savedInput;
+  if (!s) return { ok: false, why: "sin estado guardado" };
+  if (s.next && s.next.parentElement === s.parent) s.parent.insertBefore(s.inp, s.next);
+  else s.parent.appendChild(s.inp);
+  if (s.style) s.inp.setAttribute("style", s.style); else s.inp.removeAttribute("style");
+  if (s.aria) s.inp.setAttribute("aria-label", s.aria);
+  return { ok: true, restaurado: s.inp.parentElement === s.parent };
+};
+
+// 4) Estado del composer de ChatGPT: contexto lleno, botones Enviar, longitud.
+//    Patron ganador: si hay banner "Ventana de contexto llena" -> click "Chat nuevo"
+//    (mantiene continuidad) ANTES de intentar enviar. Si no, insertText + click
+//    en el boton VISIBLE habilitado (siempre hay un clon oculto aria-disabled).
+window.__tricks.chatgptState = function () {
+  const btns = [...document.querySelectorAll("button")]
+    .filter(b => (b.getAttribute("aria-label") || "") === "Enviar")
+    .map(b => ({ dis: b.disabled, ariaDis: b.getAttribute("aria-disabled"), vis: b.offsetParent !== null }));
+  const el = document.querySelector('div[aria-label="Preguntar a ChatGPT"][contenteditable="true"]');
+  const banner = [...document.querySelectorAll("h1,h2,h3,[role=heading]")]
+    .some(h => /contexto llena|context window full/i.test(h.textContent || ""));
+  return { contextFull: banner, btns: btns, composerLen: el ? el.innerText.length : -1 };
+};
+
+// 5) Click en boton visible y habilitado por aria-label (evita el clon oculto).
+window.__tricks.clickVisible = function (ariaLabel) {
+  const b = [...document.querySelectorAll("button")].find(x =>
+    (x.getAttribute("aria-label") || "") === ariaLabel &&
+    x.offsetParent !== null && x.getAttribute("aria-disabled") !== "true" && !x.disabled);
+  if (!b) return { ok: false, why: "sin boton visible habilitado: " + ariaLabel };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, ariaLabel: ariaLabel };
+};
+
+// 6) Diagnostico de selects custom en pagina (para inventariar antes de actuar).
+window.__tricks.probeSelects = function () {
+  const combos = [...document.querySelectorAll("[role=combobox]")].map((c, i) =>
+    ({ i: i, expanded: c.getAttribute("aria-expanded"), vis: c.offsetParent !== null }));
+  const ros = [...document.querySelectorAll("input")].filter(i => i.readOnly && i.offsetParent !== null)
+    .map(i => (i.value || "").slice(0, 40));
+  return { combos: combos.slice(0, 6), readonlyVals: ros };
+};

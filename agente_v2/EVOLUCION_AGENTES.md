@@ -254,3 +254,32 @@ generados. El test de gradiente solo probó el mecanismo.
 - Fallback: la rama está verificada por lectura; el truco PATH="" no ejerció la
   falla en Windows (rc=0) — limitación declarada en `validacion_a10_1.json`.
 - Hashes muestra: viejo `55008025…A1FB279A6`, nuevo `D02387EF…273ADD86`.
+
+## 9. Herramientas de resiliencia browser (pedido del usuario, antes de seguir)
+
+Apps de widgets hostiles peleadas esta sesión (categorías Fiverr, inputs de
+archivo, composer de ChatGPT): se codificaron las lecciones en herramientas
+reutilizables en `agente_v2/tools/`:
+
+- **`browser_tricks.js`** (biblioteca `window.__tricks`, cargar una vez por página):
+  - `openSelect`: secuencia puntero sobre contenedor + span interno.
+  - `selectByText`: scroll interno + secuencia sobre el elemento MÁS PROFUNDO
+    con el texto exacto (los handlers suelen vivir en el hijo, no en el LI).
+  - `exposeFileInput` / `restoreFileInput`: mueve el input a body visible
+    GUARDANDO su lugar exacto y lo restaura (bug de esta sesión: dejarlo
+    desenganchado rompe la subida manual del usuario — restaurar siempre).
+  - `chatgptState`: detecta banner "Ventana de contexto llena" (manda Chat nuevo
+    con continuidad ANTES de insistir) + inventario de botones Enviar
+    (hay clon oculto aria-disabled; el visible es el que manda).
+  - `clickVisible(label)`: clic solo al botón visible y NO aria-disabled.
+  - `probeSelects`: inventario de comboboxes/valores readonly antes de actuar.
+- **`a12_file_injector.py`**: genera snippets JS por chunks (7000 chars) que
+  acumulan base64 en `window.__fc` y un `assign.js` final que verifica
+  SHA-256 por `crypto.subtle` ANTES de asignar el archivo vía DataTransfer
+  (si no coincide, no asigna). Probado con `gig_cover.jpg`: 17 chunks +
+  assign, los 18 archivos pasan `node --check`. Uso previsto: Gallery Fiverr.
+
+Lección transversal: en widgets con monitoreo anti-bot, los eventos sintéticos
+y las refs de snapshot mueren por re-render; el orden ganador es
+diagnosticar → método mínimo → verificar estado → recién entonces avanzar.
+Cada fracaso nuevo se agrega a esta biblioteca (bola de nieve reutilizable).
