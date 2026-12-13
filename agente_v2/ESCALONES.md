@@ -369,3 +369,19 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Siguiente orden (ChatGPT E27): A13 en vivo (clave YouTube gratis del usuario)
   -> piloto nicho -> A14 primer largo; A11 solo si hace falta clip hero.
   clic final = usuario. Ganancia real sigue USD 0 hasta primera venta.
+
+## E30 — Ciclo autonomo completo con agente real (A17) VERIFICADO por coordinador ✅
+- Subagente real (ses_d8eec6c3cffeesaf1hT9vJfM5Z) ejecuto solo: detectar necesidad
+  (drift de hashes sin verificar, sin duplicar) -> A15 crear a17 -> logica real ->
+  tests positivo/negativo/regresion -> catalogo -> reporte FABRICA_PRUEBA_A17.md.
+  Sin push, sin secretos, sin publicaciones. Stub fabrica 75c27a32 -> final 82c09968.
+- Verificacion INDEPENDIENTE del coordinador (re-ejecutado, no de palabra):
+  py_compile exit0; a17 --test limpio=0/drift=1/missing=1/regresion=0;
+  --demo 12/12 OK exit0; sha archivo==catalogo (82c09968...); catalogo completo
+  0fe3fcd6...; negativo propio en temp (drift a06) exit1; A15 --listar 12 OK.
+- Aclaracion catalogo: 12 = 9 preexistentes sembradas + A13/A14 + A15/A16 + A17
+  (primera herramienta creada de punta a punta por un agente real via fabrica).
+- REA identificado (web): morluto/rea MIT, MCP rea-agents + Ghidra gratis; solo
+  software propio/autorizado, sin saltar licencias; instalacion = escalon futuro
+  con aprobacion (modifica config de agentes). Fiverr: identidad paso3 hecho
+  (panel), falta W-9 del usuario (declaracion fiscal solo EE.UU.) para paso5.

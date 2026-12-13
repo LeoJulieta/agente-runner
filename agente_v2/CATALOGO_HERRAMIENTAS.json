@@ -80,6 +80,14 @@
   "created": "2026-12-13"
  },
  {
+  "name": "a17_verificador_catalogo",
+  "path": "agente_v2/tools/a17_verificador_catalogo.py",
+  "purpose": "Verifica integridad del catalogo: compara sha256 registrado vs archivo real y reporta drift (OK/DRIFT/MISSING, exit 0/1)",
+  "sha256": "82c09968ad30f95de21e8613036c925fc48586c71418e0b35d9d3497a215dcf8",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
   "name": "generar_nb_a11",
   "path": "agente_v2/tools/generar_nb_a11.py",
   "purpose": "(sembrado desde archivo existente)",
