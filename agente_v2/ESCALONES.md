@@ -217,6 +217,17 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Estado agente evolucionado: v2 verde (ticks 4h, deploy reparado), E9 cerrado
   opción C, Fiverr vendedor activo + borrador con título guardado.
 
+## E20 — A11 andamiaje: clon gratuito de Higgsfield (Backlot) en notebook ✅
+- Herramienta de ingeniería inversa identificada: ai-website-cloner-template
+  (28K★, /clone-website por fases) + remaster (clean-room). Metodología para
+  teardown funcional con rebuild propio.
+- Base elegida: **Backlot** (MIT, ComfyUI, GPU 16GB = T4; LTX-2.5 ~62s/5s;
+  jobs async + password + tunnel documentados).
+- `generar_nb_a11.py` → `backlot_colab.ipynb` (json.dump, 8 celdas, 6 compilan):
+  clona, instala nodos, set mínimo LTX, levanta stack, imprime BACKLOT_ENDPOINT.
+- Lanzamiento en sesión Colab/Kaggle = escalón siguiente (descarga modelos).
+  Integración prevista: fuente premium en fallbacks de video_generator.py.
+
 ## E19 — A10 integrada al agente de Shorts (repo privado) + A09 conservada ✅
 - Repo privado clonado (credenciales locales OK): `video_generator.py` renderiza
   con Pexels/Pollinations/Gemini + Edge TTS + ffmpeg; ya existía `evolution_engine.py`

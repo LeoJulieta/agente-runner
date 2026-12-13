@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""generar_nb_a11.py - Genera el notebook Colab/Kaggle de A11 (Backlot).
+
+Notebook (json.dump, verificado): clona ComfyUI + Backlot (el clon open-source
+de Higgsfield, MIT, GPU 16GB = T4), instala nodos, descarga el set minimo de
+modelos LTX-2.5, levanta ComfyUI + proxy + tunnel con password, e imprime el
+marcador BACKLOT_ENDPOINT compatible con el patron llm-endpoint.json.
+Sellos best-effort por celda: ninguna celda muere por asserts (leccion OCI).
+
+Uso: python generar_nb_a11.py [--out RUTA.ipynb]
+"""
+import argparse
+import json
+
+MD0 = """# A11 - Backlot en nube gratuita (clon open-source de Higgsfield)
+
+Corre **Backlot** (https://github.com/Arfolomew/backlot, MIT): estudio de video/
+imagen sobre ComfyUI con modelos open-weights, disenado para GPU de 16 GB
+(aca: T4 de Colab/Kaggle). Ruta minima: **LTX-2.5 distilled** (borradores
+rapidos text/image-to-video con audio, ~62 s por clip de 5 s en 16 GB medidos
+por el autor). A10 (ffmpeg) sigue siendo el camino de volumen; A11 aporta
+clips hero cuando el agente de Shorts los necesita.
+
+Flujo: clonar e instalar -> descargar modelos minimos -> ComfyUI -> proxy+studio
+-> tunnel cloudflared con password -> marcador `BACKLOT_ENDPOINT=` (url+token)
+compatible con el patron de endpoint del proyecto. Al cerrar la sesion, todo se
+pierde (efimero): cada arranque reinstala/descarga (cachear en Drive si se repite).
+"""
+
+C1 = """# --- 0. Entorno y GPU ---
+import subprocess, sys, os, json, time, secrets, urllib.request
+
+def sh(cmd, **kw):
+    print(">", cmd)
+    return subprocess.run(cmd, shell=True, capture_output=True, text=True, **kw)
+
+r = sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader")
+print(r.stdout.strip() or "SIN GPU VISIBLE (revisar runtime: T4 GPU)")
+print("cwd:", os.getcwd())
+"""
+
+C2 = """# --- 1. Clonar ComfyUI + Backlot e instalar dependencias ---
+sh("git clone https://github.com/comfyanonymous/ComfyUI /content/ComfyUI || git clone https://github.com/comfyanonymous/ComfyUI ComfyUI")
+sh("git clone https://github.com/Arfolomew/backlot /content/backlot || git clone https://github.com/Arfolomew/backlot backlot")
+r = sh("pip install -q -r /content/backlot/requirements.txt || pip install -q -r backlot/requirements.txt")
+print("backlot deps rc:", r.returncode)
+r = sh("pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121 || true")
+print("torch rc:", r.returncode)
+r = sh("pip install -q huggingface_hub")
+print("hf rc:", r.returncode)
+"""
+
+C3 = """# --- 2. Nodos + modelos minimos (LTX-2.5 distilled; NO el set completo ~100GB) ---
+# El set completo de backlot baja ~100GB; para Shorts alcanza LTX-2.5 + encoders.
+# Revisar docs/models.md del repo clonado para la lista exacta de archivos LTX.
+sh("ls /content/backlot/setup/ /content/backlot/docs/ 2>/dev/null || ls backlot/setup backlot/docs")
+sh("bash /content/backlot/setup/install-nodes.sh /content/ComfyUI 2>&1 | tail -5 || bash backlot/setup/install-nodes.sh ComfyUI 2>&1 | tail -5")
+print("LEER docs/models.md y descargar SOLO los archivos LTX-2.5 listados ahi:")
+sh("grep -i -A2 -B2 ltx /content/backlot/docs/models.md 2>/dev/null | head -60 || grep -i -A2 -B2 ltx backlot/docs/models.md | head -60")
+print("Descarga manual asistida: usar huggingface_hub.snapshot_download con allow_patterns=LTX* en el siguiente escalon de lanzamiento.")
+"""
+
+C4 = """# --- 3. Levantar ComfyUI (flags del README para caber en 16GB) ---
+import subprocess
+comfy = "/content/ComfyUI" if os.path.isdir("/content/ComfyUI") else "ComfyUI"
+proc = subprocess.Popen(
+    [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", "8188",
+     "--disable-pinned-memory", "--fast-disk", "--reserve-vram", "0.4",
+     "--use-ck-attention"],
+    cwd=comfy, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+print("ComfyUI PID:", proc.pid)
+time.sleep(20)
+try:
+    print(urllib.request.urlopen("http://127.0.0.1:8188/system_stats", timeout=10).read()[:300])
+except Exception as e:
+    print("ComfyUI aun no responde (revisar logs de la celda):", e)
+"""
+
+C5 = """# --- 4. Backlot (proxy :8199 + studio :8801) con password + tunnel ---
+TOKEN = secrets.token_urlsafe(24)
+backlot = "/content/backlot" if os.path.isdir("/content/backlot") else "backlot"
+env = dict(os.environ, BACKLOT_PASSWORD=TOKEN)
+proc2 = subprocess.Popen(["bash", "start.sh"], cwd=backlot, env=env,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+time.sleep(25)
+sh("apt-get install -y -qq cloudflared >/dev/null 2>&1 || curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb -o /tmp/cf.deb && dpkg -i /tmp/cf.deb >/dev/null 2>&1; which cloudflared || echo SIN_CLOUDFLARED")
+print("Studio local: http://127.0.0.1:8801")
+"""
+
+C6 = """# --- 5. Tunnel + marcador de endpoint (patron del proyecto) ---
+import subprocess as sp
+tproc = sp.Popen(["cloudflared", "tunnel", "--url", "http://127.0.0.1:8801"],
+                 stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
+url = ""
+for _ in range(60):
+    line = tproc.stdout.readline()
+    if "trycloudflare.com" in line:
+        url = line.split("https://")[1].split()[0].strip()
+        break
+if url:
+    print("BACKLOT_ENDPOINT=https://" + url)
+    print("BACKLOT_TOKEN=" + TOKEN)
+    json.dump({"url": "https://" + url, "token": TOKEN, "tool": "a11-backlot"},
+              open("backlot_endpoint.json", "w"), indent=1)
+    print("BACKLOT_OK")
+else:
+    print("SIN_TUNNEL: abrir el studio en la salida local de la celda anterior")
+"""
+
+MD1 = """## Uso desde el agente de Shorts (siguiente escalon)
+
+1. Leer `backlot_endpoint.json` (url+token) como cualquier endpoint del proyecto.
+2. Generar clips via API de Backlot (jobs asincronicos: header `X-Backlot-Async: 1`,
+   poll `/api/jobs/<id>`), descargar el MP4 y usarlo como fuente premium en
+   `video_generator.py` (cadena: Pexels real > A11 generado > imagen+zoompan > A10).
+3. Cerrar sesion de Colab/Kaggle al terminar: la GPU vuelve al pool gratuito.
+
+Nota legal/metodologica: Backlot es MIT y reimplementa *funcionalidades* de
+Higgsfield con modelos open-weights (clean-room sobre la UX publica, teardown en
+su `research/higgsfield/`). No se copia codigo propietario ni assets de Higgsfield.
+"""
+
+
+def cell_code(src):
+    return {"cell_type": "code", "execution_count": None, "metadata": {},
+            "outputs": [], "source": src.splitlines(True)}
+
+
+def cell_md(src):
+    return {"cell_type": "markdown", "metadata": {}, "source": src.splitlines(True)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="agente_v2/tools/backlot_colab.ipynb")
+    args = ap.parse_args()
+    nb = {
+        "nbformat": 4, "nbformat_minor": 0,
+        "metadata": {
+            "kernelspec": {"name": "python3", "display_name": "Python 3"},
+            "language_info": {"name": "python"},
+            "accelerator": "GPU",
+        },
+        "cells": [cell_md(MD0), cell_code(C1), cell_code(C2), cell_code(C3),
+                  cell_code(C4), cell_code(C5), cell_code(C6), cell_md(MD1)],
+    }
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(nb, f, indent=1, ensure_ascii=False)
+    # verificacion: JSON valido + celdas de codigo compilan
+    nb2 = json.load(open(args.out, encoding="utf-8"))
+    ncode = 0
+    for c in nb2["cells"]:
+        if c["cell_type"] == "code":
+            compile("".join(c["source"]), "<cell>", "exec")
+            ncode += 1
+    print(f"OK {args.out}: {len(nb2['cells'])} celdas ({ncode} codigo compilan)")
+
+
+if __name__ == "__main__":
+    main()

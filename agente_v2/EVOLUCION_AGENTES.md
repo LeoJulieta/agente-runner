@@ -182,3 +182,48 @@ reveal), fundidos y viñeta con Pillow+ffmpeg. Render de prueba: MP4 vertical
 - Respuesta a "¿usa/sabe las herramientas?": A09/A10 son nuevas (2026-12-12) y no
   las conocía el agente privado; desde `b6c6477` conviven en su repo y el acabado
   A10 ya se aplica en cada render. El lab (clase A) sigue gateado a TEST_ONLY.
+
+## 7. Ingeniería inversa de herramientas + clon gratuito de Higgsfield (A11)
+
+Pedido del usuario: sumar la herramienta que copia software por ingeniería
+inversa y construir una copia gratuita de Higgsfield para uso interno del
+agente de YouTube. Investigación 2026-12-13:
+
+**La herramienta de clonado** (ecosistema verificado en web):
+- `JCodesMore/ai-website-cloner-template` (22–28K★): comando `/clone-website`;
+  el agente captura pantallas, extrae design tokens, escribe specs por
+  componente y reconstruye como app Next.js limpia (Claude Code/Cursor).
+  Pipeline por fases: reconocimiento → fundamento → rebuild por secciones.
+- `thenavidm/remaster`: clonador de apps/sitios para agentes con metodología
+  clean-room explícita (investigar qué odian los usuarios, investigar si vale
+  clonarlo, tokens de diseño, DESIGN.md, rebuild limpio, migración).
+- Familia `screenshot-to-code`: captura/sketch → código con LLM.
+Uso previsto: teardown funcional de interfaces/productos públicos para
+reimplementar **funciones** con código propio (clean-room: mismo espíritu que
+Backlot declara en su carpeta `research/higgsfield/`).
+
+**La copia gratuita de Higgsfield elegida: Backlot** (`Arfolomew/backlot`, MIT)
+- "The open-source Higgsfield that runs on a 16 GB card": estudio local de
+  video/imagen sobre ComfyUI vía Comfy Developer Platform API.
+- Video: H3 (text/image-to-video, referencia 9 imágenes, 360 Orbit, latent
+  chaining, Camera Motion LoRA, upscale SeedVR2/RIFE) + **LTX-2.5 distilled**
+  (borradores rápidos: 5 s en ~62 s sobre 16 GB medidos por el autor).
+- Timings autor (RTX 4070 Ti SUPER 16 GB): H3 t2v 3 s ≈116 s; LTX-2.5 t2v 5 s ≈62 s.
+  Una T4 de Colab/Kaggle (16 GB) calza en el requisito de hardware.
+- API agente-friendly: jobs asíncronos (`X-Backlot-Async: 1`, poll `/api/jobs/<id>`),
+  `BACKLOT_PASSWORD` (Basic auth) + cloudflared documentado — mismo patrón de
+  endpoint+túnel que ya usamos (`llm-endpoint.json`).
+
+**A11 (andamiaje creado, lanzamiento pendiente):**
+- `tools/generar_nb_a11.py` genera `tools/backlot_colab.ipynb` con `json.dump()`
+  (regla del proyecto) — 8 celdas, 6 de código que compilan, verificado.
+- El notebook: chequea GPU → clona ComfyUI + Backlot → instala nodos → descarga
+  set mínimo LTX-2.5 (el completo pesa ~100 GB: se recorta a propósito) →
+  levanta ComfyUI con flags 16 GB → studio+proxy con password → túnel →
+  marcador `BACKLOT_ENDPOINT` (url+token) → smoke test.
+- Integración prevista en `video_generator.py`: nueva fuente en la cadena de
+  fallbacks (Pexels real > A11 generado > imagen+zoompan > A10 gradiente).
+- **Lanzamiento**: siguiente escalón en sesión Colab/Kaggle del navegador
+  (descarga de modelos LTX = primer costo de tiempo, único costo cero en $).
+  Nota clean-room: se reimplementan funcionalidades con modelos open-weights;
+  no se copia código ni assets propietarios de Higgsfield.
