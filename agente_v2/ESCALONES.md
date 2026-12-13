@@ -342,4 +342,30 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   rebuscado 2026-12-13). CTAs visibles: Back / Go to dashboard.
 - Esos trámites son del usuario (código SMS, documento, selfie; desktop).
   Agente NO publica ni verifica identidad. Al completarlos: reaparece Publish;
+  clic final = usuario. Ganancia real USD 0 hasta primera venta. [E28]
+
+## E29 — Fabrica autonoma de herramientas A13-A16 + A11 destrabado (pedido usuario) ✅
+- A13 nicho_scout (ChatGPT-approved priority): scoring determinista
+  (demanda log-mediana 40 + competencia 25 + outliers 20 + ratio vistas:subs 10
+  + breakouts 5; >=65 pursuing). Modos demo/JSON/API v3 (cache, unidades <200;
+  sin clave youtube en .keys todavia -> demo/JSON offline). Test+demo OK
+  (fixture SINTETICO score 73.7 pursuing; receipt SHA-256 en out/nicho_scout/).
+- A14 largo_semanal: paquete guion+facts.json (fuente obligatoria)+post+
+  checklist; --verify FAIL sin fuentes / PASS con verified=true (demo+test OK).
+  Nunca publica: subida privada + clic humano.
+- A15 fabrica: crea herramientas aNN_* desde plantilla segura (stdlib,
+  safe_print, --demo/--test, receipt), smoke py_compile+demo y registro en
+  CATALOGO_HERRAMIENTAS.json (11 herramientas). Rechaza duplicados/nombres
+  invalidos (test OK). Los agentes ya pueden crear herramientas sin el modelo
+  principal: `python a15... --crear a17_x --proposito "..."` y luego completar
+  la logica; la fabrica deja el esqueleto verificado.
+- A16 cierre_protocolo: creada POR A15 en este escalon y completada con logica
+  real (prompt ChatGPT + checklist E27 con receipt). Demo en out/cierre/.
+- A11 destrabado (web fresca): upstream cambio LTX-2.5 -> MiniMax H3. Generador
+  parcheado con lista EXACTA de docs/models.md: minimo fl2va ~49 GB (DiT 28.4 +
+  encoder GGUF 14.6 + VAEs 5.8 + turbo lora 0.6; sin ref2va) via hf_hub_download
+  best-effort por celda + df -h previo. Notebook regenerado: 8 celdas, 6 compilan.
+  Pendiente operativo: corrida GPU real (Colab/Kaggle) cuando se apruebe.
+- Siguiente orden (ChatGPT E27): A13 en vivo (clave YouTube gratis del usuario)
+  -> piloto nicho -> A14 primer largo; A11 solo si hace falta clip hero.
   clic final = usuario. Ganancia real sigue USD 0 hasta primera venta.

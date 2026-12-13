@@ -1,0 +1,90 @@
+[
+ {
+  "name": "a06_analizador_n8n",
+  "path": "agente_v2/tools/a06_analizador_n8n.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "019e467ee9426f63509f6d63d3a76a1833af2f76916170607472923b9640087d",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a07_analizador_expresiones_code",
+  "path": "agente_v2/tools/a07_analizador_expresiones_code.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "834fc52234b454a67eb5e976f13cbd348d7de5e4028c9cdfc9870b9cb17c8bdc",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a08_benchmark_adversarial_a07",
+  "path": "agente_v2/tools/a08_benchmark_adversarial_a07.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "906c55f189f38281b73ba23cc3e25bfa0c74e464e4727b480846f86d1de00992",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a09_validador_gig",
+  "path": "agente_v2/tools/a09_validador_gig.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "ff5a5e14197828835c704c80d623f721195ef1fe95e82ac420e4fcc6ad4d64ce",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a10_hook_builder",
+  "path": "agente_v2/tools/a10_hook_builder.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "a2421355616ba99dfdabcb6ecebae31ac43001aa1c12b9be16a2586e5c602fdc",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a12_file_injector",
+  "path": "agente_v2/tools/a12_file_injector.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "1b1c8ff1ec9c2ababe757ad7b74381cd9e3dd80c165481c72783aba6f92a75e8",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a13_nicho_scout",
+  "path": "agente_v2/tools/a13_nicho_scout.py",
+  "purpose": "Scout de nichos YouTube: scoring demanda/competencia/outliers/breakouts -> pursuing/monitor/skip (API v3 con cache/cuota o JSON offline)",
+  "sha256": "1e955529bd5e52a38b5ddcf990283961224c4e4468c2585735f5c1fdb94ee25a",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a14_largo_semanal",
+  "path": "agente_v2/tools/a14_largo_semanal.py",
+  "purpose": "Paquete video largo semanal: guion+facts.json con fuente obligatoria+post borrador; gate verify FAIL sin fuentes; nunca publica",
+  "sha256": "91541e17e76502d2c33ba40275f490e6adbebdb31bfc5e4fea978561141911e7",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a15_fabrica_herramientas",
+  "path": "agente_v2/tools/a15_fabrica_herramientas.py",
+  "purpose": "Fabrica autonoma: crea herramientas atomicas aNN_* con plantilla segura, smoke y registro en catalogo",
+  "sha256": "e3a679a6bb55e5c79b69b4efb5f8ea1eacc6aa63d7e92cf54920df51a6947511",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a16_cierre_protocolo",
+  "path": "agente_v2/tools/a16_cierre_protocolo.py",
+  "purpose": "Protocolo de cierre E27: genera prompt ChatGPT + checklist (internet fresca -> consulta -> GitHub -> bitacora)",
+  "sha256": "5182acabf6d282954fc7a064b6ac916410ce4144819d3f7290f62b3332381b22",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "generar_nb_a11",
+  "path": "agente_v2/tools/generar_nb_a11.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "47b76257f23d2e20ed485d8f5550f49e4794a1091050256541c0fb3df920476a",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ }
+]
