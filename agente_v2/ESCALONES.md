@@ -259,5 +259,19 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Category → scroll dentro de la lista hasta AI Services (penúltima,
   verificada en DOM) → Subcategory de automatización → tags listos (copy en
   PERFIL_FIVERR.md). El agente completa Pricing→Gallery tras el paso 1.
+
+## E23 — Pricing completado y guardado (gig paso 2) 🟡
+- Paso 1 verificado persistido: título (50/80), categoría PROGRAMMING & TECH
+  (elección del usuario con lo disponible; AI Services existe en el picker pero
+  el widget no cede a automatización — 11 métodos), subcategoría OTHER,
+  5 tags del usuario (N8N/AUTOMATION/AUDIT/WORKFLOW/DEBUGGING).
+- Paso 2 Pricing LLENO Y GUARDADO (verificado post-Save): nombres
+  Single-Issue Diagnosis / Full Workflow Triage / Extended Audit + Re-test;
+  descripciones con ajustes A/B/C; precios **USD 10 / 35 / 75** en DOM.
+  Nota operativa: navegar sin Save descarta lo tipeado (perdida detectada y
+  recuperada re-llenando + Save inmediato).
+- Pendiente usuario (6 selects): Delivery Basic 2d / Standard 3d / Premium 5d;
+  Revisions Basic 1 / Standard 2 / Premium 3. Tras eso: agente completa
+  Description & FAQ → Requirements → Gallery. Publicación: clic final usuario.
 - Nota de orden: por anclas de edición, E20/E21 quedaron antes de E19 en el
   archivo; el contenido está completo y el historial git es la cronología.
