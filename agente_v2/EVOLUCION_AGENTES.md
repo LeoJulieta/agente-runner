@@ -167,3 +167,18 @@ LA decisión de gobierno que habilita el autoaprendizaje real (propuesta E15+).
 propios estilo Higgsfield sin APIs pagas — zoompan Ken Burns (push_in/pan_up/
 reveal), fundidos y viñeta con Pillow+ffmpeg. Render de prueba: MP4 vertical
 1080×1920 de 3,000 s exactos (500 KB) + manifiesto JSON con el filtergraph.
+
+**Integración al agente de Shorts (repo privado, commit `b6c6477`):**
+- Leído el repo privado `LeoJulieta/agente-autonomo` (clonado vía credenciales
+  locales): el agente **ya analiza** post-publicación (`analizar_video_post_
+  publicacion`, métricas y fuentes de tráfico vía API) y alimenta la selección
+  de temas con insights; existe `evolution_engine.py` (autoevolución de parámetros
+  numéricos con aprobación humana vía approval_manager, reemplazo determinista).
+- El bug DEBUG_MODE reportado por Claude **ya estaba corregido** en el código actual.
+- A10 quedó integrada de forma segura: fade in/out + viñeta sobre los clips
+  zoompan de imagen en `video_generator.py` (4 sitios), con fallback automático
+  a la cadena existente si ffmpeg falla. El prepend de hook cinematográfico
+  (clip A10 antes de la sección 0) queda como escalón siguiente con diseño de sync A/V.
+- Respuesta a "¿usa/sabe las herramientas?": A09/A10 son nuevas (2026-12-12) y no
+  las conocía el agente privado; desde `b6c6477` conviven en su repo y el acabado
+  A10 ya se aplica en cada render. El lab (clase A) sigue gateado a TEST_ONLY.

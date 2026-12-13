@@ -18,6 +18,13 @@ Chequea contra PERFIL_FIVERR.md + OFERTA_FIVERR.md (o rutas por args):
 Uso:
   python a09_validador_gig.py [--perfil RUTA] [--oferta RUTA]
 Exit 0 = PASS total, 1 = algun FAIL. Costo USD 0. Solo stdlib.
+
+Conservacion (directiva ChatGPT 2026-12-12):
+  VERSION: 1.1.0 (2026-12-13) — SHA-256 canonico en ESCALONES E19/commit.
+  Fixtures: corrida inicial con FAIL reales -> copy corregido -> 9/9 PASS.
+  Limitaciones: valida el COPY en docs, no el wizard en vivo ni precios de
+  mercado; keywords ES/EN; no verifica imagenes subidas.
+  Comando reproducible: python agente_v2/tools/a09_validador_gig.py
 """
 import argparse
 import re

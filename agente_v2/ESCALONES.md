@@ -216,3 +216,14 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Verificado: MP4 vertical 1080×1920, 3,000 s, 500 KB + manifiesto JSON.
 - Estado agente evolucionado: v2 verde (ticks 4h, deploy reparado), E9 cerrado
   opción C, Fiverr vendedor activo + borrador con título guardado.
+
+## E19 — A10 integrada al agente de Shorts (repo privado) + A09 conservada ✅
+- Repo privado clonado (credenciales locales OK): `video_generator.py` renderiza
+  con Pexels/Pollinations/Gemini + Edge TTS + ffmpeg; ya existía `evolution_engine.py`
+  (autoevolución con aprobación humana) y análisis post-publicación con insights.
+  DEBUG_MODE ya estaba corregido (verificado en código actual).
+- Integración A10 (commit privado `b6c6477`): herramienta copiada + fade/viñeta
+  en clips zoompan (4 sitios) con fallback seguro. Smoke en contexto privado OK.
+- A09: header de conservación v1.1.0 (versión, fixtures, limitaciones, comando).
+- Categoría Fiverr: "AI Services" está en el picker (penúltima posición);
+  clics exactos entregados al usuario. Gig sigue en borrador paso 1.
