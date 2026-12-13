@@ -94,11 +94,13 @@ def safe(s):
 
 
 def load_catalog():
+    # Estricto (E31): un catalogo corrupto BLOQUEA la creacion (nunca se
+    # sobrescribe en silencio). El cierre de tarea queda bloqueado hasta reparar.
     if os.path.exists(CATALOG):
         try:
             return json.load(open(CATALOG, encoding="utf-8"))
-        except Exception:
-            return []
+        except Exception as e:
+            raise SystemExit("CATALOGO_CORRUPTO (crear/listar bloqueado, reparar antes): %s | %s" % (CATALOG, e))
     return []
 
 
@@ -139,7 +141,7 @@ def seed_existing():
     return out
 
 
-def crear(nombre, proposito, tools_dir=HERE):
+def _crear_sin_lock(nombre, proposito, tools_dir=HERE):
     if not NAME_RE.match(nombre):
         print(safe("NOMBRE INVALIDO: usar patron aNN_nombre_en_snake (ej a16_mi_herramienta)"))
         return 2
@@ -147,9 +149,22 @@ def crear(nombre, proposito, tools_dir=HERE):
     if os.path.exists(dest):
         print(safe("YA EXISTE (no se sobrescribe): " + dest))
         return 2
+    cat_previo = load_catalog()  # estricto: catalogo corrupto bloquea ANTES de escribir
+    tmp_dest = dest + ".tmp"
+    if os.path.exists(tmp_dest):
+        # Recuperacion (E31): intento anterior interrumpido dejo el temporal.
+        os.remove(tmp_dest)
+        print(safe("RECUPERACION: temporal de intento interrumpido limpiado: " + tmp_dest))
     src = TEMPLATE.replace("{{NAME}}", nombre).replace("{{PURPOSE}}", proposito)
-    open(dest, "w", encoding="utf-8", newline="\n").write(src)
+    open(tmp_dest, "w", encoding="utf-8", newline="\n").write(src)
+    os.replace(tmp_dest, dest)  # rename atomico: o existe completo o no existe
     ok, detalle = smoke(dest)
+    if not ok:
+        # Rollback (E31): smoke fallido -> se retira el archivo, catalogo intacto.
+        os.remove(dest)
+        print(safe("ROLLBACK: smoke FAIL, archivo retirado y catalogo sin cambios: " + dest))
+        print(safe("detalle: " + detalle[:160]))
+        return 1
     cat = load_catalog()
     entry = {"name": nombre, "path": "agente_v2/tools/" + nombre + ".py",
              "purpose": proposito, "sha256": sha256_file(dest),
@@ -159,6 +174,39 @@ def crear(nombre, proposito, tools_dir=HERE):
         save_catalog(sorted(cat, key=lambda e: e["name"]))
     print(safe("CREADA %s smoke_ok=%s | %s" % (dest, ok, detalle[:120])))
     return 0 if ok else 1
+
+
+def crear(nombre, proposito, tools_dir=HERE):
+    """Wrapper con lock por nombre (E31 concurrencia): si dos agentes intentan
+    crear la misma herramienta, el segundo espera y luego es rechazado por
+    YA EXISTE. Lock viejo (>120s, crash del dueño) se rompe solo."""
+    if not NAME_RE.match(nombre):
+        print(safe("NOMBRE INVALIDO: usar patron aNN_nombre_en_snake (ej a16_mi_herramienta)"))
+        return 2
+    lock = os.path.join(tools_dir, nombre + ".lock")
+    waited = 0.0
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            break
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock) > 120:
+                    os.remove(lock)
+                    continue
+            except FileNotFoundError:
+                continue
+            time.sleep(0.2)
+            waited += 0.2
+            if waited > 30:
+                print(safe("LOCK TIMEOUT (otro agente sigue creando): " + nombre))
+                return 2
+    try:
+        return _crear_sin_lock(nombre, proposito, tools_dir)
+    finally:
+        if os.path.exists(lock):
+            os.remove(lock)
 
 
 def listar():

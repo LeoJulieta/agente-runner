@@ -67,7 +67,7 @@
   "name": "a15_fabrica_herramientas",
   "path": "agente_v2/tools/a15_fabrica_herramientas.py",
   "purpose": "Fabrica autonoma: crea herramientas atomicas aNN_* con plantilla segura, smoke y registro en catalogo",
-  "sha256": "ce83eaee58f0fdf191dbcce03ba93e2fca5d91511722bbb0d8ad5e43dd5d8fc8",
+  "sha256": "326aa3eab0179069753c072730191c36bf68d9112d5c7b464ed33d4eab89f552",
   "smoke_ok": true,
   "created": "2026-12-13"
  },
@@ -84,6 +84,14 @@
   "path": "agente_v2/tools/a17_verificador_catalogo.py",
   "purpose": "Verifica integridad del catalogo: compara sha256 registrado vs archivo real y reporta drift (OK/DRIFT/MISSING, exit 0/1)",
   "sha256": "82c09968ad30f95de21e8613036c925fc48586c71418e0b35d9d3497a215dcf8",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a18_pruebas_expansion_fabrica",
+  "path": "agente_v2/tools/a18_pruebas_expansion_fabrica.py",
+  "purpose": "Pruebas de expansion A15 en sandbox: concurrencia(lock), interrupcion(.tmp), rollback, catalogo corrupto bloquea, sin-git, regresion",
+  "sha256": "a4feaa56610a1306aea8bd3b5d2feff6c7083ef2af3cebcf8d9f0d4e175ddbfe",
   "smoke_ok": true,
   "created": "2026-12-13"
  },

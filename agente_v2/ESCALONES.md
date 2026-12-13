@@ -385,3 +385,23 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   software propio/autorizado, sin saltar licencias; instalacion = escalon futuro
   con aprobacion (modifica config de agentes). Fiverr: identidad paso3 hecho
   (panel), falta W-9 del usuario (declaracion fiscal solo EE.UU.) para paso5.
+
+## E31 — Expansion fabrica A18 (6/6 PASS) + A13 en vivo con clave reutilizada ✅
+- A15 endurecida: escritura atomica (.tmp -> replace), recuperacion de temporal
+  interrumpido, rollback si smoke FAIL (retira archivo, catalogo intacto), lock
+  por nombre (concurrencia: el 2do espera y es rechazado), catalogo corrupto
+  BLOQUEA crear/listar sin sobrescribir. A18 en sandbox temp: T1 concurrencia
+  rc 2/0 una entrada, T2 interrupcion, T3 rollback, T4 corrupto, T5 sin git/push,
+  T6 regresion — 6/6 PASS (out/fabrica_expansion/a18_informe.md).
+- YouTube API: reutilizada clave existente "Clave de API 3" YA restringida a
+  YouTube Data API v3 (proyecto gen-lang-client-0571486896, API habilitada);
+  recuperada por descarga blob SIN imprimirla -> fractal-film/.keys/youtube.key
+  + YOUTUBE_API_KEY en .env (solo nombres verificables). A13 en vivo interno:
+  "n8n automation workflow" MONITOR 46.3 (102 u, cache; demanda 40/40, 16
+  competidores). Limitacion honesta: muestra por viewCount (virales viejos);
+  breakout reciente requiere segunda pasada order=date (mejora futura).
+- A18 registrada en catalogo (13 herramientas); A17 --demo 13/13 OK tras cambios.
+- Fiverr: gig sigue DRAFT; al re-navegar salto PX captcha (usuario lo pasa en su
+  pestana) y recien ahi se re-verifica boton Publish tras su declaracion W-9.
+  REA/Higgsfield: camino limpio = Backlot A11 (clean-room); REA solo software
+  propio/autorizado con aprobacion de instalacion (modifica config MCP).
