@@ -405,3 +405,10 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   pestana) y recien ahi se re-verifica boton Publish tras su declaracion W-9.
   REA/Higgsfield: camino limpio = Backlot A11 (clean-room); REA solo software
   propio/autorizado con aprobacion de instalacion (modifica config MCP).
+- E31b (ChatGPT cierre): A18 aprobada como validacion robusta en sandbox
+  (no produccion). A13: scoring con datos API BLOQUEADO por defecto (exit2 sin
+  --allow-internal-scoring); modo A13.1 --api-inventory lista candidatos sin
+  puntajes (verificado desde cache, 0u nuevas). La via autorizada de metricas
+  derivadas (Analytics aceptado/auditado) queda como tramite del proyecto
+  antes de cualquier score publico/produccion. Siguiente: A13.1 order=date
+  como inventario + REA solo con aprobacion y software propio/autorizado.

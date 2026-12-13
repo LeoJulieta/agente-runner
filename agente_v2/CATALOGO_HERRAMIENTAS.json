@@ -51,7 +51,7 @@
   "name": "a13_nicho_scout",
   "path": "agente_v2/tools/a13_nicho_scout.py",
   "purpose": "Scout de nichos YouTube: scoring demanda/competencia/outliers/breakouts -> pursuing/monitor/skip (API v3 con cache/cuota o JSON offline)",
-  "sha256": "d357660d8b439870ac54994036742c7a0ad4cd28ded5279a9ea4d6810cea8095",
+  "sha256": "a02f0c1eabcd7e232e1a44122a1912950e7a85335ef495fad41f37a83ed90daa",
   "smoke_ok": true,
   "created": "2026-12-13"
  },

@@ -24,6 +24,9 @@ independientemente por esta herramienta, no por YouTube. Por eso: uso INTERNO
 de investigacion, disclaimer en cada informe, cache con purga a 30 dias
 (datos no autorizados) y NADA de publicar scores como metricas de YouTube.
 Sin esa aceptacion, usar solo --data propio (p. ej. analytics de canal propio).
+Gate E31 (ChatGPT): --api (con scoring) exige --allow-internal-scoring;
+el modo recomendado es --api-inventory (solo lista candidatos recientes con
+datos tal cual devuelve la API, SIN score) hasta verificar la via autorizada.
 """
 import argparse
 import hashlib
@@ -190,6 +193,34 @@ def run(data, out_dir, source_note):
     return res
 
 
+def inventory(data, out_dir):
+    """A13.1: inventario de candidatos SIN scoring (datos tal cual los devuelve
+    la API, rotulados como datos de API). El scoring queda separado/ofuscado
+    hasta verificar la via de autorizacion de metricas derivadas."""
+    os.makedirs(out_dir, exist_ok=True)
+    slug = slugify(data.get("nicho", "inv"))
+    items = [{"title": v.get("title"), "channel": v.get("channel"),
+              "views_api": v.get("views"), "subscribers_api": v.get("subscribers"),
+              "days_ago": v.get("days_ago")} for v in data.get("videos", [])]
+    payload = {"niche": data.get("nicho"), "mode": "inventory_no_scoring",
+               "note": "Datos tal cual devuelve la API (sin metricas derivadas).",
+               "count": len(items), "candidates": items}
+    payload["receipt_sha256"] = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    jf = os.path.join(out_dir, slug + "_inventario.json")
+    mf = os.path.join(out_dir, slug + "_inventario.md")
+    json.dump(payload, open(jf, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    lines = ["# Inventario A13.1 (sin scoring): %s" % payload["niche"], "",
+             "Datos tal cual los devuelve la API. Sin puntajes ni veredictos.", ""]
+    for it in items:
+        lines.append("- %s | %s | vistas(api)=%s subs(api)=%s hace~%s dias"
+                     % (it["title"], it["channel"], it["views_api"], it["subscribers_api"], it["days_ago"]))
+    lines.append("\nReceipt SHA-256: `%s`" % payload["receipt_sha256"])
+    open(mf, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(safe("INVENTARIO sin scoring: %d candidatos | %s" % (len(items), mf)))
+    return payload
+
+
 def demo_data():
     vids = []
     for i, ch in enumerate(["Alpha", "Beta", "Gamma", "Delta"]):
@@ -216,7 +247,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--data")
-    ap.add_argument("--api", help='consulta, ej: --api "n8n automation"')
+    ap.add_argument("--api", help='consulta con scoring SOLO interno: requiere --allow-internal-scoring')
+    ap.add_argument("--api-inventory", help='consulta: inventario de candidatos SIN scoring (recomendado)')
+    ap.add_argument("--allow-internal-scoring", action="store_true",
+                    help="confirma uso interno bajo disclaimer (no sustituye la autorizacion de YouTube)")
     ap.add_argument("--api-key", default=None)
     ap.add_argument("--out-dir", default=os.path.join("out", "nicho_scout"))
     ap.add_argument("--test", action="store_true")
@@ -228,7 +262,20 @@ def main():
     if a.data:
         data = json.load(open(a.data, encoding="utf-8"))
         return 0 if run(data, a.out_dir, "archivo JSON") else 1
+    if a.api_inventory:
+        key = find_key(a.api_key)
+        if not key:
+            print(safe("SIN CLAVE: crear .keys/youtube.key (YouTube Data API v3 gratis) o usar --data/--demo"))
+            return 2
+        data, _u = api_fetch(a.api_inventory, key, os.path.join(a.out_dir, "cache"))
+        inventory(data, a.out_dir)
+        return 0
     if a.api:
+        if not a.allow_internal_scoring:
+            print(safe("BLOQUEADO por cumplimiento E31: el scoring desde datos API requiere la via"))
+            print(safe("autorizada de metricas derivadas. Usar --api-inventory (sin scoring) o"))
+            print(safe("confirmar uso interno con --allow-internal-scoring (el disclaimer NO sustituye la autorizacion)."))
+            return 2
         key = find_key(a.api_key)
         if not key:
             print(safe("SIN CLAVE: crear .keys/youtube.key (YouTube Data API v3 gratis) o usar --data/--demo"))
