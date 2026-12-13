@@ -301,3 +301,19 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   hipótesis). "Puro ahorro" = delegar ejecución a modelos gratis (M-02/M-03);
   la fábrica ya existe; faltan piezas A13 (nicho scout API) y A14 (largo semanal
   privado+humano). Siguiente en Fiverr: Description/FAQ → Requirements → Gallery.
+
+## E26 — Description + Requirements guardados; Gallery espera arrastre manual
+- Paso 3 Description&FAQ: editor Quill llenado con copy aprobado 609/1200
+  (contador verificado). Save&Continue por secuencia sintética (el clic
+  confiable falla en la barra fija: DOM.getNodeForLocation) → wizard=3.
+- Paso 4 Requirements: Q1 adjuntar JSON anonimizado + Q2 qué debería hacer /
+  qué falla (+Premium re-verificación), ambas Required y verificadas en lista.
+  Save&Continue → wizard=4 Gallery (todo persiste en servidor).
+- Gallery: portada gig_cover.jpg (1280x769, 88858 B). files.drop sobre la lista
+  NO ingiere. Truco expose (input a body visible) SÍ tomó ref y files.upload
+  cargó el archivo en el input, pero fuera del árbol React el dropzone no
+  procesó (restaurado al lugar original; change/drop sintéticos tampoco
+  dispararon subida: 0 requests, 0 errores). NO insistir en bucle: micro-paso
+  manual del usuario = arrastrar gig_cover.jpg al primer cuadro Images (up to 3)
+  o Browse→elegir el archivo. Tras eso: agente Save&Continue a la vista previa
+  de Publish; la publicación = clic final del usuario.
