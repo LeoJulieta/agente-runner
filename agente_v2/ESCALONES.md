@@ -163,3 +163,11 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   clase A, gate de factualidad graduado (medir antes de bloquear), fix DEBUG_MODE.
 - **Multi-canal**: rampa por evidencia (1 canal fuerte → +2 nichos validados →
   10–15; largos = 1 experimento semanal reutilizando assets ganadores).
+
+## E14 — Perfil Fiverr completado por agente (foto pendiente manual) 🟡
+- Usuario superó el muro anti-bot; el agente llenó en su sesión: nombre, título,
+  bio, titular, años, skill n8n Intermediate, Spanish Native/Bilingual (verificado).
+- Avatar del usuario descargado y recortado 400px (`avatar_final.jpg`); la subida
+  por automatización quedó bloqueada (input file sin ref en snapshot; drop sin
+  ingesta) → micro-paso manual de 20 s. Continue no avanza (hipótesis: foto requerida).
+- Siguiente: foto → Continue → wizard del gig con copy listo (PERFIL_FIVERR.md).

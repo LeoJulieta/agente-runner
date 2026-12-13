@@ -59,6 +59,22 @@ Objetivo usuario: agente que publique el gig por él con su autorización.
 - Riesgo declarado: automatizar de más en Fiverr puede marcar la cuenta;
   por eso los gates humanos se respetan siempre (también protege la cuenta).
 
+**Avance perfil (misma sesión, tras pasar el muro el usuario):**
+- Completado en la sesión logueada: display name "Leo Asili", título
+  "n8n Workflow Auditor - static JSON analysis", bio, titular de experiencia,
+  1 año, skill **n8n (Intermediate)**, idioma **Spanish (Native/Bilingual)**
+  confirmado en pantalla ("Speaks Spanish").
+- **Foto pendiente**: el usuario descargó su avatar (`Downloads/image.jpg`);
+  se generó versión 400×400 (`agente_v2/avatar_final.jpg`, 21 KB). La subida
+  automatizada quedó bloqueada por mecánica del widget: el `input[type=file]`
+  no recibe ref del snapshot (excluido del árbol), `files.drop` no ingirió el
+  archivo (input.files = 0 verificado). **Micro-paso manual**: arrastrar el
+  archivo al área de foto (20 s) o transferencia DataTransfer por bloques (probada
+  como vía, pendiente de ejecución completa).
+- Continue no avanza (hipótesis principal: foto requerida; sin mensajes de
+  error de validación en página). Tras la foto: Continue → creación del gig
+  con el copy de `PERFIL_FIVERR.md`/`OFERTA_FIVERR.md` (escalón siguiente).
+
 ## 3. Evolución del agente de YouTube Shorts (repo privado agente-autonomo)
 
 Estado leído en Studio (2026-12-12): canal 18 subs, 7,2K vistas/28d, watch
