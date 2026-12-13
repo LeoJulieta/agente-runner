@@ -138,3 +138,32 @@ simultáneos idénticos, y cada canal exige identidad/historial propios.
 Costo USD 0 · Sin n8n instalado · Baselines intactos (A06/A07/A08 + lab) ·
 Gates humanos de plataforma se respetan (Fiverr/YouTube) · Cada escalón:
 documentar en GitHub → informar a ChatGPT → ejecutar con autorización.
+
+## 6. Contexto Enjambre (leído en GitHub) + herramienta A10
+
+La maquinaria de autoevolución ya existe en el repo — no hay que inventarla:
+- **`labs/gen_enjambre.py`**: generador determinístico (SEED 42) de 40 hipótesis
+  H041–H080 en 5 poblaciones (explorer 10 / exploiter 12 / reexplorer 6 /
+  recombiner 6 / discoverer 6), con `var_roles` explícitos y supuestos de
+  medición atacables. Es el motor de exploración/explotación del sistema.
+- **`labs/taxonomia_ingresos.yaml`**: taxonomía de ingresos ya modelada
+  (adsense, afiliados, sponsors, PDFs, cursos, micro-SaaS, APIs, membresías,
+  **servicios_productizados** ← nuestro gig de auditoría ya está categorizado,
+  datasets, prompts, código, plantillas) + patrones de combinación
+  (`activo_x_modelo_x_señal`, `recombinacion_ramas`) + presupuesto unknown 5%.
+- **`labs/variable_catalog.yaml`**: diseñado para YouTube (views_primeras_3h,
+  hora_publicacion, dia_semana, likes…). Las hipótesis clase A miden exactamente
+  las palancas del agente de Shorts (horario, día, timing).
+- **Constitución del lab** (labs/README): medición objetiva, trazabilidad en
+  `lab_results`, confianza calculada AL LEER (status+evidencia+reproducibilidad+
+  antigüedad), genealogía por `gen`, baseline INVIOLABLE.
+
+**Conclusión**: el "aprendizaje" del agente de Shorts = tickear hipótesis clase A
+y leer confianza/evidencia antes de cambiar estrategia. Hoy están gateadas a
+TEST_ONLY (E9 cerrado por ChatGPT opción C). Expandir familias del manifiesto es
+LA decisión de gobierno que habilita el autoaprendizaje real (propuesta E15+).
+
+**A10 `tools/a10_hook_builder.py`** (nueva, verificada): hooks cinematográficos
+propios estilo Higgsfield sin APIs pagas — zoompan Ken Burns (push_in/pan_up/
+reveal), fundidos y viñeta con Pillow+ffmpeg. Render de prueba: MP4 vertical
+1080×1920 de 3,000 s exactos (500 KB) + manifiesto JSON con el filtergraph.

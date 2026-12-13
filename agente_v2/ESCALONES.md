@@ -203,3 +203,16 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Wizard: categoría/sub/tags pendientes de clics manuales del usuario
   (selector virtualizado no cede a automatización; ruta exacta entregada).
   Pricing→Gallery los completa el agente tras desbloquear paso 1.
+
+## E18 — Contexto Enjambre leído + A10 hook builder (Higgsfield propio) ✅
+- Leído en GitHub: `gen_enjambre.py` (determinístico SEED 42, H041–H080, 5
+  poblaciones), `taxonomia_ingresos.yaml` (servicios_productizados = nuestro
+  nicho ya modelado), constitución lab (confianza al leer, genealogía por gen).
+  El catálogo ya está diseñado para métricas de YouTube: el aprendizaje del
+  agente de Shorts = tickear clase A (hoy gateado a TEST_ONLY; expandir
+  familias = decisión de gobierno propuesta, no tomada).
+- **A10 `tools/a10_hook_builder.py`**: hooks cinematográficos propios
+  (zoompan push_in/pan_up/reveal + fade + viñeta, Pillow+ffmpeg, $0).
+  Verificado: MP4 vertical 1080×1920, 3,000 s, 500 KB + manifiesto JSON.
+- Estado agente evolucionado: v2 verde (ticks 4h, deploy reparado), E9 cerrado
+  opción C, Fiverr vendedor activo + borrador con título guardado.
