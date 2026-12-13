@@ -249,3 +249,15 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - A09: header de conservación v1.1.0 (versión, fixtures, limitaciones, comando).
 - Categoría Fiverr: "AI Services" está en el picker (penúltima posición);
   clics exactos entregados al usuario. Gig sigue en borrador paso 1.
+
+## E22 — Categoría/tags: automatización agotada (11 métodos), manual exacto 🟡
+- Últimos intentos: foco DOM correcto + ArrowDown + type-ahead "a" (sin
+  highlight detectable), Enter sin selección, tags type-ahead sin chips.
+  El widget virtualizado bajo monitoreo PX no acepta entrada sintética ni
+  teclado; las refs de snapshot mueren por re-render al scrollear.
+- Ruta manual final entregada al usuario (3 clics, mirando la página):
+  Category → scroll dentro de la lista hasta AI Services (penúltima,
+  verificada en DOM) → Subcategory de automatización → tags listos (copy en
+  PERFIL_FIVERR.md). El agente completa Pricing→Gallery tras el paso 1.
+- Nota de orden: por anclas de edición, E20/E21 quedaron antes de E19 en el
+  archivo; el contenido está completo y el historial git es la cronología.
