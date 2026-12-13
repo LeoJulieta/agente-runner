@@ -15,6 +15,15 @@ Modos:
 
 Salida: out/nicho_scout/<slug>.json + <slug>.md (informe) con receipt SHA-256.
 Costo USD 0. Sin clave: el modo --data/--demo funciona igual (motor de scoring).
+
+CUMPLIMIENTO (verificado en politicas oficiales de YouTube, dic-2026): en
+general esta prohibido crear metricas derivadas/scores desde datos de la API;
+la excepcion exige caso de uso "Analytics & Reporting" ACEPTADO (auditoria/
+enmienda desde 2026-06-01) y rotular los scores como generados
+independientemente por esta herramienta, no por YouTube. Por eso: uso INTERNO
+de investigacion, disclaimer en cada informe, cache con purga a 30 dias
+(datos no autorizados) y NADA de publicar scores como metricas de YouTube.
+Sin esa aceptacion, usar solo --data propio (p. ej. analytics de canal propio).
 """
 import argparse
 import hashlib
@@ -104,6 +113,12 @@ def find_key(explicit=None):
 def api_fetch(query, key, cache_dir, max_results=25):
     """YouTube Data API v3 con cache por consulta+dia. Unidades: search=100, videos=1, channels=1."""
     os.makedirs(cache_dir, exist_ok=True)
+    # Politica: datos no autorizados de la API se borran/refrescan a 30 dias.
+    for old in os.listdir(cache_dir):
+        p_old = os.path.join(cache_dir, old)
+        if old.endswith(".json") and time.time() - os.path.getmtime(p_old) > 30 * 86400:
+            os.remove(p_old)
+            print(safe("CACHE PURGADA (>30d): " + old))
     cache_f = os.path.join(cache_dir, slugify(query) + "_" + time.strftime("%Y%m%d") + ".json")
     if os.path.exists(cache_f):
         print(safe("CACHE API: " + cache_f))
@@ -167,7 +182,9 @@ def run(data, out_dir, source_note):
              res["competitors"], res["median_views"], res["median_views_subs_ratio"],
              res["outliers_ge_3x"], res["breakouts_le_5d_ge_3x"],
              res["velocity_videos_per_day_30d"], res["score_breakdown"], res["receipt_sha256"]))
-    open(mf, "w", encoding="utf-8").write(md)
+    disclaimer = ("DISCLAIMER: score/veredicto generados independientemente por A13 "
+                  "(no son datos ni metricas de YouTube). Uso interno de investigacion.\n")
+    open(mf, "w", encoding="utf-8").write(md + "\n" + disclaimer)
     print(safe("NICHO %s -> %s (score %s) | %s" % (res["niche"], res["verdict"].upper(), res["score"], jf)))
     print(safe("informe: " + mf))
     return res

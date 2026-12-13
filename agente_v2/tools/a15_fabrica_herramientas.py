@@ -115,7 +115,11 @@ def smoke(path):
     if c.returncode != 0:
         return False, "py_compile: " + (c.stderr or "")[:200]
     d = subprocess.run([sys.executable, path, "--demo"], capture_output=True, text=True, timeout=60)
-    return d.returncode == 0, (d.stdout or d.stderr or "")[:200].strip()
+    if d.returncode != 0:
+        return False, (d.stdout or d.stderr or "")[:200].strip()
+    # Regresion minima (pedido ChatGPT E29): el --test de la herramienta tambien debe pasar.
+    t = subprocess.run([sys.executable, path, "--test"], capture_output=True, text=True, timeout=60)
+    return t.returncode == 0, ((d.stdout or "") + (t.stdout or "")).strip()[:200]
 
 
 def seed_existing():
