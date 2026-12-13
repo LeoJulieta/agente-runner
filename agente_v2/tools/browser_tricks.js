@@ -1,5 +1,7 @@
 // browser_tricks.js — Biblioteca de resiliencia para widgets hostiles (Fiverr/ChatGPT)
-// v1.1.0 2026-12-13. Cargar UNA vez por sesion/pagina via evaluate(contenido).
+// v1.2.0 2026-12-13. Cargar UNA vez por sesion/pagina via evaluate(contenido).
+// v1.2.0: pickVisible (Fiverr Revisions): opciones en portal ASIDE fuera de la
+// celda; filtrar por rect>0 y exigir UNICO visible antes de elegir.
 // v1.1.0: pickScoped (Fiverr delivery): elegir opcion SOLO dentro del contenedor
 // abierto; nunca cand[0] global (listas abiertas quedan en el DOM y se pisan).
 // OJO: reload ignoreCache en Fiverr disparo PXCR10002539 -> preferir navigate normal.
@@ -8,7 +10,7 @@
 // Todas las funciones devuelven objeto de diagnostico (serializar con JSON.stringify).
 
 window.__tricks = window.__tricks || {};
-window.__tricks.version = "1.1.0";
+window.__tricks.version = "1.2.0";
 
 function __seq(el) {
   const r = el.getBoundingClientRect();
@@ -114,6 +116,19 @@ window.__tricks.pickScoped = function (containerEl, text) {
   el.scrollIntoView({ block: "center" });
   __seq(el);
   return { ok: true, texto: text, scoped: true };
+};
+
+// 7b) Elegir opcion SOLO entre botones VISIBLES (rect>0) y exigir UNICO visible.
+//     Caso Fiverr Revisions: el menu es un ASIDE portal fuera de la celda, con
+//     botones .table-select-option 0-9/UNLIMITED; hay copias ocultas en el DOM.
+window.__tricks.pickVisible = function (selector, text) {
+  const btns = [...document.querySelectorAll(selector)]
+    .filter(b => (b.textContent || "").trim().replace(/\s+/g, " ") === text && b.getBoundingClientRect().width > 0);
+  if (btns.length !== 1) return { ok: false, why: "visibles=" + btns.length + " (se exige 1)", text: text };
+  const el = btns[0];
+  el.scrollIntoView({ block: "center" });
+  __seq(el);
+  return { ok: true, texto: text, unicoVisible: true };
 };
 
 // 8) Primer contenedor Pricing aun vacio ("Delivery Time" exacto, sin lista abierta).

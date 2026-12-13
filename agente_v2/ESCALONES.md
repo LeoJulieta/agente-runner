@@ -284,3 +284,20 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Fiverr: pricing re-llenado y GUARDADO verificado (10/35/75 en DOM);
   selects Delivery/Revisions quedan para clics del usuario (valores exactos
   entregados). Tras eso: Description→Requirements→Gallery (inyector listo).
+
+## E25 — Pricing Fiverr COMPLETO y guardado (paso 2 ✅) + Enjambre/canal documentado ✅
+- Captcha pasado por el usuario (humano). Navigate normal SIN reload forzado (el
+  ignoreCache disparó PX): los campos previos NO persistían (validación había
+  fallado) → re-llenado en sesión con fill_form: nombres/descripciones/precios.
+- Delivery: lista anidada "N days Delivery"; pick por botón VISIBLE único por
+  paquete → Basic 2 / Standard 3 / Premium 5 días (verificado trigger por trigger;
+  las copias viejas quedan 0×0 en el DOM).
+- Revisions: menú portal ASIDE fuera de la celda, botones .table-select-option
+  0-9/UNLIMITED → pickVisible único → 1 / 2 / 3 (celdas verificadas).
+- Save & Continue OK → wizard=2 tab=faq_description (Pricing persiste en servidor).
+  Descripciones 93/96/85 chars (≤100). browser_tricks.js v1.2.0 (pickVisible).
+- ENSAMBRE_Y_CANAL_AUTONOMO.md: videos Claude Code 2026 vs. nuestro agente
+  (privado 8 Shorts/día + spike 30 min + evolution_engine; labs enjambre 40
+  hipótesis). "Puro ahorro" = delegar ejecución a modelos gratis (M-02/M-03);
+  la fábrica ya existe; faltan piezas A13 (nicho scout API) y A14 (largo semanal
+  privado+humano). Siguiente en Fiverr: Description/FAQ → Requirements → Gallery.
