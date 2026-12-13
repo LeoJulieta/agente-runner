@@ -74,6 +74,14 @@ Objetivo usuario: agente que publique el gig por él con su autorización.
 - Continue no avanza (hipótesis principal: foto requerida; sin mensajes de
   error de validación en página). Tras la foto: Continue → creación del gig
   con el copy de `PERFIL_FIVERR.md`/`OFERTA_FIVERR.md` (escalón siguiente).
+- **Corrección titular (error en rojo reportado por el usuario):** el
+  experience headline tenía 67 caracteres vs límite de **32** de Fiverr
+  (`Use up to 32 characters`). Corregido a "Open-source n8n auditor" (23).
+- **Input de foto restaurado**: un truco de diagnóstico previo había movido
+  el `input[type=file]` fuera de su label (upload del usuario bloqueado);
+  restaurado a su lugar. La subida automática sigue sin vía (input excluido
+  del snapshot; drop no ingiere): arrastre manual del usuario con el archivo
+  ya preparado (`avatar_final.jpg` 400px desde su foto descargada).
 
 ## 3. Evolución del agente de YouTube Shorts (repo privado agente-autonomo)
 
