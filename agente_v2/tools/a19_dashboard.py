@@ -62,6 +62,20 @@ def scout_data():
     return runs, inv_count
 
 
+def recent_inventories():
+    d = os.path.join(ROOT, "out", "nicho_scout")
+    out = []
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith("_date_inventario.json"):
+                try:
+                    j = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+                    out.append((str(j.get("niche", fn)), j.get("candidates", [])[:3]))
+                except Exception:
+                    pass
+    return out
+
+
 def escalones_recientes(n=6):
     p = os.path.join(AGENTE, "ESCALONES.md")
     if not os.path.exists(p):
@@ -88,7 +102,10 @@ def build(fiverr_estado, rea_estado):
     last = runs[-1] if runs else None
     esc = escalones_recientes()
     e = html.escape
+    import shutil as _sh
+    _free_gb = _sh.disk_usage(ROOT).free / 1073741824
     kpis = [
+        ("Disco C libre", "%.0f GB" % _free_gb, "guardia: renders abortan <3 GB"),
         ("Herramientas", "%d/%d" % (okc, total), "integridad SHA-256 en vivo"),
         ("Scout A13", (str(last.get("verdict")) + " " + str(last.get("score"))) if last else "sin corridas",
          (last.get("niche", "") if last else "")),
@@ -121,6 +138,17 @@ def build(fiverr_estado, rea_estado):
         h.append("<div>Sin corridas aun. Probar: python a13_nicho_scout.py --demo</div>")
     h.append("<div class='sub'>Gate E31: scoring con datos API solo con flag interno; inventario sin puntajes por defecto. "
              "La via autorizada de metricas derivadas queda como tramite del proyecto.</div></div>")
+    invs = recent_inventories()
+    if invs:
+        h.append("<div class='card'><b>Inventarios recientes A13.1 (order=date, sin scoring)</b><ul>")
+        for niche, cands in invs:
+            h.append("<li><b>%s</b>" % e(niche))
+            for c in cands:
+                h.append("<ul><li>%s | %s | hace~%s dias | vistas(api)=%s</li></ul>"
+                         % (e(str(c.get("title"))[:70]), e(str(c.get("channel"))),
+                            e(str(c.get("days_ago"))), e(str(c.get("views_api")))))
+            h.append("</li>")
+        h.append("</ul><div class='sub'>Datos tal cual devuelve la API (inventario, sin puntajes).</div></div>")
     h.append("<h2>Piezas</h2><div class='grid'>")
     piezas = [
         ("A11 Backlot (Higgsfield gratis, clean-room)", "Notebook MiniMax H3 fl2va ~49GB listo y verificado. Corrida GPU en Colab/Kaggle pendiente de aprobacion.", "DOCUMENTADO"),
@@ -157,7 +185,7 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(AGENTE, "DASHBOARD.html"))
-    ap.add_argument("--fiverr", default="DRAFT - Publish listo (verificado en vivo)")
+    ap.add_argument("--fiverr", default="ACTIVO en Fiverr (publicado y verificado en vivo)")
     ap.add_argument("--rea", default="no instalado aun")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--test", action="store_true")

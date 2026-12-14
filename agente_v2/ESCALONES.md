@@ -477,3 +477,23 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   nuevos con adjuntos PDF/file ("Please review the attached PDF" x3+,
   "1 File", "check the document") = patron estafa clasico; NO abrir adjuntos
   ni salir de Fiverr. Abrir un hilo disparo PX (no se insistio). Catalogo 16.
+
+## E36-prep — A22 largo v2 mejorado + disco + Hotmail/Fiverr chequeados ✅
+- Politica REA reafirmada por usuario: mejorar el producto referido, nunca copiar.
+- Fiverr emails: Gmail 0 de Fiverr (30d; solo aviso Google 10-dic). Hotmail
+  (logueado): 7 avisos "messages nuevos" carterfdd_384 / whitneylam2526 /
+  noahfda_013 / maxime3ed_325 / Gabriel Hayes / fernandod37_9ad / o_kev_f89e2
+  diciendo que ya ordenaron (con 0 impresiones) + campana W-9 compliant.
+  Ordenes reales en Fiverr: "Aun no hay pedidos" -> patron estafa confirmado:
+  NO abrir adjuntos/links ni salir de Fiverr; reportar/bloquear desde la UI.
+  Al abrir un hilo salto PXCR10002539 (usuario lo paso despues; no se insistio).
+- Disco: unico C: 68.8GB libres. Video ref (Xerife Tech) = TeleDisco sobre
+  Telegram como HD virtual: gratis pero riesgos (privacidad en servidores
+  Telegram, suspension por abuso, software portable de tercero) -> NO instalado;
+  alternativas legitimas: Oracle Always Free 200GB (pide tarjeta), Drive 15GB,
+  Kaggle datasets, GitHub Releases para entregables. Guardia en A22 (<3GB aborta)
+  y KPI de disco en dashboard A19. .ollama 62GB = decision del usuario (no borrado).
+- A22 largo v2: zoompan por seccion + fundidos + voz ES por seccion + pad propio
+  + loudnorm = 42.4s 1280x720 H264/AAC 2.1MB, informe honesto (sigue inferior a
+  Higgsfield en movimiento/voz clonada; voz clonada de locutor reconocido SIN
+  consentimiento = no se hace; voz neuronal propia consistente si). Catalogo 17.

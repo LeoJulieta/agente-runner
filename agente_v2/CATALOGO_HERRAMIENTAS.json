@@ -99,7 +99,7 @@
   "name": "a19_dashboard",
   "path": "agente_v2/tools/a19_dashboard.py",
   "purpose": "Dashboard unico de TODO (HTML offline): KPIs, fabrica/integridad, scout, piezas, pendientes, propuestas, escalones",
-  "sha256": "7485f837d6594cc62e0900c6fcc35e12debd272bc2fd4264460bee607e478d7e",
+  "sha256": "f228ae9d264c272332c339a7bce6c620d769a0fbb46b7271772daf708b386b71",
   "smoke_ok": true,
   "created": "2026-12-13"
  },
@@ -116,6 +116,14 @@
   "path": "agente_v2/tools/a21_generador_largo.py",
   "purpose": "Renderiza video largo demo end-to-end (slides Pillow + TTS + ffmpeg con fade/vineta A10) desde paquete A14 con hechos fuenteados e informe de calidad honesto",
   "sha256": "1c420ee2f349ca3df4620c8843f784efd169aa49c5c3f3d81539fb5f84c6b80c",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a22_largo_mejorado",
+  "path": "agente_v2/tools/a22_largo_mejorado.py",
+  "purpose": "Render mejorado del largo demo: zoompan por seccion, fundidos, musica pad propia, voz por seccion y loudnorm, con guardia de disco e informe v1-vs-v2 honesto",
+  "sha256": "d462471f24522cabe34b4b0b8b6b838dde7fa93653f7f15300b484db0a8726e2",
   "smoke_ok": true,
   "created": "2026-12-13"
  },
