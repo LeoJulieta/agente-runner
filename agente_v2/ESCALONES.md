@@ -434,3 +434,20 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - Propuesta API/A13 (beneficio enorme gratis): rutina semanal inventario
   A13.1 order=date -> humano elige nicho piloto -> A14 largo -> metricas;
   scoring publico solo tras via autorizada de metricas derivadas. Catalogo 14.
+
+## E33 — Fiverr ACTIVO ✔ + A13.1 fecha + REA/Ghidra con smoke propio ✅
+- Fiverr: gig "audit your n8n workflow..." en ACTIVE GIGS (captura en vivo),
+  publicado por clic del usuario tras identidad + prueba humana + W-9.
+  Impresiones/ordenes 0 al verificar. Ganancia real aun USD 0.
+- A13.1 order=date: inventarios recientes n8n (25) y curiosidades (25), 102u
+  c/u. Dashboard A19 integra seccion recientes + KPI ACTIVO (regenerado, 14/14).
+- Ghidra: JDK 25.0.5.1 Adoptium + Ghidra 12.2 PUBLIC oficiales en
+  C:\Users\Usuario\Tools; envs JAVA_HOME/GHIDRA_INSTALL_DIR (ruta real sin
+  sufijo de fecha) fijadas en usuario y en el server MCP rea. REA doctor CLI:
+  ghidra configured+available 12.2. Smoke REA sobre binario PROPIO compilado
+  con csc (hola.exe 3.5KB): inspect_managed_members/inventory_managed_features
+  OK (Main + textos propios en evidencia). Binario SEA propio 94MB: Ghidra
+  supero deadline 330s al importar; ghidra.startup_timeout_ms subido a 600000
+  en runtime (se pierde al reiniciar REA; sin compilador C nativo chico en PC).
+- Higgsfield: NO copiar; mejorar Backlot clean-room (presets ES/batch/n8n/
+  costo0 propios ya en roadmap A11). REA solo software propio/autorizado.
