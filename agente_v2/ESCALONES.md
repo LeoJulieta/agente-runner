@@ -456,3 +456,24 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   backups/rea_opencode/, inventario y politica operativa en REA_AUDITORIA_E34.md
   (sin secretos en env; REA sin sandbox por rutas -> objetivos solo propios/
   autorizados y contenido tratado como data no confiable).
+
+## E35 — REA mejorar-no-copiar + nativo resuelto + A20 n8n + A21 largo real ✅
+- Politica REA (usuario): todo uso de REA es para MEJORAR el producto referido,
+  nunca copiarlo. Solo propio/autorizado; contenido = data no confiable.
+- Limite honesto RESUELTO: Zig 0.17.1 portable oficial compila hola_nativo.exe
+  propio (71KB); REA/Ghidra list_strings coverage complete-within-view 64/64
+  (provider ghidra). El SEA 94MB sigue con timeout de importacion (tamano).
+- A20 n8n_backlot: workflow JSON (7 nodos, webhook->job async->wait->poll->IF->
+  descarga->respond) sin credenciales ($env.BACKLOT_URL), validado --test/demo.
+  Beneficio: disparo automatico, cola/poll/reintentos y entrega sin abrir
+  Backlot a mano; se importa en un n8n propio cuando se autorice su uso.
+- A21 largo demo REAL end-to-end: paquete A14 (4 hechos verificados PASS) +
+  slides Pillow + voz edge-tts ES + ffmpeg H264/AAC fade+vineta =
+  video_largo_demo.mp4 43.0s 1280x720 1.4MB (ffprobe OK). Informe honesto:
+  inferior a Higgsfield en movimiento/voz; superior en evidencia/costo/ES.
+  NO es aun un largo de 8-12 min ni superior en cine: eso es A11+guion largo.
+- Fiverr emails chequeados: Gmail (sedassipro) 0 de Fiverr en 30d (solo aviso
+  Google 10-dic). Campana Fiverr: W-9 compliant (6h). Inbox (7): remitentes
+  nuevos con adjuntos PDF/file ("Please review the attached PDF" x3+,
+  "1 File", "check the document") = patron estafa clasico; NO abrir adjuntos
+  ni salir de Fiverr. Abrir un hilo disparo PX (no se insistio). Catalogo 16.

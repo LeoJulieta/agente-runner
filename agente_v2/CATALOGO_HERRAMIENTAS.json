@@ -51,7 +51,7 @@
   "name": "a13_nicho_scout",
   "path": "agente_v2/tools/a13_nicho_scout.py",
   "purpose": "Scout de nichos YouTube: scoring demanda/competencia/outliers/breakouts -> pursuing/monitor/skip (API v3 con cache/cuota o JSON offline)",
-  "sha256": "a02f0c1eabcd7e232e1a44122a1912950e7a85335ef495fad41f37a83ed90daa",
+  "sha256": "c63cd539d74e32e1c3530243f56f6f7b54817f40d1bfcd67c6f2d04afd034836",
   "smoke_ok": true,
   "created": "2026-12-13"
  },
@@ -99,7 +99,23 @@
   "name": "a19_dashboard",
   "path": "agente_v2/tools/a19_dashboard.py",
   "purpose": "Dashboard unico de TODO (HTML offline): KPIs, fabrica/integridad, scout, piezas, pendientes, propuestas, escalones",
-  "sha256": "523c8b473a13b468c3e1788e9bddab987810ad757c60195a922aa78f7b3f1bc7",
+  "sha256": "7485f837d6594cc62e0900c6fcc35e12debd272bc2fd4264460bee607e478d7e",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a20_n8n_backlot",
+  "path": "agente_v2/tools/a20_n8n_backlot.py",
+  "purpose": "Genera y valida workflow JSON de n8n para Backlot A11: webhook->job asincrono->poll->entrega (sin credenciales, sin instalar n8n)",
+  "sha256": "34f3bf42ff1071b72b957d56f046a0396f14bfc358d384aacd6cc78f2fb5068b",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a21_generador_largo",
+  "path": "agente_v2/tools/a21_generador_largo.py",
+  "purpose": "Renderiza video largo demo end-to-end (slides Pillow + TTS + ffmpeg con fade/vineta A10) desde paquete A14 con hechos fuenteados e informe de calidad honesto",
+  "sha256": "1c420ee2f349ca3df4620c8843f784efd169aa49c5c3f3d81539fb5f84c6b80c",
   "smoke_ok": true,
   "created": "2026-12-13"
  },
