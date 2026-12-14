@@ -451,3 +451,8 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   en runtime (se pierde al reiniciar REA; sin compilador C nativo chico en PC).
 - Higgsfield: NO copiar; mejorar Backlot clean-room (presets ES/batch/n8n/
   costo0 propios ya en roadmap A11). REA solo software propio/autorizado.
+- E34 (ChatGPT): REA integrado para alcance .NET/JS probado; nativo x86_64 aun
+  no validado. Endurecimiento MCP: backup vigente config (sha 1c7891d4...) en
+  backups/rea_opencode/, inventario y politica operativa en REA_AUDITORIA_E34.md
+  (sin secretos en env; REA sin sandbox por rutas -> objetivos solo propios/
+  autorizados y contenido tratado como data no confiable).
