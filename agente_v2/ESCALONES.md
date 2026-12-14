@@ -554,3 +554,8 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Siguiente ruta si se retoma: DiT Q4 GGUF 11.6GB (DIT_Q4 en build_h3_workflow)
   o runtime con mas RAM. NO se afirma video superior a Higgsfield: el piloto
   A22 local (9.4min) sigue siendo el entregable; A11 queda probado hasta OOM.
+- E37b (autorizado "dale"): generador reforzado para re-corrida limpia —
+  C4 espera a ComfyUI con polling y log a archivo (sin PIPE), C5 pre-instala
+  paquetes en el venv via pip --target + symlinks python/proxy (fix venv sin
+  pip de Colab). Notebook regenerado 6/6. Ruta Q4: descargar GGUF a unet,
+  DIT=DIT_Q4 en build_h3_workflow, reiniciar ComfyUI --lowvram + studio.

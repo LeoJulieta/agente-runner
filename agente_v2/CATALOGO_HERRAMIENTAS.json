@@ -144,10 +144,18 @@
   "created": "2026-12-14"
  },
  {
+  "name": "a25_minero_fiverr",
+  "path": "agente_v2/tools/a25_minero_fiverr.py",
+  "purpose": "Mineria de dolores/oportunidades Fiverr: puntua nichos por demanda/competencia/encaje con nuestras capacidades y exporta ranking con fuentes",
+  "sha256": "52e3733b38c150e30bcb33c2ca51a6ed5191af9cb3c200a892f23247640c44bc",
+  "smoke_ok": true,
+  "created": "2026-12-14"
+ },
+ {
   "name": "generar_nb_a11",
   "path": "agente_v2/tools/generar_nb_a11.py",
   "purpose": "(sembrado desde archivo existente)",
-  "sha256": "089a97134db5e28100291b08680d2b20c639e058b1c7f3d8c4828bfe89e7256e",
+  "sha256": "d39ac2885057745c45d50813df2a9b05e99c4eebfc684a166c31f13f071ed757",
   "smoke_ok": null,
   "created": "2026-12-13"
  }

@@ -99,19 +99,39 @@ proc = subprocess.Popen(
     [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", "8188",
      "--disable-pinned-memory", "--fast-disk", "--reserve-vram", "0.4",
      "--use-ck-attention"],
-    cwd=comfy, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    cwd=comfy, stdout=open("/tmp/comfy.log", "w"), stderr=subprocess.STDOUT, text=True)
 print("ComfyUI PID:", proc.pid)
-time.sleep(20)
-try:
-    print(urllib.request.urlopen("http://127.0.0.1:8188/system_stats", timeout=10).read()[:300])
-except Exception as e:
-    print("ComfyUI aun no responde (revisar logs de la celda):", e)
+for _i in range(24):
+    time.sleep(5)
+    try:
+        print("STATS", urllib.request.urlopen("http://127.0.0.1:8188/system_stats", timeout=10).status)
+        break
+    except Exception:
+        print("WAIT_COMFY", _i)
 """
 
 C5 = """# --- 4. Backlot (proxy :8199 + studio :8801) con password + tunnel ---
 TOKEN = secrets.token_urlsafe(24)
 backlot = "/content/backlot" if os.path.isdir("/content/backlot") else "backlot"
-env = dict(os.environ, BACKLOT_PASSWORD=TOKEN)
+# E37 fix: el venv de Colab nace sin pip -> instalar paquetes en el site-packages del venv + symlinks bin
+import shutil as _sh2
+import glob as _glob
+_sp = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target",
+                      backlot + "/.venv/lib/python3.13/site-packages",
+                      "comfy-sdk>=0.5.0", "comfy-api-proxy>=0.1.6", "pillow>=10.0"],
+                     capture_output=True, text=True)
+print("PIP_TARGET_RC", _sp.returncode, _sp.stderr[-300:])
+os.makedirs(backlot + "/.venv/bin", exist_ok=True)
+for _src, _dst in [(sys.executable, "python"), (_sh2.which("comfy-api-proxy"), "comfy-api-proxy")]:
+    if _src:
+        _d = backlot + "/.venv/bin/" + _dst
+        try:
+            os.remove(_d)
+        except Exception:
+            pass
+        os.symlink(_src, _d)
+        print("LINK", _dst, "->", _src)
+env = dict(os.environ, BACKLOT_PASSWORD=TOKEN, PYTHONUNBUFFERED="1")
 proc2 = subprocess.Popen(["bash", "start.sh"], cwd=backlot, env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 time.sleep(25)
