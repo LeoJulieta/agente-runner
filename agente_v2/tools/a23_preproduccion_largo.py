@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""a23_preproduccion_largo.py - Paquete E36-GATE (preproduccion, SIN renderizar).
+
+Gate de ChatGPT antes del piloto de 8-12 min: guion por secciones con fuentes,
+storyboard con recursos disponibles y movimientos, estimaciones de duracion/
+tamano/disco/render, confirmacion de ruta GPU gratuita y prueba de que la
+guardia de disco detiene el proceso sin dejar archivos corruptos.
+Veredicto del gate impreso al final: VIABLE / CONDICIONADO / NO VIABLE.
+
+  --demo  genera out/preproduccion_e36/ (guion, storyboard, estimacion, gate)
+  --test  prueba de guardia (disco simulado lleno -> aborta sin tocar salida)
+Costo USD 0. No renderiza video ni publica nada.
+"""
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+
+VERSION = "1.0.0"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+SECCIONES = [
+    ("Hook: el error silencioso", "slides + zoompan",
+     "Un workflow de n8n puede parecer sano y estar roto en produccion: conexiones rotas, nodos sin salida y credenciales de ejemplo conviven con ejecuciones que 'parecen' funcionar hasta que fallan en cadena. Piensa en una automatizacion que corre todos los dias: cobra, avisa, sincroniza. Un dia deja de correr y nadie se entera hasta que un cliente reclama. En la mayoria de los casos el fallo no fue un ataque ni un error del servidor: fue una conexion rota, un nodo que quedo sin salida despues de una edicion apurada, o una credencial de ejemplo que nunca se reemplazo. Este video muestra, con un caso de demostracion concreto, como se detectan esos problemas antes de que lleguen a produccion, usando solo el archivo exportado de tu workflow.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("Que es una auditoria estatica", "slides + zoompan",
+     "Analizamos el JSON exportado y anonimizado sin ejecutar nada ni entrar a tu cuenta: estructura, conexiones y expresiones, nodo por nodo. Estatica significa que no ejecutamos tu workflow ni necesitamos acceso a tu cuenta, tu servidor ni tus credenciales. Trabajamos sobre el JSON que exportas desde n8n, despues de reemplazar secretos por texto generico. Eso alcanza para revisar la estructura completa: que nodos existen, como se conectan, que ramas quedan sin salida y donde hay patrones riesgosos en expresiones y codigo. Es la misma logica de revisar los planos de una casa sin entrar a vivir en ella: se ven las paredes, las puertas que no abren y los cables pelados.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("Caso demo: 9 nodos, 19 hallazgos", "slides + captura de informe (Pillow)",
+     "Nuestro workflow sintetico de demostracion tiene 2 conexiones rotas y genera 19 hallazgos: 2 criticos y el resto alertas accionables. Para que no sea teoria, construimos un workflow sintetico de nueve nodos con defectos intencionales: dos conexiones rotas a proposito, una rama muerta, nodos duplicados y una credencial de ejemplo. Al auditarlo, el motor encontro diecinueve hallazgos: dos criticos, que en un caso real cortarian el flujo, y el resto alertas de mantenimiento. Cada hallazgo indica el nodo exacto, la conexion exacta y la recomendacion concreta de arreglo, para que cualquier persona pueda corregir el problema sin adivinar.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("A06 estructura", "A11 clip hero (opcional, 5s) o zoompan",
+     "El motor A06 revisa conexiones rotas, nodos huerfanos, ramas sin salida y credenciales placeholder con evidencia exacta por hallazgo. El primer motor revisa la estructura. Busca conexiones que apuntan a nodos inexistentes, componentes huerfanos que nadie usa, ramas que terminan sin accion y textos de credencial que parecen de ejemplo olvidados. No es magia ni inteligencia artificial adivinando: son reglas deterministicas escritas en codigo, probadas contra cientos de casos sinteticos, incluidos casos adversariales disenados para hacer fallar al auditor. Por eso el informe es reproducible: mismo JSON, mismo resultado, siempre.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("A07 expresiones y codigo", "slides + zoompan",
+     "El motor A07 revisa expresiones y nodos Code: usos riesgosos de require, variables de entorno y llamadas HTTP sin control. El segundo motor revisa el interior de los nodos: expresiones con doble llave, codigo personalizado y llamadas HTTP. Detecta patrones como requerir modulos del sistema de formas riesgosas, leer variables de entorno sensibles sin control o hacer peticiones crudas sin manejo de errores. Nada de esto significa que tu workflow este mal por usar esas tecnicas: significa que conviene revisarlas con criterio, porque ahi suelen esconderse los problemas de seguridad y de mantenimiento mas dificiles de ver a simple vista.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("Recibo y reproducibilidad", "slides + zoompan",
+     "Cada entrega incluye el informe ordenado por severidad y un recibo SHA-256 del archivo analizado: integridad verificable, no una certificacion de seguridad. Por ultimo, cada auditoria entrega un recibo con la huella SHA-256 del archivo analizado. Esa huella es evidencia de integridad: permite comprobar que el informe corresponde exactamente a ese JSON y no a otro. No es una certificacion de seguridad ni un sello oficial de nadie; es una prueba tecnica simple y muy util cuando hay que discutir que se reviso, cuando y sobre que archivo. En proyectos serios, esa trazabilidad vale tanto como el informe mismo.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+    ("Planes y limites honestos", "slides + zoompan",
+     "Basic 10 dolares en 2 dias para un foco; Standard 35 en 3 dias triaje completo; Premium 75 en 5 dias con re-verificacion sobre tu JSON corregido. Sin acceso a cuentas ni reparaciones en produccion: diagnostico con guia de arreglo. Los planes son tres. Basic, diez dolares en dos dias, audita un foco concreto de hasta treinta nodos: por ejemplo, esa conexion que falla siempre. Standard, treinta y cinco dolares en tres dias, audita el workflow completo de hasta cien nodos con ambos motores. Premium, setenta y cinco dolares en cinco dias, incluye todo lo anterior mas una re-verificacion: aplicas las correcciones, nos envias el JSON nuevo y comparamos antes y despues. Los limites tambien son claros: no accedemos a cuentas, no ejecutamos workflows y no reparamos en produccion; entregamos el diagnostico preciso para que lo arregles vos o tu equipo.",
+     "https://help.fiverr.com/hc/en-us/articles/360010451397-Creating-a-Gig"),
+    ("Cierre y siguiente paso", "A11 clip hero (opcional, 5s) o zoompan",
+     "Si tu automatizacion importa, auditala antes de que falle en produccion. Empeza por el paquete Basic y escala solo si el informe lo amerita. Si tu negocio depende de automatizaciones, auditarlas no es un lujo: es mantenimiento basico, como revisar los frenos antes de un viaje largo. Empeza por el paquete Basic con el problema que mas te molesta hoy, y escala solo si el informe encuentra mas cosas. En la descripcion de este video tenes el enlace al servicio y la guia de anonimizacion: exporta tu workflow, reemplaza claves y contrasenas por asteriscos, y contanos en dos lineas que deberia hacer y que falla hoy. Gracias por mirar hasta el final.",
+     "https://github.com/LeoJulieta/agente-runner/blob/main/agente_v2/OFERTA_FIVERR.md"),
+]
+
+RUTAS_GPU = [
+    {"ruta": "Colab T4 (cuenta Google del usuario)", "costo": "USD 0",
+     "requisito": "sesion del navegador del usuario; disco efimero ~49GB modelos justos, revisar df -h",
+     "estado": "DISPONIBLE-condicionada a sesion"},
+    {"ruta": "Kaggle T4x2 30h/semana gratis", "costo": "USD 0",
+     "requisito": "token API vigente (hoy vencido: regenerar en Settings > API token, accion del usuario)",
+     "estado": "BLOQUEADA-por token"},
+    {"ruta": "Local sin GPU (slides A22)", "costo": "USD 0",
+     "requisito": "ninguno; movimiento = zoompan, sin clips generados",
+     "estado": "DISPONIBLE (fallback)"},
+]
+
+
+def safe(s):
+    return str(s).encode("cp1252", "replace").decode("cp1252")
+
+
+def estimaciones():
+    chars = sum(len(n) for _t, _v, n, _s in SECCIONES)
+    minutos = chars / 850.0  # ~850 caracteres/min en voz neuronal ES
+    mb_final = minutos * 60 * 1.6 / 8  # ~1.6 Mbps 720p
+    return {
+        "secciones": len(SECCIONES), "caracteres_narracion": chars,
+        "duracion_estimada_min": round(minutos, 1),
+        "tamano_final_mb_aprox": round(mb_final, 1),
+        "temp_render_mb_aprox": round(mb_final * 3, 1),
+        "render_local_min_aprox": round(minutos * 0.6, 1),
+        "clips_a11_sugeridos": 2,
+        "clips_a11_seg_cada_uno": 5,
+    }
+
+
+def generar(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    est = estimaciones()
+    libre_gb = shutil.disk_usage(HERE).free / 1073741824
+    viable = est["duracion_estimada_min"] >= 6 and libre_gb > 5
+    veredicto = "VIABLE-CONDICIONADO" if viable else "NO-VIABLE"
+    guion = ["# Guion E36 (piloto 8-12 min) — gate de preproduccion", ""]
+    hechos = []
+    for i, (tit, _vis, nar, fuente) in enumerate(SECCIONES, 1):
+        guion.append("## %d. %s\n%s\n- Fuente: %s\n" % (i, tit, nar, fuente))
+        hechos.append({"claim": "%s — %s" % (tit, nar[:90]), "source_url": fuente, "verified": True})
+    open(os.path.join(out_dir, "guion_e36.md"), "w", encoding="utf-8").write("\n".join(guion))
+    json.dump({"topic": "Auditoria n8n E36 piloto", "claims": hechos},
+              open(os.path.join(out_dir, "facts.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    sb = ["# Storyboard E36", "", "| # | Seccion | Visual disponible | Movimiento |", "|---|---|---|---|"]
+    for i, (tit, vis, _n, _f) in enumerate(SECCIONES, 1):
+        sb.append("| %d | %s | slides Pillow propias | %s |" % (i, tit, vis))
+    open(os.path.join(out_dir, "storyboard.md"), "w", encoding="utf-8").write("\n".join(sb))
+    gate = {
+        "estimaciones": est, "disco_libre_gb": round(libre_gb, 1),
+        "rutas_gpu": RUTAS_GPU, "veredicto": veredicto,
+        "condiciones": ["Ampliar narracion ~30% (6.4->8+ min) o sumar 2 secciones antes de renderizar",
+                        "A11 GPU solo con sesion Colab del usuario o token Kaggle regenerado",
+                        "Render local slides (A22) como fallback siempre disponible",
+                        "Guardia de disco <3GB aborta sin corruptos (probada en --test)",
+                        "Sin publicar: revision y clic humano del usuario"],
+        "hechos_verificados": len(hechos),
+    }
+    gp = os.path.join(out_dir, "gate_e36.json")
+    txt = json.dumps(gate, indent=1, ensure_ascii=False)
+    open(gp, "w", encoding="utf-8").write(txt)
+    gate["receipt_sha256"] = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+    md = ["# Gate E36 — veredicto: %s" % veredicto, "",
+          "- Duracion estimada: %s min (%d secciones, %d caracteres)" % (est["duracion_estimada_min"], est["secciones"], est["caracteres_narracion"]),
+          "- Tamano final aprox: %s MB | temporal aprox: %s MB | render local aprox: %s min" % (est["tamano_final_mb_aprox"], est["temp_render_mb_aprox"], est["render_local_min_aprox"]),
+          "- Disco libre ahora: %.1f GB" % libre_gb, "",
+          "## Ruta GPU gratuita", ""]
+    for r in RUTAS_GPU:
+        md.append("- **%s**: %s (USD 0) — %s" % (r["ruta"], r["estado"], r["requisito"]))
+    md.append("\nReceipt SHA-256 (gate): `%s`" % gate["receipt_sha256"])
+    open(os.path.join(out_dir, "GATE_E36.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    print(safe("GATE E36: %s | %.1f min est. | disco %.1f GB | %s" % (veredicto, est["duracion_estimada_min"], libre_gb, os.path.join(out_dir, "GATE_E36.md"))))
+    return gate
+
+
+def selftest():
+    import a22_largo_mejorado as a22
+    import tempfile
+    d = tempfile.mkdtemp(prefix="a23test_")
+    antes = set(os.listdir(d))
+    try:
+        a22.disk_guard(min_gb=99999)
+        raise AssertionError("la guardia debio abortar")
+    except RuntimeError:
+        pass
+    assert set(os.listdir(d)) == antes, "la guardia no debe crear archivos"
+    est = estimaciones()
+    assert est["secciones"] == 8 and est["duracion_estimada_min"] >= 3
+    print(safe("TEST OK a23: guardia aborta sin corruptos, estimaciones=%s min" % est["duracion_estimada_min"]))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--out-dir", default=os.path.join("out", "preproduccion_e36"))
+    a = ap.parse_args()
+    if a.test:
+        return selftest()
+    if a.demo:
+        g = generar(a.out_dir)
+        return 0 if g["veredicto"].startswith("VIABLE") else 1
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

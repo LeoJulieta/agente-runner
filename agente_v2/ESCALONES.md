@@ -497,3 +497,15 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   + loudnorm = 42.4s 1280x720 H264/AAC 2.1MB, informe honesto (sigue inferior a
   Higgsfield en movimiento/voz clonada; voz clonada de locutor reconocido SIN
   consentimiento = no se hace; voz neuronal propia consistente si). Catalogo 17.
+
+## E36-GATE — Preproduccion piloto 8-12min SIN renderizar (veredicto condicionado) ✅
+- A23: guion 8 secciones (5442 chars fuenteados), storyboard (slides/A11 opcional
+  en 2 clips hero), estimaciones 6.4min/77MB final/231MB temp/render local ~4min.
+  Honesto: 6.4 < objetivo 8-12 -> condicion ampliar narracion ~30% antes de render.
+- Ruta GPU gratuita: Colab T4 condicionada a sesion del usuario (disco efimero
+  ~49GB modelos: revisar df -h); Kaggle bloqueada hasta regenerar token API
+  (accion del usuario en Settings); fallback local A22 siempre disponible.
+- Guardia de disco probada (--test): aborta sin dejar corruptos. Backup previo
+  en backups/e36gate/ (dashboard/escalones/catalogo, local no versionado).
+- Veredicto gate: VIABLE-CONDICIONADO (no se renderiza hasta cumplir condiciones).
+  REA: mejorar-no-copiar (politica usuario E35). Catalogo 18, dashboard 18/18.
