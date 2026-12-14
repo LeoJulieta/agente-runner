@@ -536,3 +536,21 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   (evolution_log), no auditable desde el repo local solo.
 - Fixes del render: A23 escribe guion.md/post.md/checklist.md canonicos (A14 PASS);
   A24 test con 2 secciones. Catalogo 19, dashboard 19/19 con KPI disco.
+
+## E37 — A11 en Colab T4: chain completa hasta OOM del DiT (limitacion probada) ⚠
+- Sesion Colab GPU T4 real (usuario autorizo): notebook ejecutado; 5 modelos
+  fl2va descargados OK (~49GB); fixes en vivo: requirements de ComfyUI
+  (faltaba comfy_aimdo), venv Backlot recreado via pip --target (ensurepip
+  ausente), LoRA camera_motion descargada, anidamiento vae/vae corregido,
+  tunel robusto por regex (429 de Cloudflare en reintentos).
+- Backlot studio UP (STATUS_AUTH 200, proxy 8199 + ComfyUI 8188 OK).
+- Jobs E37 (push-in/orbit-left, mismo sujeto+seed): enviados y aceptados (202),
+  pero la generacion muere a ~450-465s al cargar el DiT MiniMax H3:
+  dmesg = OOM-kill cgroup (anon-rss 10.2GB, limite RAM ~13GB del contenedor
+  gratuito) pese a --lowvram + swap 20GB. El "16G" del modelo es VRAM: el
+  text encoder solo ya ocupa ~15GB entre RAM/VRAM y el cast a float32 revienta.
+- Generador A11 parcheado para proximas corridas: install ComfyUI reqs,
+  LoRA camera_motion en set minimo, MOVED_UP anti-anidamiento, tunel regex.
+  Siguiente ruta si se retoma: DiT Q4 GGUF 11.6GB (DIT_Q4 en build_h3_workflow)
+  o runtime con mas RAM. NO se afirma video superior a Higgsfield: el piloto
+  A22 local (9.4min) sigue siendo el entregable; A11 queda probado hasta OOM.

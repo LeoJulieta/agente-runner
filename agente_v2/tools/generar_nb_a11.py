@@ -46,6 +46,7 @@ C2 = """# --- 1. Clonar ComfyUI + Backlot e instalar dependencias ---
 sh("git clone https://github.com/comfyanonymous/ComfyUI /content/ComfyUI || git clone https://github.com/comfyanonymous/ComfyUI ComfyUI")
 sh("git clone https://github.com/Arfolomew/backlot /content/backlot || git clone https://github.com/Arfolomew/backlot backlot")
 r = sh("pip install -q -r /content/backlot/requirements.txt || pip install -q -r backlot/requirements.txt")
+sh("pip install -q -r /content/ComfyUI/requirements.txt || pip install -q -r ComfyUI/requirements.txt")  # E37: sin esto falta comfy_aimdo y ComfyUI muere al arrancar
 print("backlot deps rc:", r.returncode)
 r = sh("pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121 || true")
 print("torch rc:", r.returncode)
@@ -68,6 +69,7 @@ MODELS = [
     ("Comfy-Org/MiniMax-H3", "vae/minimax_h3_video_vae_fp16.safetensors", "vae", 5.2),
     ("Comfy-Org/MiniMax-H3", "vae/minimax_h3_audio_vae_fp32.safetensors", "vae", 0.6),
     ("Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI", "minimax_h3_turbo_4step_ckpt600_ema_V4.safetensors", "loras", 0.6),
+    ("Jojocodex/minimax-h3-Camera-Motion-lora", "camera_motion_h3_lora_v1_3000_pruned.safetensors", "loras", 0.16),
 ]
 for repo, fn, folder, gb in MODELS:
     dest = os.path.join(COMFY, "models", folder)
@@ -78,6 +80,16 @@ for repo, fn, folder, gb in MODELS:
     except Exception as e:
         print("FALLO descarga (sigue):", fn, "->", repr(e)[:200])
 print("Modelos minimos H3 fl2va listos (revisar OK/FALLO arriba antes de seguir).")
+# E37 fix: hf_hub_download con local_dir anida subcarpetas (vae/vae/...): subir al nivel correcto
+import shutil as _sh
+for _folder in ["diffusion_models", "text_encoders", "vae", "loras"]:
+    _sub = os.path.join(COMFY, "models", _folder, _folder)
+    if os.path.isdir(_sub):
+        for _fn in os.listdir(_sub):
+            _src = os.path.join(_sub, _fn)
+            if os.path.isfile(_src):
+                _sh.move(_src, os.path.join(COMFY, "models", _folder, _fn))
+                print("MOVED_UP", _folder, _fn)
 """
 
 C4 = """# --- 3. Levantar ComfyUI (flags del README para caber en 16GB) ---
@@ -109,13 +121,18 @@ print("Studio local: http://127.0.0.1:8801")
 
 C6 = """# --- 5. Tunnel + marcador de endpoint (patron del proyecto) ---
 import subprocess as sp
+import re
 tproc = sp.Popen(["cloudflared", "tunnel", "--url", "http://127.0.0.1:8801"],
                  stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
 url = ""
 for _ in range(60):
     line = tproc.stdout.readline()
-    if "trycloudflare.com" in line:
-        url = line.split("https://")[1].split()[0].strip()
+    if not line:
+        break
+    print(line.rstrip())
+    m = re.search(r"https://[a-z0-9-]+\\.trycloudflare\\.com", line)
+    if m:
+        url = m.group(0)
         break
 if url:
     print("BACKLOT_ENDPOINT=https://" + url)

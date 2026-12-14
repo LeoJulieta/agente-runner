@@ -147,7 +147,7 @@
   "name": "generar_nb_a11",
   "path": "agente_v2/tools/generar_nb_a11.py",
   "purpose": "(sembrado desde archivo existente)",
-  "sha256": "47b76257f23d2e20ed485d8f5550f49e4794a1091050256541c0fb3df920476a",
+  "sha256": "089a97134db5e28100291b08680d2b20c639e058b1c7f3d8c4828bfe89e7256e",
   "smoke_ok": null,
   "created": "2026-12-13"
  }
