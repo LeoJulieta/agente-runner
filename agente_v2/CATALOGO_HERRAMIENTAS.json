@@ -131,7 +131,7 @@
   "name": "a23_preproduccion_largo",
   "path": "agente_v2/tools/a23_preproduccion_largo.py",
   "purpose": "Paquete E36-GATE preproduccion de largo 8-12min: guion por secciones con fuentes, storyboard, estimaciones (duracion/tamano/disco/render), ruta GPU gratuita y prueba de guardia de disco sin corruptos",
-  "sha256": "cfb48a0a85584b1766b79830a5081f0537e235096475182f9de706fa1578ce62",
+  "sha256": "4b782911ac99a72579c965b0a082cc30437ff77c1aab0a2ec601b8e8579e1734",
   "smoke_ok": true,
   "created": "2026-12-14"
  },

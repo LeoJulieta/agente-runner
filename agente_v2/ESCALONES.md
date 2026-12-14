@@ -509,3 +509,8 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   en backups/e36gate/ (dashboard/escalones/catalogo, local no versionado).
 - Veredicto gate: VIABLE-CONDICIONADO (no se renderiza hasta cumplir condiciones).
   REA: mejorar-no-copiar (politica usuario E35). Catalogo 18, dashboard 18/18.
+- Ampliacion cumplida (orden ChatGPT): narraciones +~65% de contenido real ->
+  10.7 min estimados (rango 8-12), criterios_calidad.md definidos ANTES del
+  render (720p, sync, sin cortes, facts PASS, disco, USD0, sin publicar).
+  ChatGPT: PREPARACION APROBADA / RENDER PENDIENTE de autorizacion expresa y
+  confirmacion de sesion GPU gratuita (Colab del usuario; Kaggle token a regenerar).
