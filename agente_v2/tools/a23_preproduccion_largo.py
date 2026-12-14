@@ -93,6 +93,14 @@ def generar(out_dir):
         guion.append("## %d. %s\n%s\n- Fuente: %s\n" % (i, tit, nar, fuente))
         hechos.append({"claim": "%s — %s" % (tit, nar[:90]), "source_url": fuente, "verified": True})
     open(os.path.join(out_dir, "guion_e36.md"), "w", encoding="utf-8").write("\n".join(guion))
+    # Nombres canonicos del paquete A14 (compatibilidad con a14 --verify)
+    open(os.path.join(out_dir, "guion.md"), "w", encoding="utf-8").write("\n".join(guion))
+    open(os.path.join(out_dir, "post.md"), "w", encoding="utf-8").write(
+        "# Post (borrador - publicar manualmente)\n\nTitulo: Auditoria de workflows n8n: lo que tu workflow esconde\n\n"
+        "Descripcion: ver guion_e36.md\nTags: n8n, automation, auditoria\n")
+    open(os.path.join(out_dir, "checklist.md"), "w", encoding="utf-8").write(
+        "# Checklist E36\n- [ ] facts.json PASS (a14 --verify)\n- [ ] Ver video completo (sync/cortes)\n"
+        "- [ ] Subida PRIVADA + publicacion humana\n")
     json.dump({"topic": "Auditoria n8n E36 piloto", "claims": hechos},
               open(os.path.join(out_dir, "facts.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     sb = ["# Storyboard E36", "", "| # | Seccion | Visual disponible | Movimiento |", "|---|---|---|---|"]

@@ -514,3 +514,25 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   render (720p, sync, sin cortes, facts PASS, disco, USD0, sin publicar).
   ChatGPT: PREPARACION APROBADA / RENDER PENDIENTE de autorizacion expresa y
   confirmacion de sesion GPU gratuita (Colab del usuario; Kaggle token a regenerar).
+
+## E36 — Piloto largo RENDERIZADO (9.4min, fallback local A22) + auditoria aprendizaje ✅
+- Autorizacion del usuario ("renderiza") recibida. A24 renderizo el piloto con
+  el guion A23 ampliado (10.7min est.): piloto_e36.mp4 562.7s (9.4min) 1280x720
+  H264/AAC 13.3MB, facts A14 PASS 8/8, criterios: rango duracion OK, disco OK.
+  Pendiente humano: ver completo (sync/cortes) antes de publicar. NO subido.
+- Honestidad vs Higgsfield (Soul ID personaje consistente, Cinema Studio camara
+  generativa, LipSync Studio): nuestro piloto es montaje zoompan(mejorado A22),
+  inferior en movimiento/actuacion/lip-sync; superior en evidencia/costo/ES.
+  GPU A11 (clips hero/personaje) sigue pendiente de sesion Colab del usuario o
+  token Kaggle regenerado; sin eso no hay paridad cinematografica que afirmar.
+- Aprendizaje del agente YouTube (auditoria de codigo+corridas): loop REAL —
+  seleccionar_mejor_topic consume fuentes de trafico/insights por video
+  (comparar_fuentes/extender_h1 escriben traffic_shorts_feed_pct); evolution_
+  engine OBSERVA parametros vs retencion (yt_trends_history muestra_confiable),
+  PROPONE paso a paso via approval_manager (aprobacion humana de Leo), APLICA
+  reemplazo exacto deterministico; salud del motor se auto-detecta (propone fix
+  si el hook falla 3x/7d). Runs youtube_shorts #819-830 exitosas seguidas
+  (6-13 dic). Limite: conteo de cambios aplicados vive en Supabase
+  (evolution_log), no auditable desde el repo local solo.
+- Fixes del render: A23 escribe guion.md/post.md/checklist.md canonicos (A14 PASS);
+  A24 test con 2 secciones. Catalogo 19, dashboard 19/19 con KPI disco.

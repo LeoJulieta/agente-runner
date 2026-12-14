@@ -131,7 +131,15 @@
   "name": "a23_preproduccion_largo",
   "path": "agente_v2/tools/a23_preproduccion_largo.py",
   "purpose": "Paquete E36-GATE preproduccion de largo 8-12min: guion por secciones con fuentes, storyboard, estimaciones (duracion/tamano/disco/render), ruta GPU gratuita y prueba de guardia de disco sin corruptos",
-  "sha256": "4b782911ac99a72579c965b0a082cc30437ff77c1aab0a2ec601b8e8579e1734",
+  "sha256": "6bbae55cb4a3638a7db132d853c4116c7b68368f18ffba090d4e882ee9c7d319",
+  "smoke_ok": true,
+  "created": "2026-12-14"
+ },
+ {
+  "name": "a24_render_piloto",
+  "path": "agente_v2/tools/a24_render_piloto.py",
+  "purpose": "Renderiza el piloto E36 completo reusando A23+A22: guion 10.7min fuenteado, TTS por seccion, zoompan/fundidos/musica/loudnorm, verificacion ffprobe+A14 e informe contra criterios",
+  "sha256": "f478ccf5d5d64c765b361c2d988b0cc8bb15d01415182e38d2a0666c417b8a0f",
   "smoke_ok": true,
   "created": "2026-12-14"
  },
