@@ -608,3 +608,42 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   agotada (30 h, reset sabado 00:00 UTC). Reintento Kaggle al reset.
 - Sin pago, sin cuota nueva, sin datos inventados. Entregable vigente
   sigue siendo out/piloto_e36/piloto_e36.mp4 (9.4 min, local A22).
+
+## E40 -" Contrato estadistico evolutivo (aprobado por ChatGPT) + autorizacion A26
+- Contexto: E38 mostro 3224 observaciones con 0 propuestas (umbral 15 nunca se
+  alcanzaba con ventana 7d). Debate de umbrales cerrado con ChatGPT.
+- Contrato definitivo APROBADO (ChatGPT, veredicto "E40 aprobado para
+  implementacion", sin necesidad de nueva autorizacion para A26 sandbox):
+  * Estados: INSUFICIENTE (<8, no aprender) | EXPLORATORIA (8-14, senal
+    preliminar, NO declarar validado) | EVALUABLE (>=15) | REPRODUCIDA
+    (supera validaciones independientes) | RECHAZADA | INVALID (datos o
+    metodo no permiten concluir). APLICADO = solo registro de autorizacion
+    humana separado; A26 NO tiene capacidad de aplicacion.
+  * Umbrales 8/15 por candidato y grupo de observaciones, no sobre el total
+    de 3224 filas.
+  * Ventana 30 dias; separacion temporal 70/30 cronologico (21d descubrimiento
+    / 9d validacion). NO dos mitades de 15d. Reproduccion = 2o ciclo de 30d
+    independiente sin solapamiento. Tendencia reciente (7d) informada aparte,
+    nunca como 2a validacion si ya esta en el periodo analizado.
+  * Baseline congelado INVIOLABLE con SHA-256 y version, ANTES del experimento.
+  * Correlacion no es criterio unico: registrar tamano del efecto,
+    incertidumbre y comparacion contra baseline.
+  * Ceros: <=50% ordinaria | >50% ALERTA | >=80% ALERTA CRITICA. En alerta:
+    no proponer por correlacion agregada sola, registrar proporciones,
+    separar incidencia (cero/no-cero) de magnitud, permitir analisis de dos
+    partes, INVALID solo si no hay evidencia suficiente. INVALID no borra
+    observaciones.
+  * Criterios de aceptacion: a) sinteticos con efecto -> exploratoria >=8 y
+    evaluable >=15; b) 0 propuestas falsas en 100 simulaciones nulas; c)
+    reproduccion en 2 ventanas independientes; d) 100% de aplicaciones con
+    aprobacion humana previa; e) prueba adversarial (duplicados, fechas
+    desordenadas, faltantes, grupos pequenos, ceros dominantes) sin mejora
+    falsa; f) auditoria de aprobacion (sin autorizacion y autorizacion
+    invalida -> bloqueados; valida -> permite).
+  * ALCANCE: modulo NUEVO A26 en sandbox, dry-run sobre datos historicos
+    reales (solo lectura). PROHIBIDO: modificar evolution_engine.py, aplicar
+    parametros al motor productivo, alterar observaciones, publicar
+    candidatos automaticamente, servicios pagos.
+- E39 corregido segun precision de ChatGPT: H3 es INVABLE en la configuracion
+  gratuita de Colab efectivamente medida (12.7 GB RAM / 0 swap / T4 15.36 GB),
+  sin imposibilidad universal (commit ee065ff).
