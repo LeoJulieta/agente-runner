@@ -793,3 +793,13 @@ El usuario aprobo la OPCION A: construir un editor propio interactivo gratis
   clips hero -> comparar vs render Remotion original local. Accion supervisada
   (requiere sesion; el monitor de Colab NO ejecuta solo, por diseno E44).
 - Costo USD 0 (cuota gratuita de Kaggle).
+## E45b - Render del motor original VERIFICADO (2026-12-15)
+
+- `npx remotion render src/index.ts Main out/editor_test/render_nuevo.mp4`
+  completo exit 0. ffprobe: 1920x1080 @30fps, 45.0s, 1.94 MB.
+  (Comparar: piloto_e36 = 1280x720 slideshow 562.7s — la queja del usuario
+  era correcta; el motor WebGL original es el bueno.)
+- Copiado como trabajo completado en el editor (out/editor_jobs/
+  20261215_renderorig/): la UI lo muestra con <video> (verificado via
+  GET /api/jobs). El editor quedo corriendo en 127.0.0.1:8765.
+- Costo USD 0.
