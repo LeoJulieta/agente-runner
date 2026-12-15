@@ -584,3 +584,25 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   paquetes en el venv via pip --target + symlinks python/proxy (fix venv sin
   pip de Colab). Notebook regenerado 6/6. Ruta Q4: descargar GGUF a unet,
   DIT=DIT_Q4 en build_h3_workflow, reiniciar ComfyUI --lowvram + studio.
+
+## E39 -" E37c corrida Q4 en Colab: OOM definitivo, H3 descartado en tier gratis
+- Corrida 27 (celda 6, fix del PID del studio verificado: KILL_STUDIO [2759] ->
+  REPROBE 200 -> SUBMIT push-in 202). Job push-in murio a los ~400s:
+  "Could not reach ComfyUI" (500) y orbit-left 503. Cero clips.
+- Causa raiz (dmesg + log ComfyUI + free -h, medido en vivo):
+  CONSTRAINT_MEMCG oom-kill de python3 (ComfyUI) con anon-rss 10.5 GB;
+  TE Qwen3-VL-32B Q4_K_M cargo 15385 MB ("loaded completely") y el DiT Q4
+  (11.6 GB) no cupo en el cgroup. Colab gratis = 12.7 GB RAM y Swap 0B
+  (confirmado con free -h: 12Gi / 0B swap + fuentes externas 2026).
+- Sin salida por cuantizacion: el repo oficial Abiray/MiniMax-H3-GGUF solo
+  tiene 3 quants de TE -" Q4_K_M 14.58 GB, int4_convrot 14.95 GB,
+  nvfp4_awq 27.14 GB. NINGUNO cabe en 12 GB RAM; en VRAM (15.36 GB) el TE
+  solo llena la tarjeta y no deja espacio al DiT.
+- VEREDICTO: MiniMax H3 (cualquier quant) es IMPOSIBLE en Colab gratis
+  (12.7 GB RAM / 0 swap / T4 15.36 GB). No es bug nuestro: es hardware.
+  INT8 (28.4 GB) y Q4 (14.6+11.6 GB) ambos OOM documentados.
+- Unica ruta gratis que SI cabe: Kaggle (29-30 GB RAM + 2xT4) -" kernel
+  leosedassi/backlot-e37-clips ya preparado en temp, pero cuota semanal
+  agotada (30 h, reset sabado 00:00 UTC). Reintento Kaggle al reset.
+- Sin pago, sin cuota nueva, sin datos inventados. Entregable vigente
+  sigue siendo out/piloto_e36/piloto_e36.mp4 (9.4 min, local A22).
