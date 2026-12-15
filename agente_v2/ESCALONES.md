@@ -647,3 +647,39 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
 - E39 corregido segun precision de ChatGPT: H3 es INVABLE en la configuracion
   gratuita de Colab efectivamente medida (12.7 GB RAM / 0 swap / T4 15.36 GB),
   sin imposibilidad universal (commit ee065ff).
+
+## E40 implementada -" A26 evolution_sandbox creada y verificada (ChatGPT autorizo sin nueva gestion)
+- Herramienta: agente_v2/tools/a26_evolution_sandbox.py (solo stdlib, sandbox,
+  SIN capacidad de aplicacion sobre evolution_engine.py productivo).
+- Contrato E40 implementado completo: estados INSUFICIENTE/EXPLORATORIA/
+  EVALUABLE/REPRODUCIDA/RECHAZADA/INVALID por candidato y grupo; umbrales
+  8/15; ventana 30d con corte 70/30 cronologico (21d descubrimiento / 9d
+  validacion); reproduccion = 2 ciclos de 30d independientes; tendencia 7d
+  informada aparte; baseline congelado con SHA-256+version (inviolable sin
+  --cambiar-baseline); correlacion no es criterio unico (tamano del efecto e
+  incertidumbre registrados); ceros >50% ALERTA y >=80% ALERTA CRITICA con
+  analisis de dos partes; APLICADO solo con autorizacion humana firmada
+  (clave A26_CLAVE_APROBACION / --clave-aprobacion), intentos fallidos
+  auditados en receipt.
+- VERIFICACION INDEPENDIENTE del coordinador (no solo el subagente):
+  * py_compile exit 0.
+  * --test exit 0, 12/12 PASS (criterios a-f):
+    a) 8/14 -> EXPLORATORIA, 15 -> EVALUABLE, 7 -> INSUFICIENTE;
+    b) 0 propuestas falsas en 100 simulaciones nulas;
+    c) 30d -> EVALUABLE, 60d -> REPRODUCIDA (solo 2 ciclos);
+    d) sin auth -> BLOQUEADO, firma invalida -> BLOQUEADO, valida ->
+       PERMITIDO_REGISTRO (escribe SOLO out-dir/autorizaciones.json);
+    e) adversarial (duplicados 40 eliminados, fechas desordenadas,
+       faltantes 20% -> INVALID, grupo<8 -> INSUFICIENTE, ceros 85%/67%
+       -> INVALID) sin ninguna propuesta falsa;
+    f) auditoria de los 3 casos d) disponible.
+  * Catalogo: 21 entradas, sha256 e74a87d8... coincide con el archivo real.
+  * MANIFIESTO_OK: 8/8 archivos verificados.
+  * --datos JSON corrupto -> exit 2 sin escribir salidas (probado por
+    subagente).
+- Salidas: out/a26_evolution_sandbox/ (informes test/demo/datos json+md,
+  receipt_a26.json, MANIFIESTO_SHA256.txt, INFORME_A26.md).
+- Limitaciones declaradas: motor productivo intacto; datos historicos reales
+  (3224 filas Supabase) solo via --datos con exportacion posterior (no hay
+  credenciales Supabase locales); sin red; sin servicios pagos.
+- Costo USD 0. Proximo paso propuesto a ChatGPT: validacion de cierre E41.
