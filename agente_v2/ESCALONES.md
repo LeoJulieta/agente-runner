@@ -554,6 +554,31 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   Siguiente ruta si se retoma: DiT Q4 GGUF 11.6GB (DIT_Q4 en build_h3_workflow)
   o runtime con mas RAM. NO se afirma video superior a Higgsfield: el piloto
   A22 local (9.4min) sigue siendo el entregable; A11 queda probado hasta OOM.
+- E37b: generador reforzado (C4 polling+log archivo, C5 pip --target+symlinks,
+  C3 camera LoRA+MOVED_UP, C6 tunel regex) pusheado e446a3a + notebook regen.
+  Re-corrida Q4 en Colab: sesion nueva con fixes, runtime pide "Acceder" de
+  Google (autorizacion del usuario, no clickeada por el agente).
+
+## E38 — Aprendizaje cuantificado (Supabase) + A25 minero verificado ✅
+- Supabase evolution_log (consulta directa): article_published success 762
+  (2026-06-20 a 2026-12-14), propose_code_change error 188, propose_new_rss_
+  sources pending_approval 166, propose_fix_evolution_engine error 138 (5-12ago),
+  cycle_error failed 68. evolution_param_observations: 3224 filas —
+  solo_registro 2095, muestra_insuficiente 1129, con_propuesta 0: el motor
+  OBSERVA mucho pero nunca llego a proponer cambios de parametros (umbral).
+  yt_trends_history: 1013 filas, solo 144 confiables y 16 con explicacion.
+  Veredicto: aprende mirando; aun no aprende aplicando (sin propuestas aplicadas
+  desde observaciones). Distinguir observado/propuesto/aplicado siempre.
+- A25 minero Fiverr (agente real, verificado por coordinador): ranking con
+  fuentes oficiales Fiverr 2026 — Claude Code/agentes 75, n8n auditoria 67
+  (nuestro gig ACTIVO), AI UGC 55, faceless YouTube 52. Datos no verificables
+  (Make +1083%) descartados, sin inventar. Dolor cubierto: convertir busqueda
+  de mercado en oportunidades rankeadas reutilizables sin duplicar A13/A09.
+- Kaggle IA (historico registrado): kernel fractal-film-llm-server (Ollama
+  qwen3:32b en T4x2 via tunel+proxy auth) operativo en dic-2026 con fallbacks;
+  film inicial Remotion 45s 1080p30 (out/kaggle/film.mp4, 1-nov) renderizado
+  via nube gratuita — visualmente superior a slides A21/A22, inferior solo en
+  duracion/proposito. TeleDisco/Telegram evaluado y NO instalado (privacidad/ToS).
 - E37b (autorizado "dale"): generador reforzado para re-corrida limpia —
   C4 espera a ComfyUI con polling y log a archivo (sin PIPE), C5 pre-instala
   paquetes en el venv via pip --target + symlinks python/proxy (fix venv sin
