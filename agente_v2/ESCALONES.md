@@ -1,4 +1,4 @@
-# Agente Superior v2 — Registro de escalones atómicos
+﻿# Agente Superior v2 — Registro de escalones atómicos
 
 Cada escalón se verifica antes de pasar al siguiente (metodología Enjambre M-02 → M-19).
 Costo total: **USD 0**. Sin push sin aprobación; sin publicación en redes.
@@ -598,8 +598,10 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   tiene 3 quants de TE -" Q4_K_M 14.58 GB, int4_convrot 14.95 GB,
   nvfp4_awq 27.14 GB. NINGUNO cabe en 12 GB RAM; en VRAM (15.36 GB) el TE
   solo llena la tarjeta y no deja espacio al DiT.
-- VEREDICTO: MiniMax H3 (cualquier quant) es IMPOSIBLE en Colab gratis
-  (12.7 GB RAM / 0 swap / T4 15.36 GB). No es bug nuestro: es hardware.
+- VEREDICTO (aprobado por ChatGPT con precision de alcance): MiniMax H3 es
+  INVABLE en la configuracion gratuita de Colab efectivamente medida
+  (12.7 GB RAM / 0 swap / T4 15.36 GB, medidos en esta sesion). No es bug
+  nuestro: es hardware de esa configuracion; recursos futuros pueden variar.
   INT8 (28.4 GB) y Q4 (14.6+11.6 GB) ambos OOM documentados.
 - Unica ruta gratis que SI cabe: Kaggle (29-30 GB RAM + 2xT4) -" kernel
   leosedassi/backlot-e37-clips ya preparado en temp, pero cuota semanal
