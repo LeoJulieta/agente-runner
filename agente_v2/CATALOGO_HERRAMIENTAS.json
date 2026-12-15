@@ -166,5 +166,13 @@
   "sha256": "e74a87d81e2739251b772a99ecc0a4d2958b8198ec57bf64002381ba3a7595ab",
   "smoke_ok": true,
   "created": "2026-12-15"
+ },
+ {
+  "name": "a28_editor_interactivo",
+  "path": "agente_v2/tools/a28_editor_interactivo.py",
+  "purpose": "Editor interactivo local (opcion A): web 127.0.0.1:8765, presets Remotion original 1080p/preview + hook A10, cola de renders (E45)",
+  "sha256": "5b3b0226d493b52fc3a7745c971d1c398ff6e05b7397931f305b853df0030a3c",
+  "smoke_ok": true,
+  "created": "2026-12-15"
  }
 ]

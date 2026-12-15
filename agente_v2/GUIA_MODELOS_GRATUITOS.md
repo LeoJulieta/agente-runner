@@ -87,6 +87,7 @@ propio `settings.baseURL` (función `settings` a nivel de modelo, verificada).
 Para ver TODOS los disponibles: `/models` muestra solo los proveedores permitidos; los de pago no aparecen.
 
 **Mejores para delegar en subagentes (baratos y con contexto suficiente):**
+0. `opencode/deepseek-v4.1-flash-free` (AA 32.4, ✅ e2e 2026-12-15 — default recomendado) y `opencode/muse-ember-1.1-free` (AA 40.8, ✅ e2e 2026-12-15) — nativos, sin key
 1. `blockrun/nvidia/nemotron-3-ultra-550b` (550B, 1M ctx, sin key, ✅ e2e)
 2. `kilo/nemotron-ultra` (550B vía Kilo, 1.7s, sin key, ✅ e2e)
 3. `ovhcloud/qwen35-397b` (397B, aguantó 86.7k tokens, sin key)

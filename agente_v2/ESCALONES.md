@@ -761,3 +761,35 @@ celda a mano) y que las capturas se vean en un apartado del dashboard.
 - Nota honesta: el monitor OBSERVA; re-correr E37b (Conectar GPU + Ejecutar
   todo con parche DIT Q4) sigue siendo accion supervisada para no quemar la
   sesion reproduciendo el OOM conocido de E37.
+## E45 - Editor interactivo local (opcion A del usuario) + render del motor original
+
+El usuario aprobo la OPCION A: construir un editor propio interactivo gratis
+(estilo plataforma paga, superior en costo) + ver el sabado la opcion B.
+
+- **a28_editor_interactivo.py CREADO Y VERIFICADO** (catalogo 22/22 OK):
+  servidor stdlib en 127.0.0.1:8765, UI de un archivo (nombre/preset/texto),
+  cola secuencial, estados por polling, <video> con Range al terminar.
+  Presets: main720prev (Remotion 720p 15s), main1080 (Remotion 1080p 45s
+  motor ORIGINAL), hook_a10 (gancho vertical A10). Guardia disco >3 GB.
+  --test E2E real: UI 200 + POST + worker hook_a10 done (509818 bytes mp4).
+- **Calidad recuperada**: el piloto E36 era slideshow 720p (A22); el motor
+  original Remotion/WebGL (src/, 1350f 1080p30) sigue instalado y es ahora
+  el preset por defecto del editor. Render de prueba con el motor original
+  lanzado en background (out/editor_test/render_nuevo.mp4); verificacion al
+  completar (ffprobe + apertura al usuario).
+- REA (el usuario lo llamo RAE): ya instalado y validado en E32-E35 sobre
+  binarios PROPIOS (.NET csc + PE Zig). Politica del propio usuario:
+  mejorar, nunca copiar software propietario. Para repos fuente, lectura
+  directa > REA. Pendiente: que el usuario indique que app propia analizar.
+- Costo USD 0. Sin n8n. Sin publicar nada.
+
+## E46 - Opcion B preparada: Kaggle el sabado (cuota GPU 00:00 UTC)
+
+- Kernel listo en Temp/opencode/kaggle_backlot/ (backlot_kaggle.ipynb +
+  kernel-metadata.json, verificado 2026-12-15).
+- El sabado 00:00 UTC resetea la cuota semanal de GPU de Kaggle (29-30 GB
+  RAM + 2xT4: el unico tier gratuito donde entra MiniMax H3 con DiT Q4).
+- Plan sabado: push kernel (ETAPA 3 con cupo) -> descargar GGUF Q4 11.6 GB ->
+  clips hero -> comparar vs render Remotion original local. Accion supervisada
+  (requiere sesion; el monitor de Colab NO ejecuta solo, por diseno E44).
+- Costo USD 0 (cuota gratuita de Kaggle).
