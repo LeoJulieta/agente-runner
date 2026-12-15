@@ -51,6 +51,18 @@ Fecha: 2026-12-15 · Costo USD 0 · Solo lectura (GET) · Motor productivo intac
 4. **Baseline PENDIENTE** (no congelado): declarado en todos los estados, como exige el contrato. La propuesta de UMBRAL_EVERGREEN queda como candidata no reproducida y sin baseline → **ninguna acción posible**.
 5. **12.5% de valores null** excluidos del cálculo y reportados como `valores_faltantes` (8 en ventana).
 
+## 3b. Aclaración de escalas (pedido de ChatGPT al cierre E42 — verificado en código)
+
+Los tres números de UMBRAL_EVERGREEN usan **escalas distintas** y no son comparables entre sí:
+
+| Métrica | Escala | Cálculo (a26 líneas 393-415) | Valor |
+|---|---|---|---|
+| `ic95_validacion_vs_referencia` | **Unidades originales del parámetro** | IC de la diferencia de medias (validación − referencia congelada): `dif = media_v − media_d` con su error estándar | [-0.0323, -0.0106] |
+| `tamano_efecto` | **Adimensional, estandarizada** (tipo Cohen's d) | `efecto = dif / sd` (desv. estándar del descubrimiento) | -0.8452 |
+| `correlacion` | **[-1, 1]** | r de Pearson (día vs valor) en el ciclo completo | -0.4445 |
+
+Implicación: el IC95 estrecho y el efecto grande se refieren a la misma diferencia pero en unidades diferentes; ninguno demuestra utilidad ni causalidad (nota de ChatGPT: no interpretar p=0.001 como demostración de utilidad comercial o causalidad).
+
 ## 4. Conclusión honesta
 
 Con los datos reales de hoy, **A26 no valida ningún cambio de parámetro**: 4 candidatos INVALID (sin varianza) y 1 EVALUABLE pero no reproducida. Esto es el contrato E40 funcionando: sin varianza no hay señal; con señal en 1 ciclo pero no en 2, no se declara reproducido. **Cero cambios aplicados, cero escrituras en Supabase, motor productivo intacto.**
