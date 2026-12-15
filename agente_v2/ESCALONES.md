@@ -683,3 +683,31 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   (3224 filas Supabase) solo via --datos con exportacion posterior (no hay
   credenciales Supabase locales); sin red; sin servicios pagos.
 - Costo USD 0. Proximo paso propuesto a ChatGPT: validacion de cierre E41.
+
+## E42 - Dry-run REAL de A26 sobre datos Supabase (protocolo 9 pasos de ChatGPT)
+- Solo lectura: GET con anon key (rol anon), 0 escrituras, 3224 filas exportadas,
+  SHA-256 fdc65aa9cc6d94dccdc6dbf028a946c0525a347f667c85563a6530a484da2c34,
+  0 ids duplicados, 402 nulls (12.5%), 5 parametros, rango 2026-08-05..12-14.
+- Mapeo documentado (discrepancia): Supabase no tiene candidato/grupo ->
+  candidato<=parametro, grupo<=veredicto, fecha<=creado_en, valor<=valor_en_observacion
+  (ver out/a26_evolution_sandbox/datos_supabase/transformar_snapshot.py).
+- A26 --datos exit 0, manifiesto 3/3 OK. Estados reales:
+  * UMBRAL_EVERGREEN: EVALUABLE (n=127, r=-0.4445, efecto=-0.8452, IC95
+    [-0.0323,-0.0106], p_perm=0.001, ciclo1 paso en validacion congelada)
+    pero ciclo 2 no confirmo -> NO REPRODUCIDA (propuesta candidata, baseline
+    PENDIENTE, 0 aplicaciones).
+  * PROB_VARIANTE_CORTA, MIN_VIEWS_CONFIABLE, DECADENCIA_TRENDS_MANUAL_DIAS,
+    CACHE_EVERGREEN_COMPETITIVO_DIAS: INVALID (sin_varianza_en_grupo).
+  * REPRODUCIDA=0, propuestas=1 no aplicada, ceros 0% (sin alerta),
+    tendencia 7d informada aparte, cortes 70/30 verificados (21/9).
+- Por que 4 sin ciclo 2: el ciclo 2 solo se evalua si el ciclo 1 paso (diseno
+  E40, verificado en codigo, no es bug).
+- Discrepancias: (1) tabla sin metrica de resultado ("sin metrica de resultado
+  automatica todavia") -> 4/5 INVALID por valores constantes; consistente con
+  con_propuesta=0 historico; (2) ancla al inicio de datos: ciclos 1+2 cubren
+  ~60 de 132 dias (mejora futura: ventanas deslizantes); (3) baseline PENDIENTE;
+  (4) 12.5% nulls excluidos y reportados como valores_faltantes.
+- Conclusion: A26 NO valida ningun cambio con datos reales hoy. Cero cambios
+  aplicados, cero escrituras en Supabase, motor productivo intacto.
+- Informe: out/a26_evolution_sandbox/E42_DRYRUN_SUPABASE.md (snapshot crudo NO
+  se sube al repo; si sus hashes). Costo USD 0.
