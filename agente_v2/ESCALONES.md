@@ -711,3 +711,27 @@ Detalle en `EVOLUCION_AGENTES.md`. Tres frentes autorizados 2026-12-12:
   aplicados, cero escrituras en Supabase, motor productivo intacto.
 - Informe: out/a26_evolution_sandbox/E42_DRYRUN_SUPABASE.md (snapshot crudo NO
   se sube al repo; si sus hashes). Costo USD 0.
+
+## E43 - Verificacion y alta de modelos gratuitos >= nivel MiMo (2026-12-15)
+
+Pedido del usuario (su mensaje, prioridad 1): verificar y agregar modelos
+nuevos a la altura o superior.
+
+- **5 e2e PASS con subagentes reales** (modelo nativo `opencode/`, ya en el
+  catalogo vivo sin tocar config): deepseek-v4.1-flash-free (1214, AA 32.4),
+  muse-ember-1.1-free (AA 40.8), hy4-flash-free, iceman-free,
+  subq-savant-1.4-free (beta). Tokens de salida exactos verificados.
+- **2 agregados a `opencode.json`** (HTTP en vivo PASS, JSON validado,
+  hot-reload verificado en catalogo vivo): `nvidia/qwen/qwen4-35b-a3b`
+  (Qwen4 nuevo 2026-12-15, 40 RPM gratis) y `openrouter-free/free-auto`
+  (`openrouter/free`, auto-router solo free, fallback resiliente).
+- **Descartados (regla: solo PASS en vivo):** `z-ai/glm-5.3:free` y
+  `~z-ai/glm-latest:free` (429 upstream persistente, 6+ intentos);
+  `gemini-4-carbon` / `gemini-4-neon` (429 cuota en nuestra key);
+  `kilo/~z-ai/glm-latest:free` (401 PAID_MODEL_AUTH_REQUIRED).
+- Catalogo vivo: 547 modelos visibles (fusion kilo incluye pagos: usar solo
+  sufijo `:free` / `-free`). Guia actualizada:
+  fractal-film/GUIA_MODELOS_GRATUITOS.md seccion 2026-12-15.
+- Costo USD 0. Sin push de claves (opencode.json nunca se sube; solo refs
+  `{file:}`). ~85K tokens de contexto por subagente no aplican a GLM free
+  por el 429 upstream (documentado, no error nuestro).
