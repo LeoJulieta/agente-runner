@@ -1,170 +1,170 @@
 [
-  {
-    "name": "a06_analizador_n8n",
-    "path": "agente_v2/tools/a06_analizador_n8n.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "019e467ee9426f63509f6d63d3a76a1833af2f76916170607472923b9640087d",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a07_analizador_expresiones_code",
-    "path": "agente_v2/tools/a07_analizador_expresiones_code.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "834fc52234b454a67eb5e976f13cbd348d7de5e4028c9cdfc9870b9cb17c8bdc",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a08_benchmark_adversarial_a07",
-    "path": "agente_v2/tools/a08_benchmark_adversarial_a07.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "906c55f189f38281b73ba23cc3e25bfa0c74e464e4727b480846f86d1de00992",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a09_validador_gig",
-    "path": "agente_v2/tools/a09_validador_gig.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "ff5a5e14197828835c704c80d623f721195ef1fe95e82ac420e4fcc6ad4d64ce",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a10_hook_builder",
-    "path": "agente_v2/tools/a10_hook_builder.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "a2421355616ba99dfdabcb6ecebae31ac43001aa1c12b9be16a2586e5c602fdc",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a12_file_injector",
-    "path": "agente_v2/tools/a12_file_injector.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "1b1c8ff1ec9c2ababe757ad7b74381cd9e3dd80c165481c72783aba6f92a75e8",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a13_nicho_scout",
-    "path": "agente_v2/tools/a13_nicho_scout.py",
-    "purpose": "Scout de nichos YouTube: scoring demanda/competencia/outliers/breakouts -> pursuing/monitor/skip (API v3 con cache/cuota o JSON offline)",
-    "sha256": "c63cd539d74e32e1c3530243f56f6f7b54817f40d1bfcd67c6f2d04afd034836",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a14_largo_semanal",
-    "path": "agente_v2/tools/a14_largo_semanal.py",
-    "purpose": "Paquete video largo semanal: guion+facts.json con fuente obligatoria+post borrador; gate verify FAIL sin fuentes; nunca publica",
-    "sha256": "91541e17e76502d2c33ba40275f490e6adbebdb31bfc5e4fea978561141911e7",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a15_fabrica_herramientas",
-    "path": "agente_v2/tools/a15_fabrica_herramientas.py",
-    "purpose": "Fabrica autonoma: crea herramientas atomicas aNN_* con plantilla segura, smoke y registro en catalogo",
-    "sha256": "326aa3eab0179069753c072730191c36bf68d9112d5c7b464ed33d4eab89f552",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a16_cierre_protocolo",
-    "path": "agente_v2/tools/a16_cierre_protocolo.py",
-    "purpose": "Protocolo de cierre E27: genera prompt ChatGPT + checklist (internet fresca -> consulta -> GitHub -> bitacora)",
-    "sha256": "5182acabf6d282954fc7a064b6ac916410ce4144819d3f7290f62b3332381b22",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a17_verificador_catalogo",
-    "path": "agente_v2/tools/a17_verificador_catalogo.py",
-    "purpose": "Verifica integridad del catalogo: compara sha256 registrado vs archivo real y reporta drift (OK/DRIFT/MISSING, exit 0/1)",
-    "sha256": "82c09968ad30f95de21e8613036c925fc48586c71418e0b35d9d3497a215dcf8",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a18_pruebas_expansion_fabrica",
-    "path": "agente_v2/tools/a18_pruebas_expansion_fabrica.py",
-    "purpose": "Pruebas de expansion A15 en sandbox: concurrencia(lock), interrupcion(.tmp), rollback, catalogo corrupto bloquea, sin-git, regresion",
-    "sha256": "a4feaa56610a1306aea8bd3b5d2feff6c7083ef2af3cebcf8d9f0d4e175ddbfe",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a19_dashboard",
-    "path": "agente_v2/tools/a19_dashboard.py",
-    "purpose": "Dashboard unico de TODO (HTML offline): KPIs, fabrica/integridad, scout, piezas, pendientes, propuestas, escalones",
-    "sha256": "f228ae9d264c272332c339a7bce6c620d769a0fbb46b7271772daf708b386b71",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a20_n8n_backlot",
-    "path": "agente_v2/tools/a20_n8n_backlot.py",
-    "purpose": "Genera y valida workflow JSON de n8n para Backlot A11: webhook->job asincrono->poll->entrega (sin credenciales, sin instalar n8n)",
-    "sha256": "34f3bf42ff1071b72b957d56f046a0396f14bfc358d384aacd6cc78f2fb5068b",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a21_generador_largo",
-    "path": "agente_v2/tools/a21_generador_largo.py",
-    "purpose": "Renderiza video largo demo end-to-end (slides Pillow + TTS + ffmpeg con fade/vineta A10) desde paquete A14 con hechos fuenteados e informe de calidad honesto",
-    "sha256": "1c420ee2f349ca3df4620c8843f784efd169aa49c5c3f3d81539fb5f84c6b80c",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a22_largo_mejorado",
-    "path": "agente_v2/tools/a22_largo_mejorado.py",
-    "purpose": "Render mejorado del largo demo: zoompan por seccion, fundidos, musica pad propia, voz por seccion y loudnorm, con guardia de disco e informe v1-vs-v2 honesto",
-    "sha256": "d462471f24522cabe34b4b0b8b6b838dde7fa93653f7f15300b484db0a8726e2",
-    "smoke_ok": true,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a23_preproduccion_largo",
-    "path": "agente_v2/tools/a23_preproduccion_largo.py",
-    "purpose": "Paquete E36-GATE preproduccion de largo 8-12min: guion por secciones con fuentes, storyboard, estimaciones (duracion/tamano/disco/render), ruta GPU gratuita y prueba de guardia de disco sin corruptos",
-    "sha256": "6bbae55cb4a3638a7db132d853c4116c7b68368f18ffba090d4e882ee9c7d319",
-    "smoke_ok": true,
-    "created": "2026-12-14"
-  },
-  {
-    "name": "a24_render_piloto",
-    "path": "agente_v2/tools/a24_render_piloto.py",
-    "purpose": "Renderiza el piloto E36 completo reusando A23+A22: guion 10.7min fuenteado, TTS por seccion, zoompan/fundidos/musica/loudnorm, verificacion ffprobe+A14 e informe contra criterios",
-    "sha256": "f478ccf5d5d64c765b361c2d988b0cc8bb15d01415182e38d2a0666c417b8a0f",
-    "smoke_ok": true,
-    "created": "2026-12-14"
-  },
-  {
-    "name": "a25_minero_fiverr",
-    "path": "agente_v2/tools/a25_minero_fiverr.py",
-    "purpose": "Mineria de dolores/oportunidades Fiverr: puntua nichos por demanda/competencia/encaje con nuestras capacidades y exporta ranking con fuentes",
-    "sha256": "52e3733b38c150e30bcb33c2ca51a6ed5191af9cb3c200a892f23247640c44bc",
-    "smoke_ok": true,
-    "created": "2026-12-14"
-  },
-  {
-    "name": "generar_nb_a11",
-    "path": "agente_v2/tools/generar_nb_a11.py",
-    "purpose": "(sembrado desde archivo existente)",
-    "sha256": "d39ac2885057745c45d50813df2a9b05e99c4eebfc684a166c31f13f071ed757",
-    "smoke_ok": null,
-    "created": "2026-12-13"
-  },
-  {
-    "name": "a26_evolution_sandbox",
-    "path": "agente_v2/tools/a26_evolution_sandbox.py",
-    "purpose": "Sandbox E40: evalua candidatos de cambio de parametros sobre observaciones con estados estadisticos (INSUFICIENTE/EXPLORATORIA/EVALUABLE/REPRODUCIDA/RECHAZADA/INVALID/APPLICADO), ventana 30d corte 70/30 cronologico, 2 ciclos para REPRODUCIDA, baseline congelado, alertas de ceros; sin capacidad de aplicacion sobre evolution_engine.py",
-    "sha256": "e74a87d81e2739251b772a99ecc0a4d2958b8198ec57bf64002381ba3a7595ab",
-    "smoke_ok": true,
-    "created": "2026-12-15"
-  }
+ {
+  "name": "a06_analizador_n8n",
+  "path": "agente_v2/tools/a06_analizador_n8n.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "019e467ee9426f63509f6d63d3a76a1833af2f76916170607472923b9640087d",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a07_analizador_expresiones_code",
+  "path": "agente_v2/tools/a07_analizador_expresiones_code.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "834fc52234b454a67eb5e976f13cbd348d7de5e4028c9cdfc9870b9cb17c8bdc",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a08_benchmark_adversarial_a07",
+  "path": "agente_v2/tools/a08_benchmark_adversarial_a07.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "906c55f189f38281b73ba23cc3e25bfa0c74e464e4727b480846f86d1de00992",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a09_validador_gig",
+  "path": "agente_v2/tools/a09_validador_gig.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "ff5a5e14197828835c704c80d623f721195ef1fe95e82ac420e4fcc6ad4d64ce",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a10_hook_builder",
+  "path": "agente_v2/tools/a10_hook_builder.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "a2421355616ba99dfdabcb6ecebae31ac43001aa1c12b9be16a2586e5c602fdc",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a12_file_injector",
+  "path": "agente_v2/tools/a12_file_injector.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "1b1c8ff1ec9c2ababe757ad7b74381cd9e3dd80c165481c72783aba6f92a75e8",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a13_nicho_scout",
+  "path": "agente_v2/tools/a13_nicho_scout.py",
+  "purpose": "Scout de nichos YouTube: scoring demanda/competencia/outliers/breakouts -> pursuing/monitor/skip (API v3 con cache/cuota o JSON offline)",
+  "sha256": "c63cd539d74e32e1c3530243f56f6f7b54817f40d1bfcd67c6f2d04afd034836",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a14_largo_semanal",
+  "path": "agente_v2/tools/a14_largo_semanal.py",
+  "purpose": "Paquete video largo semanal: guion+facts.json con fuente obligatoria+post borrador; gate verify FAIL sin fuentes; nunca publica",
+  "sha256": "91541e17e76502d2c33ba40275f490e6adbebdb31bfc5e4fea978561141911e7",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a15_fabrica_herramientas",
+  "path": "agente_v2/tools/a15_fabrica_herramientas.py",
+  "purpose": "Fabrica autonoma: crea herramientas atomicas aNN_* con plantilla segura, smoke y registro en catalogo",
+  "sha256": "326aa3eab0179069753c072730191c36bf68d9112d5c7b464ed33d4eab89f552",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a16_cierre_protocolo",
+  "path": "agente_v2/tools/a16_cierre_protocolo.py",
+  "purpose": "Protocolo de cierre E27: genera prompt ChatGPT + checklist (internet fresca -> consulta -> GitHub -> bitacora)",
+  "sha256": "5182acabf6d282954fc7a064b6ac916410ce4144819d3f7290f62b3332381b22",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a17_verificador_catalogo",
+  "path": "agente_v2/tools/a17_verificador_catalogo.py",
+  "purpose": "Verifica integridad del catalogo: compara sha256 registrado vs archivo real y reporta drift (OK/DRIFT/MISSING, exit 0/1)",
+  "sha256": "82c09968ad30f95de21e8613036c925fc48586c71418e0b35d9d3497a215dcf8",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a18_pruebas_expansion_fabrica",
+  "path": "agente_v2/tools/a18_pruebas_expansion_fabrica.py",
+  "purpose": "Pruebas de expansion A15 en sandbox: concurrencia(lock), interrupcion(.tmp), rollback, catalogo corrupto bloquea, sin-git, regresion",
+  "sha256": "a4feaa56610a1306aea8bd3b5d2feff6c7083ef2af3cebcf8d9f0d4e175ddbfe",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a19_dashboard",
+  "path": "agente_v2/tools/a19_dashboard.py",
+  "purpose": "Dashboard unico de TODO (HTML offline): KPIs, fabrica/integridad, scout, piezas, pendientes, propuestas, escalones",
+  "sha256": "9762b6f24b1946c9bf2136445a54cfa63961c172dadbad644b81ebf096f60ba9",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a20_n8n_backlot",
+  "path": "agente_v2/tools/a20_n8n_backlot.py",
+  "purpose": "Genera y valida workflow JSON de n8n para Backlot A11: webhook->job asincrono->poll->entrega (sin credenciales, sin instalar n8n)",
+  "sha256": "34f3bf42ff1071b72b957d56f046a0396f14bfc358d384aacd6cc78f2fb5068b",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a21_generador_largo",
+  "path": "agente_v2/tools/a21_generador_largo.py",
+  "purpose": "Renderiza video largo demo end-to-end (slides Pillow + TTS + ffmpeg con fade/vineta A10) desde paquete A14 con hechos fuenteados e informe de calidad honesto",
+  "sha256": "1c420ee2f349ca3df4620c8843f784efd169aa49c5c3f3d81539fb5f84c6b80c",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a22_largo_mejorado",
+  "path": "agente_v2/tools/a22_largo_mejorado.py",
+  "purpose": "Render mejorado del largo demo: zoompan por seccion, fundidos, musica pad propia, voz por seccion y loudnorm, con guardia de disco e informe v1-vs-v2 honesto",
+  "sha256": "d462471f24522cabe34b4b0b8b6b838dde7fa93653f7f15300b484db0a8726e2",
+  "smoke_ok": true,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a23_preproduccion_largo",
+  "path": "agente_v2/tools/a23_preproduccion_largo.py",
+  "purpose": "Paquete E36-GATE preproduccion de largo 8-12min: guion por secciones con fuentes, storyboard, estimaciones (duracion/tamano/disco/render), ruta GPU gratuita y prueba de guardia de disco sin corruptos",
+  "sha256": "6bbae55cb4a3638a7db132d853c4116c7b68368f18ffba090d4e882ee9c7d319",
+  "smoke_ok": true,
+  "created": "2026-12-14"
+ },
+ {
+  "name": "a24_render_piloto",
+  "path": "agente_v2/tools/a24_render_piloto.py",
+  "purpose": "Renderiza el piloto E36 completo reusando A23+A22: guion 10.7min fuenteado, TTS por seccion, zoompan/fundidos/musica/loudnorm, verificacion ffprobe+A14 e informe contra criterios",
+  "sha256": "f478ccf5d5d64c765b361c2d988b0cc8bb15d01415182e38d2a0666c417b8a0f",
+  "smoke_ok": true,
+  "created": "2026-12-14"
+ },
+ {
+  "name": "a25_minero_fiverr",
+  "path": "agente_v2/tools/a25_minero_fiverr.py",
+  "purpose": "Mineria de dolores/oportunidades Fiverr: puntua nichos por demanda/competencia/encaje con nuestras capacidades y exporta ranking con fuentes",
+  "sha256": "52e3733b38c150e30bcb33c2ca51a6ed5191af9cb3c200a892f23247640c44bc",
+  "smoke_ok": true,
+  "created": "2026-12-14"
+ },
+ {
+  "name": "generar_nb_a11",
+  "path": "agente_v2/tools/generar_nb_a11.py",
+  "purpose": "(sembrado desde archivo existente)",
+  "sha256": "d39ac2885057745c45d50813df2a9b05e99c4eebfc684a166c31f13f071ed757",
+  "smoke_ok": null,
+  "created": "2026-12-13"
+ },
+ {
+  "name": "a26_evolution_sandbox",
+  "path": "agente_v2/tools/a26_evolution_sandbox.py",
+  "purpose": "Sandbox E40: evalua candidatos de cambio de parametros sobre observaciones con estados estadisticos (INSUFICIENTE/EXPLORATORIA/EVALUABLE/REPRODUCIDA/RECHAZADA/INVALID/APPLICADO), ventana 30d corte 70/30 cronologico, 2 ciclos para REPRODUCIDA, baseline congelado, alertas de ceros; sin capacidad de aplicacion sobre evolution_engine.py",
+  "sha256": "e74a87d81e2739251b772a99ecc0a4d2958b8198ec57bf64002381ba3a7595ab",
+  "smoke_ok": true,
+  "created": "2026-12-15"
+ }
 ]

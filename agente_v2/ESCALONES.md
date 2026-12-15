@@ -735,3 +735,29 @@ nuevos a la altura o superior.
 - Costo USD 0. Sin push de claves (opencode.json nunca se sube; solo refs
   `{file:}`). ~85K tokens de contexto por subagente no aplican a GLM free
   por el 429 upstream (documentado, no error nuestro).
+## E44 - Monitor autonomo de Colab + capturas en el dashboard (2026-12-15)
+
+Pedido del usuario: que un agente monitoree Colab autonomo (sin mirar la
+celda a mano) y que las capturas se vean en un apartado del dashboard.
+
+- **Dashboard extendido (a19 v1.1.0)**: nueva seccion "Colab E37b -
+  monitor autonomo" que lee `agente_v2/colab_status/estado.json` y embebe
+  `colab_status/ultima.png` (ruta relativa, 0 recursos externos, selftest
+  PASS). Si no hay datos muestra el placeholder honesto.
+- **Automatizacion `aut_27b6cd7c9001hu7jp0GS98QhAa` (creada)**: cada
+  20 min (America/Argentina/Buenos_Aires, hosteado en modelo gratuito
+  opencode/deepseek-v4.1-flash-free) abre backlot_colab.ipynb en el Chrome
+  del usuario, clasifica el estado (desconectado / pide_conectar /
+  conectado / ejecutando / completado / error), guarda captura en
+  out/colab_shots/ + colab_status/ultima.png, escribe estado.json, regenera
+  el dashboard y registra en bitacora SOLO si el estado cambio.
+  REGLA DURA del prompt: nunca ejecuta celdas ni clickea
+  Conectar/Ejecutar/Acceder; sin secretos en estado.json.
+- **Primera corrida real (manual, verificada)**: notebook cargado con sesion
+  Leo Sedassi OK; runtime DESCONECTADO (boton Conectar GPU visible, ninguna
+  celda corriendo). Captura 1920x911 201KB en el dashboard. Historial en
+  out/colab_shots/colab_20261215_173709.png.
+- Catalogo: a19 con hash nuevo (9762b6f2), 21/21 OK. Costo USD 0.
+- Nota honesta: el monitor OBSERVA; re-correr E37b (Conectar GPU + Ejecutar
+  todo con parche DIT Q4) sigue siendo accion supervisada para no quemar la
+  sesion reproduciendo el OOM conocido de E37.

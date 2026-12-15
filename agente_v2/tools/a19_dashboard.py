@@ -20,7 +20,7 @@ import os
 import sys
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))          # .../agente_v2/tools
 AGENTE = os.path.dirname(HERE)                              # .../agente_v2
 ROOT = os.path.dirname(AGENTE)                              # .../fractal-film
@@ -87,13 +87,35 @@ def escalones_recientes(n=6):
     return heads[-n:]
 
 
+def colab_data():
+    """Estado + captura del monitor autonomo de Colab (E44).
+    Lee agente_v2/colab_status/estado.json y comprueba ultima.png.
+    Devuelve (estado_dict_o_None, hay_captura)."""
+    d = os.path.join(AGENTE, "colab_status")
+    est_p = os.path.join(d, "estado.json")
+    shot = os.path.isfile(os.path.join(d, "ultima.png"))
+    if not os.path.isfile(est_p):
+        return None, False
+    try:
+        st = json.load(open(est_p, encoding="utf-8"))
+    except Exception:
+        return None, shot
+    # salvaguarda: el dashboard no debe contener URLs (selftest lo exige)
+    for k in ("estado", "celda", "error", "ultima_salida", "nota"):
+        v = st.get(k)
+        if isinstance(v, str) and ("http://" in v or "https://" in v):
+            st[k] = v.replace("https://", "[url omitida] ").replace("http://", "[url omitida] ")
+    return st, shot
+
+
 CSS = ("body{font-family:Segoe UI,Arial,sans-serif;background:#0f1419;color:#e6edf3;margin:0;padding:20px}"
        "h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 8px;color:#7ee787}"
        ".sub{color:#8b949e;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}"
        ".card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}"
        ".kpi{font-size:26px;font-weight:700}.ok{color:#3fb950}.warn{color:#d29922}.bad{color:#f85149}"
        "table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #21262d;padding:5px 6px;text-align:left}"
-       "li{margin:4px 0;font-size:13px}.tag{font-size:10px;background:#21262d;border-radius:6px;padding:2px 7px;margin-left:6px}")
+       "li{margin:4px 0;font-size:13px}.tag{font-size:10px;background:#21262d;border-radius:6px;padding:2px 7px;margin-left:6px}"
+       "img.shot{max-width:100%;height:auto;border:1px solid #30363d;border-radius:8px;margin-top:8px}")
 
 
 def build(fiverr_estado, rea_estado):
@@ -159,6 +181,27 @@ def build(fiverr_estado, rea_estado):
     for t, d, tag in piezas:
         h.append("<div class='card'><b>%s</b><span class='tag'>%s</span><div>%s</div></div>" % (e(t), e(tag), e(d)))
     h.append("</div>")
+    st, hay_shot = colab_data()
+    h.append("<h2>Colab E37b (Backlot GPU) — monitor autonomo</h2><div class='card'>")
+    if st:
+        estado = str(st.get("estado", "?"))
+        cls = "ok" if estado in ("ejecutando", "completado", "conectado") else ("warn" if estado in ("esperando_gpu", "desconectado", "pide_acceder") else "bad")
+        h.append("<div>Estado: <b class='%s'>%s</b> | Actualizado: %s</div>"
+                 % (cls, e(estado), e(str(st.get("ts", "?")))))
+        if st.get("celda"):
+            h.append("<div>Celda en curso: %s</div>" % e(str(st.get("celda"))))
+        if st.get("error"):
+            h.append("<div class='bad'>Error detectado: %s</div>" % e(str(st.get("error")))[:300])
+        if st.get("ultima_salida"):
+            h.append("<div class='sub'>Ultima salida: %s</div>" % e(str(st.get("ultima_salida")))[:300])
+        if st.get("nota"):
+            h.append("<div class='sub'>%s</div>" % e(str(st.get("nota"))))
+    else:
+        h.append("<div>Sin datos aun. El monitor autonomo revisa Colab cada 20 min y deja la captura aca.</div>")
+    if hay_shot:
+        h.append("<img class='shot' src='colab_status/ultima.png' alt='Captura Colab E37b'>"
+                 "<div class='sub'>Captura del monitor (colab_status/ultima.png). Historial en fractal-film/out/colab_shots/.</div>")
+    h.append("</div>")
     h.append("<h2>Pendientes del usuario</h2><ul>"
              "<li>Publicar el gig de Fiverr (boton Publish Gig ya habilitado tras verificaciones).</li>"
              "<li>Aprobar corrida GPU de A11 cuando haga falta un clip hero.</li>"
@@ -177,6 +220,7 @@ def build(fiverr_estado, rea_estado):
 def selftest():
     txt = build("DRAFT", "no instalado")
     assert "Dashboard unico" in txt and "Fabrica de herramientas" in txt
+    assert "Colab E37b" in txt and "monitor autonomo" in txt
     assert "http://" not in txt and "https://" not in txt, "sin recursos externos"
     print(safe("TEST OK a19: secciones presentes, sin referencias externas"))
     return 0
