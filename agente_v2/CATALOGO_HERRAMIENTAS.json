@@ -170,8 +170,24 @@
  {
   "name": "a28_editor_interactivo",
   "path": "agente_v2/tools/a28_editor_interactivo.py",
-  "purpose": "Editor interactivo local (opcion A): web 127.0.0.1:8765, presets Remotion original 1080p/preview + hook A10, cola de renders (E45)",
-  "sha256": "5b3b0226d493b52fc3a7745c971d1c398ff6e05b7397931f305b853df0030a3c",
+  "purpose": "Editor interactivo local v2: brief+guion, voz neural, musica, subs quemados/SRT, presets Remotion/hook/short/largo (E47)",
+  "sha256": "b154d743cd59b538323a3da124ad16c60df2cf1ce75f2d62a34f26c2bad0a3b2",
+  "smoke_ok": true,
+  "created": "2026-12-15"
+ },
+ {
+  "name": "a29_motor_render",
+  "path": "agente_v2/tools/a29_motor_render.py",
+  "purpose": "Motor de render compartido editor+Shorts+largos: Remotion 1080p, hook A10, Edge TTS, SRT, mux voz (E47)",
+  "sha256": "c92751508a010dad845c74361fee2482d382ab32072fde46797b5e191d3ea338",
+  "smoke_ok": true,
+  "created": "2026-12-15"
+ },
+ {
+  "name": "a30_plan_nichos",
+  "path": "agente_v2/tools/a30_plan_nichos.py",
+  "purpose": "Plan de nichos recientes: scout A13 -> angulos originales + formato de motor (E48)",
+  "sha256": "fd0a0406ed4327947dcf56e41e01012718177a8e02ba20292732ef00f9ea6b87",
   "smoke_ok": true,
   "created": "2026-12-15"
  }

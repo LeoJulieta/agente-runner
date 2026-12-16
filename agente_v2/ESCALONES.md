@@ -803,3 +803,32 @@ El usuario aprobo la OPCION A: construir un editor propio interactivo gratis
   20261215_renderorig/): la UI lo muestra con <video> (verificado via
   GET /api/jobs). El editor quedo corriendo en 127.0.0.1:8765.
 - Costo USD 0.
+## E47 - Motor compartido a29 + editor v2 + integracion al agente de YouTube (2026-12-15)
+
+Pedido del usuario: el render bueno (Remotion/editor) tambien lo tiene que
+usar el agente de Shorts y el de largos; al editor le faltan opciones
+(texto del material, voces, musica, subs) y debe ser uno solo, no piezas.
+
+- a29_motor_render.py CREADO: render_main Remotion 1080p/preview, hook A10,
+  voz Edge TTS (es_f/es_m/en_f/en_m), SRT, mux voz sobre musica baja con
+  loop, subs quemados libass, sin_audio. Fail-soft sin Remotion (GHA).
+  --test E2E PASS (289KB). Bug real cazado por el test: hook A10 sin pista
+  de audio rompia el amix -> _tiene_audio() detecta y deja solo la voz.
+- a28 editor v2.0.0: Descripcion del material (brief.txt por trabajo),
+  Guion de voz, Voz neural, Musica original/sin, Subtitulos ninguno/
+  quemados/SRT, estilo hook + segundos, presets short_voz y largo_voz.
+  Worker usa a29. --test v2 PASS: short con voz+subs (300KB), brief y srt.
+- Agente YouTube (privado) integrado: motor_render.py + 
+  generar_video_con_motor() y gate YT_MOTOR_REMOTION=1 con fallback.
+  Smoke REAL: video generado 287KB con voces del agente sobre Remotion.
+- Catalogo 24/24 OK. Costo USD 0. Sin n8n. Sin publicar.
+
+## E48 - a30 plan de nichos recientes (scout -> angulos originales)
+
+- a30_plan_nichos.py CREADO: lee inventarios _date del scout, ordena por
+  vistas/dia y genera PLAN_NICHOS_RECIENTES.md con angulos ORIGINALES
+  (paso a paso / mito vs realidad / lista 5 / antes-despues / comparativa)
+  mapeados a short_voz o largo_voz. Nunca copiar el video ajeno.
+- Datos reales: curiosidades 98.5K vistas en 5.2d (18,948/dia), 172K/11d,
+  ajo 62.5K/4.1d; nicho n8n procesado. --test PASS. Catalogo 24/24.
+- Costo USD 0.
