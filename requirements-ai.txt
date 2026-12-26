@@ -1,0 +1,27 @@
+# requirements-ai.txt — Dependencias OPCIONALES de calidad FULL (E71/P2).
+# Install SOLO cuando se quiera ASR FULL (whisper) + voz Kokoro (comercial E70.1b)
+# en el runtime del agente. El default (requirements_shorts.txt) queda LIVIANO
+# (edge-tts + basicos) para que los cron de Shorts no se engorden niizen.
+#
+# En GitHub Actions (youtube_shorts.yml) hay dos opciones:
+#   (a) PASO OPCIONAL: anadir un step `pip install -r requirements-ai.txt` antes
+#       de correr el agente (solo en el workflow que quiera FULL), o
+#   (b) workflow dedicado de calidad FULL que instale estas dependencias.
+# Ver docs/P2_CALIDAD_FULL_PRODUCCION.md. Costo USD 0 (todo open-source, CPU).
+#
+# NOTA torch: para Actions/Windows-CPU usar el indice CPU para no traer CUDA:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# (o descomentar la linea de abajo con el indice CPU si el runner lo permite).
+
+# --- ASR FULL: sincronia palabra-audio (word_timestamps) + cola ASR tail-loop ---
+openai-whisper>=20231117
+# torch (dependencia de whisper). Descomentar con indice CPU en runners:
+# torch>=2.0.0  # pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# --- Voz Kokoro (Apache-2.0, AUTORIZADA comercial E70.1b; reemplaza Edge TTS) ---
+# Mismo stack que fractal-film E70.1 (modelo onnx-community/Kokoro-82M-v1.0-ONNX).
+kokoro-onnx>=0.1.0
+onnxruntime>=1.16.0
+# Dependencia de SISTEMA (no pip) para fonemas ES/PT-BR/EN de Kokoro:
+#   espeak-ng  (en Ubuntu/Actions: `sudo apt-get install espeak-ng`;
+#               en Windows: instalador de espeak-ng).

@@ -44,6 +44,19 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements_shorts.txt
 
+      # E71 P2: ASR FULL (whisper) como paso FAIL-SOFT.
+      # Si la instalacion falla (sin red, sin espacio, etc.) el paso NO rompe el
+      # workflow: el pipeline sigue en modo LITE (sin ASR cue-por-cue) de forma
+      # degradada. Requiere requirements-ai.txt (opcional, no instalado por defecto).
+      - name: Instalar ASR FULL (whisper) - fail-soft
+        continue-on-error: true
+        run: |
+          if [ -f requirements-ai.txt ]; then
+            pip install -r requirements-ai.txt || echo "::warning::whisper no disponible - modo LITE"
+          else
+            echo "::notice::requirements-ai.txt ausente - modo LITE"
+          fi
+
       - name: Smoke test -- verificar piezas externas
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
