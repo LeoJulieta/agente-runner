@@ -95,6 +95,41 @@
   contenteditable vía focus+execCommand('insertText'); selectores anidados
   fallan → navegación por teclado (ArrowDown+Enter) en react-select.
 
+## 5-bis. ACTUALIZACIÓN tarde 29-dic (decisión usuario + entregables Hermes + animatic)
+
+### Decisión del usuario: NO a MuAPI — regla CERO COSTO absoluta
+- Open-Generative-AI queda EXCLUIDO del stack de producción (su backend MuAPI
+  requiere créditos prepagos reales). Modo local (sd.cpp/Wan2GP) NO viable en
+  esta PC (GeForce 210, 1 GB VRAM, sin CUDA/ROCm).
+- **Short C se reencuadra**: sin prueba de generación pagada. El beat 4
+  ("resultado de prueba") se reemplaza por screen captures de páginas
+  oficiales de precios (gratis de ver) o placeholder rotulado honesto. C
+  queda como review educativo con datos públicos verificados (repo/licencia/
+  precios oficiales), no como test de uso real.
+- Corrección de datos (Gemini vía Hermes): proyecto "Open Generative AI",
+  v2.1.0 (1/12/2026), MuAPI ~$0.03/imagen y ~$0.34/seg 720p (Seedance 2.5) —
+  datos A VERIFICAR de nuevo antes de publicar (no son precio fijo).
+
+### Entregables Hermes verificados (agente-autonomo-clone/out/fiverr_g1_demo_1_flowsync_v2/)
+- `guion_storyboard_A_B_C.md` (13 KB): 3 conceptos 24 s c/uno — beats con
+  tiempos, VO, texto en pantalla, capa UGC/IA, shot lists, riesgos, variantes
+  y cortes 15 s. Regla base: UGC real demuestra uso/contexto; IA ilustra;
+  nunca fabricar prueba de laboratorio/testimonio espontáneo.
+- `brief_UGC_consentimiento.md` (8.2 KB): brief creadores + consentimiento
+  escrito (canales/territorio/plazo/exclusividad/paid-whitelisting) + checklist.
+- `storyboard_9x16_AB_C.html` (17.4 KB): 20 frames visuales 9:16.
+- `placeholder_9x16/placeholder_AB_C_72s_9x16.mp4`: VERIFICADO h264 1080x1920
+  30fps 2160 frames 72.0s (A 0-24, B 24-48, C 48-72), sin VO/UGC (ritmo).
+
+### Animatic C producido por fractal-film (esta sesión)
+- `out/animatic_c/animatic_C_24s.mp4`: segmento C (48-72s) del placeholder +
+  VO Kokoro es_f (21.45s, guion de Hermes limpiado) + cama música original +
+  10 cues de subtítulos quemados destacados.
+- **QC a37: 100/100 EXCELENTE** — gate TEMPORAL voz/sub OK (10 cues, 0%
+  silencio), voz derechos OK (kokoro), cobertura audio 100%, H264/AAC.
+  Caveat honesto: sincronía acústica palabra-audio NO_VALIDADA (requiere ASR).
+- Uso: decisión de ritmo/estructura de C ANTES de producir (sin UGC ni MuAPI).
+
 ## 6. Acciones concretas para los agentes de GitHub
 1. **Absorber la lección v2** en youtube_shorts: composiciones Remotion para
    Shorts (tipografía cinética + SFX numpy/ffmpeg) en vez de solo fallbacks
